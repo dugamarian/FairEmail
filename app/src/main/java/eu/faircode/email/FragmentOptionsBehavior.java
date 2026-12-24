@@ -314,7 +314,8 @@ public class FragmentOptionsBehavior extends FragmentBase implements SharedPrefe
         swQuickScroll.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean checked) {
-                prefs.edit().putBoolean("quick_scroll", checked).apply();
+                if (checked != prefs.getBoolean("quick_scroll", !Helper.isSimple(getContext())))
+                    prefs.edit().putBoolean("quick_scroll", checked).apply();
             }
         });
 
@@ -440,7 +441,8 @@ public class FragmentOptionsBehavior extends FragmentBase implements SharedPrefe
         swCollapseMultiple.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean checked) {
-                prefs.edit().putBoolean("collapse_multiple", checked).apply();
+                if (checked != prefs.getBoolean("collapse_multiple", !Helper.isSimple(getContext())))
+                    prefs.edit().putBoolean("collapse_multiple", checked).apply();
             }
         });
 

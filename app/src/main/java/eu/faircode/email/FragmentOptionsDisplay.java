@@ -461,6 +461,7 @@ public class FragmentOptionsDisplay extends FragmentBase implements SharedPrefer
         swSimple.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean checked) {
+                // Unchanged options that depend on the layout are not stored below
                 prefs.edit().putBoolean("simple_view", checked).apply();
                 setOptions();
             }
@@ -677,7 +678,8 @@ public class FragmentOptionsDisplay extends FragmentBase implements SharedPrefer
         swNavOptions.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean checked) {
-                prefs.edit().putBoolean("nav_options", checked).apply();
+                if (checked != prefs.getBoolean("nav_options", !Helper.isSimple(getContext())))
+                    prefs.edit().putBoolean("nav_options", checked).apply();
             }
         });
 
@@ -698,7 +700,8 @@ public class FragmentOptionsDisplay extends FragmentBase implements SharedPrefer
         swNavLastSync.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean checked) {
-                prefs.edit().putBoolean("nav_last_sync", checked).apply();
+                if (checked != prefs.getBoolean("nav_last_sync", !Helper.isSimple(getContext())))
+                    prefs.edit().putBoolean("nav_last_sync", checked).apply();
             }
         });
 
@@ -1251,7 +1254,8 @@ public class FragmentOptionsDisplay extends FragmentBase implements SharedPrefer
         swPreview.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean checked) {
-                prefs.edit().putBoolean("preview", checked).apply();
+                if (checked != prefs.getBoolean("preview", Helper.isSimple(getContext())))
+                    prefs.edit().putBoolean("preview", checked).apply();
                 swPreviewItalic.setEnabled(checked);
                 spPreviewLines.setEnabled(checked);
             }
@@ -1269,7 +1273,8 @@ public class FragmentOptionsDisplay extends FragmentBase implements SharedPrefer
         spPreviewLines.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int position, long id) {
-                prefs.edit().putInt("preview_lines", position + 1).apply();
+                if (position + 1 != prefs.getInt("preview_lines", Helper.isSimple(getContext()) ? 2 : 1))
+                    prefs.edit().putInt("preview_lines", position + 1).apply();
             }
 
             @Override
@@ -1401,7 +1406,8 @@ public class FragmentOptionsDisplay extends FragmentBase implements SharedPrefer
         swTextSeparators.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean checked) {
-                prefs.edit().putBoolean("text_separators", checked).apply();
+                if (checked != prefs.getBoolean("text_separators", !Helper.isSimple(getContext())))
+                    prefs.edit().putBoolean("text_separators", checked).apply();
             }
         });
 
@@ -1547,7 +1553,8 @@ public class FragmentOptionsDisplay extends FragmentBase implements SharedPrefer
         swTextFont.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean checked) {
-                prefs.edit().putBoolean("text_font", checked).apply();
+                if (checked != prefs.getBoolean("text_font", !Helper.isSimple(getContext())))
+                    prefs.edit().putBoolean("text_font", checked).apply();
             }
         });
 
