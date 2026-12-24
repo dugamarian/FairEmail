@@ -258,8 +258,8 @@ public class FragmentDialogIdentity extends FragmentDialogBase {
 
                 SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
                 boolean identities_asked = prefs.getBoolean("identities_asked", false);
-                if (identities_asked)
-                    return false;
+                if (identities_asked || Helper.isSimple(context))
+                    return false; // The sender can be selected while composing too
 
                 List<TupleIdentityEx> identities = db.identity().getComposableIdentities(null);
                 return (identities != null && identities.size() > 1);

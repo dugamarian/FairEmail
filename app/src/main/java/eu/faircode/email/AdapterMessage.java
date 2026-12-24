@@ -215,6 +215,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
     private String searched;
     private boolean searchedPartial;
     private ViewType viewType;
+    private boolean simple;
     private boolean compact;
     private int zoom;
     private String sort;
@@ -373,6 +374,9 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
         private ImageView ivBadge;
         private View vwColor;
         private ImageButton ibExpander;
+        private View vwUnread;
+        private TextView tvRecipients;
+        private ImageButton ibMenu;
         private ImageView ibFlagged;
         private ImageButton ibAvatar;
         private ImageButton ibVerified;
@@ -511,6 +515,9 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
         private ImageButton ibTools;
         private Flow buttons;
         private TextView tvReformatted;
+        private View llSimple;
+        private Button btnShowImages;
+        private Button btnShowFull;
         private TextView tvDecrypt;
         private TextView tvSignedData;
 
@@ -763,6 +770,9 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             ivBadge = itemView.findViewById(R.id.ivBadge);
             vwColor = itemView.findViewById(R.id.vwColor);
             ibExpander = itemView.findViewById(R.id.ibExpander);
+            vwUnread = itemView.findViewById(R.id.vwUnread);
+            tvRecipients = itemView.findViewById(R.id.tvRecipients);
+            ibMenu = itemView.findViewById(R.id.ibMenu);
             ibFlagged = itemView.findViewById(R.id.ibFlagged);
             ibAvatar = itemView.findViewById(R.id.ibAvatar);
             ibVerified = itemView.findViewById(R.id.ibVerified);
@@ -982,6 +992,13 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             buttons = vsBody.findViewById(R.id.buttons);
 
             tvReformatted = vsBody.findViewById(R.id.tvReformatted);
+            llSimple = vsBody.findViewById(R.id.llSimple);
+            btnShowImages = vsBody.findViewById(R.id.btnShowImages);
+            btnShowFull = vsBody.findViewById(R.id.btnShowFull);
+            if (simple) {
+                int dp10 = Helper.dp2pixels(context, 10);
+                vsBody.setPaddingRelative(dp10, 0, dp10, dp10);
+            }
             tvDecrypt = vsBody.findViewById(R.id.tvDecrypt);
             tvSignedData = vsBody.findViewById(R.id.tvSignedData);
 
@@ -1058,7 +1075,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
         }
 
         private void wire() {
-            final View touch = (viewType == ViewType.THREAD ? ibExpander : header);
+            final View touch = (viewType == ViewType.THREAD && !simple ? ibExpander : header);
             touch.setOnClickListener(this);
             if (touch == ibExpander)
                 header.post(new Runnable() {
@@ -1072,6 +1089,11 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                         header.setTouchDelegate(new TouchDelegate(rect, touch));
                     }
                 });
+
+            if (tvRecipients != null)
+                tvRecipients.setOnClickListener(this);
+            if (ibMenu != null)
+                ibMenu.setOnClickListener(this);
 
             itemView.addOnLayoutChangeListener(this);
             ibAvatar.setOnClickListener(this);
@@ -1112,6 +1134,8 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                 ibSaveAttachments.setOnClickListener(this);
                 ibDownloadAttachments.setOnClickListener(this);
 
+                btnShowImages.setOnClickListener(this);
+                btnShowFull.setOnClickListener(this);
                 ibFull.setOnClickListener(this);
                 ibFull.setOnLongClickListener(this);
                 ibImages.setOnClickListener(this);
@@ -1198,8 +1222,13 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
         }
 
         private void unwire() {
-            final View touch = (viewType == ViewType.THREAD ? ibExpander : header);
+            final View touch = (viewType == ViewType.THREAD && !simple ? ibExpander : header);
             touch.setOnClickListener(null);
+
+            if (tvRecipients != null)
+                tvRecipients.setOnClickListener(null);
+            if (ibMenu != null)
+                ibMenu.setOnClickListener(null);
 
             itemView.removeOnLayoutChangeListener(this);
             ibAvatar.setOnClickListener(null);
@@ -1240,6 +1269,8 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                 ibSaveAttachments.setOnClickListener(null);
                 ibDownloadAttachments.setOnClickListener(null);
 
+                btnShowImages.setOnClickListener(null);
+                btnShowFull.setOnClickListener(null);
                 ibFull.setOnClickListener(null);
                 ibFull.setOnLongClickListener(null);
                 ibImages.setOnClickListener(null);
@@ -1429,7 +1460,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                 ibExpander.setTag(expanded);
                 ibExpander.setImageLevel(expanded ? 0 /* less */ : 1 /* more */);
             }
-            if (viewType == ViewType.THREAD)
+            if (viewType == ViewType.THREAD && !simple)
                 ibExpander.setVisibility(EntityFolder.DRAFTS.equals(message.folderType) ? View.INVISIBLE : View.VISIBLE);
             else
                 ibExpander.setVisibility(View.GONE);
@@ -1544,7 +1575,9 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                     message.totalSize != null && ("size".equals(sort) || "attachments".equals(sort))
                             ? View.VISIBLE : View.GONE);
             SpannableStringBuilder time;
-            if (EntityMessage.PRIORITIY_HIGH.equals(message.importance) ||
+            if (simple && viewType == ViewType.THREAD && expanded)
+                time = new SpannableStringBuilderEx(Helper.getRelativeDateTimeSpanString(context, message.received, true));
+            else if (EntityMessage.PRIORITIY_HIGH.equals(message.importance) ||
                     EntityMessage.PRIORITIY_LOW.equals(message.importance))
                 time = new SpannableStringBuilderEx(Helper.getRelativeDateTimeSpanString(context, message.received, true));
             else if (date_time)
@@ -1630,7 +1663,13 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                 tvFolder.setText(ssb);
             }
 
-            tvFolder.setVisibility(compact && viewType != ViewType.THREAD ? View.GONE : View.VISIBLE);
+            if (simple)
+                tvFolder.setVisibility(viewType == ViewType.SEARCH ||
+                        (viewType == ViewType.THREAD && getItemCount() > 1 &&
+                                !inbox && !outgoing && !EntityFolder.DRAFTS.equals(message.folderType))
+                        ? View.VISIBLE : View.GONE);
+            else
+                tvFolder.setVisibility(compact && viewType != ViewType.THREAD ? View.GONE : View.VISIBLE);
 
             Spanned labels = getLabels(message);
             tvLabels.setText(labels);
@@ -1642,7 +1681,8 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                 ivThread.setVisibility(View.GONE);
             } else {
                 tvCount.setVisibility(threading && message.visible > 1 ? View.VISIBLE : View.GONE);
-                ivThread.setVisibility(selected || message.visible > 1 ? View.VISIBLE : View.GONE);
+                // Simple layout: no marker for the last opened conversation
+                ivThread.setVisibility((selected && !simple) || message.visible > 1 ? View.VISIBLE : View.GONE);
 
                 if (threading_unread)
                     tvCount.setText(context.getString(R.string.title_of,
@@ -1662,6 +1702,16 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
 
             // Expand warning
             bindExpandWarning(message, expanded);
+
+            if (simple && viewType == ViewType.THREAD) {
+                ibMenu.setVisibility(expanded && !outbox ? View.VISIBLE : View.GONE);
+                ((View) ibMenu.getParent()).setPaddingRelative(0, 0,
+                        Helper.dp2pixels(context, expanded && !outbox ? 4 : 16), 0);
+                tvRecipients.setVisibility(expanded ? View.VISIBLE : View.GONE);
+                // The start of the text says more than the repeated subject
+                tvSubject.setVisibility(expanded || !preview || TextUtils.isEmpty(message.preview)
+                        ? View.VISIBLE : View.GONE);
+            }
 
             // Message text preview
             int textColor = (contrast ? textColorPrimary : textColorSecondary);
@@ -1921,6 +1971,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             ibMore.setVisibility(View.GONE);
             vwEmpty.setVisibility(View.GONE);
             ibTools.setVisibility(View.GONE);
+            llSimple.setVisibility(View.GONE);
             clearButtons();
             tvReformatted.setVisibility(View.GONE);
             tvDecrypt.setVisibility(View.GONE);
@@ -2017,6 +2068,11 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                 }
             }
 
+            if (simple) {
+                bindSeenSimple(message);
+                return;
+            }
+
             if (textSize != 0) {
                 float fz_sender = (font_size_sender == null ? textSize : font_size_sender) * (message.unseen > 0 ? 1.1f : 1f);
                 float fz_subject = (font_size_subject == null ? textSize : font_size_subject) * 0.9f;
@@ -2051,6 +2107,43 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                 tvSize.setTextColor(colorUnseen);
                 tvTime.setTextColor(colorUnseen);
             }
+        }
+
+        private void bindSeenSimple(TupleMessageEx message) {
+            boolean unseen = (message.unseen > 0);
+            boolean expanded = (viewType == ViewType.THREAD && properties.getValue("expanded", message.id));
+
+            if (textSize != 0) {
+                float fz_sender = (font_size_sender == null ? textSize : font_size_sender) * 0.95f;
+                float fz_subject = (font_size_subject == null ? textSize : font_size_subject) *
+                        (expanded ? 1.3f : 0.85f);
+                tvFrom.setTextSize(TypedValue.COMPLEX_UNIT_PX, fz_sender);
+                tvSubject.setTextSize(TypedValue.COMPLEX_UNIT_PX, fz_subject);
+                tvPreview.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize * 0.85f);
+                tvTime.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize * 0.78f);
+                tvSize.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize * 0.78f);
+                tvCount.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize * 0.78f);
+                if (tvRecipients != null)
+                    tvRecipients.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize * 0.78f);
+            }
+
+            vwUnread.setVisibility(unseen && !expanded ? View.VISIBLE : View.INVISIBLE);
+
+            tvFrom.setTypeface(Helper.getTypeface(context, unseen || expanded));
+            tvFrom.setTextColor(textColorPrimary);
+
+            Typeface typeface = Helper.getTypeface(context, expanded);
+            if (subject_italic)
+                tvSubject.setTypeface(typeface, Typeface.ITALIC);
+            else
+                tvSubject.setTypeface(typeface);
+            tvSubject.setTextColor(unseen || expanded ? textColorPrimary : textColorSecondary);
+            tvSubject.setSingleLine(!expanded);
+            tvSubject.setEllipsize(expanded ? null : TextUtils.TruncateAt.END);
+
+            tvTime.setTextColor(textColorSecondary);
+            tvSize.setTextColor(textColorSecondary);
+            tvCount.setTextColor(textColorSecondary);
         }
 
         private void bindFlagged(TupleMessageEx message, boolean expanded) {
@@ -2089,7 +2182,10 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
 
             card.setCardBackgroundColor(color);
 
-            ibFlagged.setVisibility(flags || message.ui_flagged ? View.VISIBLE : View.GONE);
+            if (simple)
+                ibFlagged.setVisibility(flagged ? View.VISIBLE : View.GONE);
+            else
+                ibFlagged.setVisibility(flags || message.ui_flagged ? View.VISIBLE : View.GONE);
         }
 
         private void bindContactInfo(TupleMessageEx message, ContactInfo[] info, Address[] addresses) {
@@ -2179,10 +2275,10 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             bindAttachments(message, attachments, false, false);
 
             // Actions
-            vSeparator.setVisibility(View.VISIBLE);
+            vSeparator.setVisibility(simple ? View.GONE : View.VISIBLE);
             ibFull.setEnabled(false);
-            ibFull.setVisibility(View.VISIBLE);
-            ibImages.setVisibility(View.INVISIBLE);
+            ibFull.setVisibility(simple ? View.GONE : View.VISIBLE);
+            ibImages.setVisibility(simple ? View.GONE : View.INVISIBLE);
             ibAmp.setVisibility(View.GONE);
             ibDecrypt.setVisibility(View.GONE);
             ibVerify.setVisibility(View.GONE);
@@ -2219,6 +2315,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             ibMore.setVisibility(View.GONE);
             vwEmpty.setVisibility(View.GONE);
             ibTools.setVisibility(View.GONE);
+            llSimple.setVisibility(View.GONE);
             clearButtons();
             tvReformatted.setVisibility(View.GONE);
             tvDecrypt.setVisibility(View.GONE);
@@ -2269,6 +2366,13 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             ibArchiveBottom.setVisibility(View.GONE);
             ibMoveBottom.setVisibility(View.GONE);
             ibSeenBottom.setVisibility(View.GONE);
+
+            if (simple) {
+                // Prevent showing buttons while loading
+                grpMedia.setVisibility(View.GONE);
+                ibStoreMedia.setVisibility(View.GONE);
+                ibShareImages.setVisibility(View.GONE);
+            }
 
             db.attachment().liveAttachments(message.id).observe(cowner, new Observer<List<EntityAttachment>>() {
                 @Override
@@ -2416,7 +2520,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                     boolean expand_all = prefs.getBoolean("expand_all", false);
                     boolean expand_one = prefs.getBoolean("expand_one", true);
                     boolean swipe_reply = prefs.getBoolean("swipe_reply", false);
-                    boolean tools = prefs.getBoolean("message_tools", true);
+                    boolean tools = (prefs.getBoolean("message_tools", true) && !simple);
                     boolean button_junk = prefs.getBoolean("button_junk", true);
                     boolean button_trash = prefs.getBoolean("button_trash", true);
                     boolean button_archive = prefs.getBoolean("button_archive", true);
@@ -2453,6 +2557,8 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                     ibHide.setImageResource(message.ui_snoozed == null ? R.drawable.twotone_visibility_off_24 : R.drawable.twotone_visibility_24);
                     ibSeen.setImageResource(message.ui_seen ? R.drawable.twotone_mail_24 : R.drawable.twotone_drafts_24);
                     ibTrash.setTag(delete);
+                    ibInbox.setTag(inbox);
+                    ibJunk.setTag(report);
                     ibTrash.setImageResource(forever ? R.drawable.twotone_delete_forever_24 : R.drawable.twotone_delete_24);
                     ibTrash.setImageTintList(ColorStateList.valueOf(outbox ? colorWarning : colorControlNormal));
                     ibTrashBottom.setImageResource(forever ? R.drawable.twotone_delete_forever_24 : R.drawable.twotone_delete_24);
@@ -2491,12 +2597,12 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                     ibJunk.setVisibility(tools && button_junk && report ? View.VISIBLE : View.GONE);
                     ibInbox.setVisibility(tools && inbox ? View.VISIBLE : View.GONE);
                     ibMore.setVisibility(tools && !outbox ? View.VISIBLE : View.GONE);
-                    vwEmpty.setVisibility(outbox ? View.GONE : View.VISIBLE);
+                    vwEmpty.setVisibility(outbox || simple ? View.GONE : View.VISIBLE);
                     ibTools.setImageLevel(tools ? 0 : 1);
                     ibTools.setContentDescription(context.getString(tools ? R.string.title_less : R.string.title_more));
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
                         ibTools.setTooltipText(ibTools.getContentDescription());
-                    ibTools.setVisibility(outbox ? View.GONE : View.VISIBLE);
+                    ibTools.setVisibility(outbox || simple ? View.GONE : View.VISIBLE);
 
                     if (tools)
                         bindButtons(message);
@@ -2798,8 +2904,8 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             tvReceived.setVisibility(show_addresses ? View.VISIBLE : View.GONE);
             tvReceived.setText(DTF.format(message.received));
 
-            tvStoredTitle.setVisibility(show_addresses ? View.VISIBLE : View.GONE);
-            tvStored.setVisibility(show_addresses ? View.VISIBLE : View.GONE);
+            tvStoredTitle.setVisibility(show_addresses && !simple ? View.VISIBLE : View.GONE);
+            tvStored.setVisibility(show_addresses && !simple ? View.VISIBLE : View.GONE);
             tvStored.setText(DTF.format(message.stored));
 
             if (!message.duplicate)
@@ -2820,7 +2926,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             tvLanguage.setVisibility(showLanguage ? View.VISIBLE : View.GONE);
             tvLanguage.setText(message.language == null ? null : new Locale(message.language).getDisplayLanguage());
 
-            tvSubjectEx.setVisibility(show_addresses ? View.VISIBLE : View.GONE);
+            tvSubjectEx.setVisibility(show_addresses && !simple ? View.VISIBLE : View.GONE);
             tvSubjectEx.setText(message.subject);
             boolean homoSubject = TextHelper.isSingleScript(message.subject);
             tvSubjectEx.setTextColor(homoSubject ? textColorTertiary : colorError);
@@ -2840,6 +2946,9 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                 tvKeywordsEx.setVisibility(!show_addresses || keywords == null ? View.GONE : View.VISIBLE);
                 tvKeywordsEx.setText(keywords);
             }
+
+            if (simple)
+                bindRecipients(message, show_addresses);
 
             view.post(new RunnableEx("setTextIsSelectable") {
                 @Override
@@ -2884,6 +2993,45 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                     tvKeywordsEx.setTextIsSelectable(tvKeywordsEx.getVisibility() == View.VISIBLE && keywords_header);
                 }
             });
+        }
+
+        private void bindRecipients(TupleMessageEx message, boolean show_addresses) {
+            // One line in the header instead of a table; tap for the details
+            grpAddresses.setVisibility(View.GONE);
+            ivRaw.setVisibility(View.GONE);
+            ibSearchContact.setVisibility(View.GONE);
+            ibNotifyContact.setVisibility(View.GONE);
+            ibPinContact.setVisibility(View.GONE);
+            ibAddContact.setVisibility(View.GONE);
+
+            if (!show_addresses)
+                for (View v : new View[]{
+                        tvFromExTitle, tvFromEx, tvToTitle, tvTo, tvCcTitle, tvCc, tvBccTitle, tvBcc, ivList})
+                    v.setVisibility(View.GONE);
+
+            List<Address> recipients = new ArrayList<>();
+            for (Address[] a : new Address[][]{message.to, message.cc, message.bcc})
+                if (a != null)
+                    recipients.addAll(Arrays.asList(a));
+
+            SpannableStringBuilder ssb = new SpannableStringBuilderEx();
+            if (recipients.isEmpty())
+                ssb.append(MessageHelper.formatAddresses(message.from, MessageHelper.AddressFormat.EMAIL_ONLY, false));
+            else
+                ssb.append(context.getString(R.string.title_to)).append(' ')
+                        .append(formatAddresses(recipients.toArray(new Address[0]),
+                                MessageHelper.AddressFormat.NAME_ONLY, MAX_RECIPIENTS_COMPACT));
+            tvRecipients.setText(ssb);
+            tvRecipients.setContentDescription(ssb + ", " + context.getString(show_addresses
+                    ? R.string.title_accessibility_hide_addresses
+                    : R.string.title_accessibility_show_addresses));
+
+            int px = Math.round(tvRecipients.getTextSize() * 1.3f);
+            Drawable d = ContextCompat.getDrawable(context, show_addresses
+                    ? R.drawable.twotone_expand_less_24 : R.drawable.twotone_expand_more_24).mutate();
+            d.setTint(textColorSecondary);
+            d.setBounds(0, 0, px, px);
+            tvRecipients.setCompoundDrawablesRelative(null, null, d, null);
         }
 
         private void bindHeaders(TupleMessageEx message, boolean scroll) {
@@ -3089,9 +3237,10 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                         ConstraintLayout cl = (ConstraintLayout) vsBody;
                         cl.removeView(wvBody);
                         cl.addView(webView, wvBody.getLayoutParams());
-                        cl.setPadding(
-                                wvBody.getPaddingLeft(), wvBody.getPaddingTop(),
-                                wvBody.getPaddingRight(), wvBody.getPaddingBottom());
+                        if (!simple)
+                            cl.setPadding(
+                                    wvBody.getPaddingLeft(), wvBody.getPaddingTop(),
+                                    wvBody.getPaddingRight(), wvBody.getPaddingBottom());
 
                         wvBody = webView;
                     }
@@ -3153,7 +3302,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                     if (force_light && dark)
                         tvBody.setTextColor(textColorPrimaryInverse);
                     else
-                        tvBody.setTextColor(contrast ? textColorPrimary : colorRead);
+                        tvBody.setTextColor(contrast || simple ? textColorPrimary : colorRead);
                     tvBody.setTypeface(StyleHelper.getTypeface(display_font, context));
 
                     tvBody.setVisibility(View.VISIBLE);
@@ -3521,7 +3670,16 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                     boolean always_images = prefs.getBoolean("html_always_images", false);
 
                     // Show images
-                    ibImages.setVisibility(has_images && !(show_full && always_images) ? View.VISIBLE : View.INVISIBLE);
+                    ibImages.setVisibility(simple ? View.GONE
+                            : has_images && !(show_full && always_images) ? View.VISIBLE : View.INVISIBLE);
+                    if (simple) {
+                        boolean locked = (message.isEncrypted() && !message.isUnlocked());
+                        boolean show_images = properties.getValue("images", message.id);
+                        btnShowImages.setVisibility(show_images ? View.GONE : View.VISIBLE);
+                        btnShowFull.setVisibility(show_full || !Helper.hasWebView(context) ? View.GONE : View.VISIBLE);
+                        llSimple.setVisibility(has_images && !locked && !(show_images && show_full)
+                                ? View.VISIBLE : View.GONE);
+                    }
 
                     boolean inline = args.getBoolean("inline_encrypted");
                     boolean verifiable = message.isVerifiable() && !inline;
@@ -3545,7 +3703,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                             ? View.VISIBLE : View.GONE);
 
                     boolean reformatted_hint = prefs.getBoolean("reformatted_hint", true);
-                    tvReformatted.setVisibility(reformatted_hint && Helper.hasWebView(context) ? View.VISIBLE : View.GONE);
+                    tvReformatted.setVisibility(reformatted_hint && !simple && Helper.hasWebView(context) ? View.VISIBLE : View.GONE);
 
                     boolean signed_data = args.getBoolean("signed_data");
                     tvDecrypt.setVisibility(encrypted && !unlocked ? View.VISIBLE : View.GONE);
@@ -3763,9 +3921,12 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
 
             ibSeenBottom.setImageResource(message.ui_seen
                     ? R.drawable.twotone_mail_24 : R.drawable.twotone_drafts_24);
-            ibSeenBottom.setVisibility(message.uid != null ||
-                    message.accountProtocol == EntityAccount.TYPE_POP
-                    ? View.VISIBLE : View.INVISIBLE);
+            if (simple)
+                ibSeenBottom.setVisibility(View.GONE);
+            else
+                ibSeenBottom.setVisibility(message.uid != null ||
+                        message.accountProtocol == EntityAccount.TYPE_POP
+                        ? View.VISIBLE : View.INVISIBLE);
         }
 
         private void bindAttachments(final TupleMessageEx message, @Nullable List<EntityAttachment> attachments,
@@ -3819,20 +3980,21 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
 
             rvAttachment.setVisibility(show.size() > 0 && !hide_attachments ? View.VISIBLE : View.GONE);
 
-            vSeparatorAttachments.setVisibility(attachments.size() > 0 ? View.VISIBLE : View.GONE);
+            vSeparatorAttachments.setVisibility(attachments.size() > 0 && !simple ? View.VISIBLE : View.GONE);
 
             tvAttachments.setText(context.getResources()
                     .getQuantityString(R.plurals.title_attachments, attachments.size(), attachments.size()));
             tvAttachments.setVisibility(attachments.size() > 0 && hide_attachments ? View.VISIBLE : View.GONE);
 
             ibExpanderAttachments.setImageLevel(hide_attachments ? 1 /* more */ : 0 /* less */);
-            ibExpanderAttachments.setVisibility(attachments.size() > 0 ? View.VISIBLE : View.GONE);
+            ibExpanderAttachments.setVisibility(attachments.size() > 0 && (!simple || hide_attachments) ? View.VISIBLE : View.GONE);
 
             cbInline.setChecked(show_inline);
             cbInline.setVisibility(has_inline && !hide_attachments ? View.VISIBLE : View.GONE);
 
-            ibSaveAttachments.setVisibility(available > 1 && unavailable == 0 && !hide_attachments ? View.VISIBLE : View.GONE);
-            ibDownloadAttachments.setVisibility(downloadable > 1 && suitable && !hide_attachments ? View.VISIBLE : View.GONE);
+            // Simple layout: save all is in the menu of the message
+            ibSaveAttachments.setVisibility(available > 1 && unavailable == 0 && !hide_attachments && !simple ? View.VISIBLE : View.GONE);
+            ibDownloadAttachments.setVisibility(downloadable > 1 && suitable && !hide_attachments && !simple ? View.VISIBLE : View.GONE);
             tvNoInternetAttachments.setVisibility(downloading && !suitable && !hide_attachments ? View.VISIBLE : View.GONE);
 
             rvAttachment.post(new Runnable() {
@@ -3869,7 +4031,16 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                     }
                 }
                 adapterMedia.set(media);
-                grpMedia.setVisibility(media.size() > 0 ? View.VISIBLE : View.GONE);
+                boolean show_media = (media.size() > 0);
+                if (simple && show_media) {
+                    show_media = false;
+                    for (EntityAttachment attachment : media)
+                        if (attachment.available) {
+                            show_media = true;
+                            break;
+                        }
+                }
+                grpMedia.setVisibility(show_media ? View.VISIBLE : View.GONE);
 
                 ibStoreMedia.setVisibility(
                         iavailable > 0 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
@@ -4612,8 +4783,14 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             else if (id == R.id.ibAddContact)
                 onAddContact(message);
             else if (viewType == ViewType.THREAD) {
-                if (id == R.id.ibExpanderAddress) {
+                if (id == R.id.ibExpanderAddress || id == R.id.tvRecipients) {
                     onToggleAddresses(message);
+                } else if (id == R.id.ibMenu) {
+                    onActionMore(message);
+                } else if (id == R.id.btnShowImages) {
+                    onShow(message, false);
+                } else if (id == R.id.btnShowFull) {
+                    onShow(message, true);
                 } else if (id == R.id.ibCopyHeaders) {
                     onCopyHeaders(message);
                 } else if (id == R.id.ibCloseHeaders) {
@@ -5615,6 +5792,8 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                                 .putExtra("id", message.id));
             else {
                 boolean expanded = !properties.getValue("expanded", message.id);
+                if (simple && !expanded && getItemCount() == 1)
+                    return; // There is nothing else to show
                 properties.setExpanded(message, expanded, expanded);
             }
         }
@@ -6450,6 +6629,92 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
         }
 
         private void onActionMore(TupleMessageEx message) {
+            if (simple && parentFragment instanceof FragmentMessages)
+                showSheet(message, (FragmentMessages) parentFragment);
+            else
+                showMore(message);
+        }
+
+        private void showSheet(TupleMessageEx message, FragmentMessages fragment) {
+            boolean show_full = properties.getValue("full", message.id);
+            boolean locked = (message.isEncrypted() && !message.isUnlocked());
+            boolean remote = (message.uid != null || message.accountProtocol != EntityAccount.TYPE_IMAP);
+            int recipients =
+                    (message.to == null ? 0 : message.to.length) +
+                            (message.cc == null ? 0 : message.cc.length);
+            boolean delete = (ibTrash != null && Boolean.TRUE.equals(ibTrash.getTag()));
+            boolean inbox = (ibInbox != null && Boolean.TRUE.equals(ibInbox.getTag()));
+            boolean report = (ibJunk != null && Boolean.TRUE.equals(ibJunk.getTag()));
+
+            BottomSheetMenu sheet = new BottomSheetMenu(context, powner, message.subject);
+
+            sheet.addTile(R.drawable.twotone_reply_24, R.string.title_reply, message.content,
+                    () -> fragment.onSimpleReply(message, "reply", getSelectedText()));
+            if (recipients > 1)
+                sheet.addTile(R.drawable.twotone_reply_all_24, R.string.title_simple_reply_all, message.content,
+                        () -> fragment.onSimpleReply(message, "reply_all", getSelectedText()));
+            sheet.addTile(R.drawable.twotone_forward_24, R.string.title_forward, message.content,
+                    () -> fragment.onSimpleReply(message, "forward", null));
+            sheet.addTile(R.drawable.twotone_delete_24, R.string.title_delete,
+                    message.uid == null || !message.folderReadOnly,
+                    () -> onActionTrash(message, delete));
+
+            if (remote) {
+                sheet.addItem(message.ui_seen ? R.drawable.twotone_mail_24 : R.drawable.twotone_drafts_24,
+                        message.ui_seen ? R.string.title_unseen : R.string.title_seen,
+                        () -> onToggleSeen(message));
+                sheet.addItem(message.ui_flagged ? R.drawable.twotone_star_border_24 : R.drawable.baseline_star_24,
+                        message.ui_flagged ? R.string.title_unflag : R.string.title_flag,
+                        () -> onToggleFlag(message));
+            }
+            sheet.addItem(R.drawable.twotone_timelapse_24, R.string.title_snooze,
+                    () -> onMenuSnooze(message));
+
+            sheet.nextGroup();
+            if (inbox)
+                sheet.addItem(R.drawable.twotone_inbox_24, R.string.title_simple_move_inbox,
+                        () -> onActionInbox(message));
+            if (report)
+                sheet.addItem(R.drawable.twotone_report_24, R.string.title_report_spam,
+                        () -> onActionJunk(message));
+            if (message.unsubscribe != null)
+                sheet.addItem(R.drawable.twotone_unsubscribe_24, R.string.title_unsubscribe,
+                        () -> onActionUnsubscribe(message));
+
+            sheet.nextGroup();
+            int available = 0;
+            List<EntityAttachment> attachments = properties.getAttachments(message.id);
+            if (attachments != null)
+                for (EntityAttachment attachment : attachments)
+                    if (attachment.available && attachment.subsequence == null && attachment.isAttachment())
+                        available++;
+            if (available > 1)
+                sheet.addItem(R.drawable.twotone_save_alt_24, R.string.title_simple_save_attachments,
+                        () -> onSaveAttachments(message));
+            if (message.content && !locked) {
+                if (Helper.hasWebView(context))
+                    sheet.addItem(R.drawable.twotone_article_24,
+                            show_full ? R.string.title_simple_show_simplified : R.string.title_simple_show_original,
+                            () -> onShow(message, true));
+                if (DeepL.isAvailable(context))
+                    sheet.addItem(R.drawable.twotone_translate_24, R.string.title_translate,
+                            () -> onActionTranslate(message));
+                sheet.addItem(R.drawable.twotone_share_24, R.string.title_share,
+                        () -> onMenuShare(message, false));
+                if (Helper.hasWebView(context) && Helper.canPrint(context))
+                    sheet.addItem(R.drawable.twotone_print_24, R.string.title_print,
+                            () -> onMenuPrint(message));
+            }
+            sheet.addItem(R.drawable.twotone_format_size_24, R.string.title_zoom, fragment::onMenuZoom);
+
+            sheet.nextGroup();
+            sheet.addItem(R.drawable.twotone_more_horiz_24, R.string.title_simple_more_options,
+                    () -> showMore(message));
+
+            sheet.show();
+        }
+
+        private void showMore(TupleMessageEx message) {
             boolean show_headers = properties.getValue("headers", message.id);
             boolean full = properties.getValue("full", message.id);
             boolean dark = Helper.isDarkTheme(context);
@@ -6457,8 +6722,10 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
 
             boolean experiments = prefs.getBoolean("experiments", false);
 
-            PopupMenuLifecycle popupMenu = new PopupMenuLifecycle(context, powner, ibMore == null ? view : ibMore);
+            PopupMenuLifecycle popupMenu = new PopupMenuLifecycle(context, powner,
+                    ibMenu != null ? ibMenu : ibMore == null ? view : ibMore);
             popupMenu.inflate(R.menu.popup_message_more);
+            popupMenu.getMenu().findItem(R.id.menu_button).setVisible(!simple);
 
             popupMenu.getMenu().findItem(R.id.menu_unseen)
                     .setTitle(message.ui_seen ? R.string.title_unseen : R.string.title_seen)
@@ -8175,7 +8442,8 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                     ivBadge.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
                     vwColor.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
 
-                    if (ibExpander.getVisibility() == View.VISIBLE)
+                    if (ibExpander.getVisibility() == View.VISIBLE ||
+                            (simple && viewType == ViewType.THREAD))
                         info.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.ibExpander,
                                 context.getString(expanded ? R.string.title_accessibility_collapse : R.string.title_accessibility_expand)));
                     ibExpander.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
@@ -8481,9 +8749,10 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
         this.searched = searched;
         this.searchedPartial = searchedPartial;
         this.viewType = viewType;
-        this.compact = compact;
+        this.simple = Helper.isSimple(parentFragment.getContext());
+        this.compact = (compact && !simple);
         this.zoom = zoom;
-        this.large_buttons = large_buttons;
+        this.large_buttons = (large_buttons && !simple);
         this.sort = sort;
         this.ascending = ascending;
         this.filter_duplicates = filter_duplicates;
@@ -8548,15 +8817,15 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
         boolean favicons = prefs.getBoolean("favicons", false);
         boolean generated = prefs.getBoolean("generated_icons", true);
 
-        this.date = prefs.getBoolean("date", true);
+        this.date = (prefs.getBoolean("date", true) && !simple);
         this.date_week = prefs.getBoolean("date_week", false);
-        this.date_fixed = (!date && prefs.getBoolean("date_fixed", false));
+        this.date_fixed = (!date && !simple && prefs.getBoolean("date_fixed", false));
         this.date_time = prefs.getBoolean("date_time", false);
-        this.cards = prefs.getBoolean("cards", true);
+        this.cards = (prefs.getBoolean("cards", true) && !simple);
         this.shadow_unread = prefs.getBoolean("shadow_unread", false);
         this.shadow_border = prefs.getBoolean("shadow_border", true);
         this.shadow_highlight = prefs.getBoolean("shadow_highlight", false);
-        this.tabular_unread_bg = prefs.getBoolean("tabular_unread_bg", true);
+        this.tabular_unread_bg = (prefs.getBoolean("tabular_unread_bg", true) && !simple);
         this.threading = prefs.getBoolean("threading", true);
         this.threading_unread = threading && prefs.getBoolean("threading_unread", false);
         this.indentation = prefs.getBoolean("indentation", false);
@@ -8581,7 +8850,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
         this.reverse_addresses = prefs.getBoolean("reverse_addresses", true);
         this.reverse_always = prefs.getBoolean("reverse_always", false);
 
-        this.subject_top = prefs.getBoolean("subject_top", false);
+        this.subject_top = (prefs.getBoolean("subject_top", false) && !simple);
 
         int fz_sender = prefs.getInt("font_size_sender", -1);
         if (fz_sender >= 0)
@@ -8592,17 +8861,17 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             font_size_subject = Helper.getTextSize(context, fz_subject);
 
         this.subject_italic = prefs.getBoolean("subject_italic", false);
-        this.sender_ellipsize = prefs.getString("sender_ellipsize", compact ? "end" : "full");
-        this.subject_ellipsize = prefs.getString("subject_ellipsize", "full");
+        this.sender_ellipsize = (simple ? "end" : prefs.getString("sender_ellipsize", compact ? "end" : "full"));
+        this.subject_ellipsize = (simple ? "end" : prefs.getString("subject_ellipsize", "full"));
         this.show_filtered = prefs.getBoolean("show_filtered", false);
         this.keywords_header = prefs.getBoolean("keywords_header", false);
         this.labels_header = prefs.getBoolean("labels_header", true);
         this.flags = prefs.getBoolean("flags", true);
         this.flags_background = prefs.getBoolean("flags_background", false);
-        this.preview = prefs.getBoolean("preview", false);
+        this.preview = prefs.getBoolean("preview", simple);
         this.preview_italic = prefs.getBoolean("preview_italic", false);
-        this.preview_lines = prefs.getInt("preview_lines", 1);
-        this.align_header = prefs.getBoolean("align_header", false);
+        this.preview_lines = prefs.getInt("preview_lines", simple && viewType != ViewType.THREAD ? 2 : 1);
+        this.align_header = (prefs.getBoolean("align_header", false) && !simple);
         this.message_zoom = prefs.getInt("message_zoom", 100);
         this.line_spacing = prefs.getInt("line_spacing", 100);
         this.attachments_alt = prefs.getBoolean("attachments_alt", false);
@@ -9265,6 +9534,9 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
     }
 
     void setCompact(boolean compact) {
+        if (simple)
+            return;
+
         String sender_ellipsize = prefs.getString("sender_ellipsize", compact ? "end" : "full");
         String subject_ellipsize = prefs.getString("subject_ellipsize", "full");
 
@@ -9385,6 +9657,9 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
 
         if (filter_trash && EntityFolder.TRASH.equals(message.folderType) && !all(EntityFolder.TRASH))
             return R.layout.item_message_duplicate;
+
+        if (simple)
+            return (viewType == ViewType.THREAD ? R.layout.item_message_simple_thread : R.layout.item_message_simple);
 
         return (compact ? R.layout.item_message_compact : R.layout.item_message_normal);
     }

@@ -43,6 +43,7 @@ public class ViewCardOptional extends CardView {
     private int margin_side;
     private int content;
     private boolean fill = false;
+    private boolean plain = false;
     private Integer color = null;
 
     public ViewCardOptional(@NonNull Context context) {
@@ -83,7 +84,19 @@ public class ViewCardOptional extends CardView {
     private void init(Context context, AttributeSet attrs) {
         TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.ViewCardOptional);
         fill = a.getBoolean(R.styleable.ViewCardOptional_fillContent, false);
+        plain = a.getBoolean(R.styleable.ViewCardOptional_plain, false);
         a.recycle();
+
+        if (plain) {
+            // Edge to edge, without a container
+            cards = false;
+            margin = 0;
+            margin_side = 0;
+            content = 0;
+            setRadius(0);
+            setClipToOutline(false);
+            super.setCardBackgroundColor(Color.TRANSPARENT);
+        }
     }
 
     Drawable getOutline(int color) {
@@ -120,7 +133,7 @@ public class ViewCardOptional extends CardView {
             this.color = color;
 
             SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getContext());
-            boolean cards = prefs.getBoolean("cards", true);
+            boolean cards = (!plain && prefs.getBoolean("cards", true));
             if (cards && color == Color.TRANSPARENT)
                 color = Helper.resolveColor(getContext(), R.attr.colorCardBackground);
 

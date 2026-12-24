@@ -535,6 +535,38 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/buttons" />
 
+    <!-- Simple layout only -->
+    <LinearLayout
+        android:id="@+id/llSimple"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="6dp"
+        android:paddingBottom="6dp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvReformatted">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnShowImages"
+            style="@style/simpleActionStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:text="@string/title_simple_show_images"
+            app:icon="@drawable/twotone_image_24" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnShowFull"
+            style="@style/simpleActionStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:text="@string/title_simple_show_original"
+            app:icon="@drawable/twotone_article_24" />
+    </LinearLayout>
+
     <TextView
         android:id="@+id/tvDecrypt"
         android:layout_width="0dp"
@@ -546,7 +578,7 @@
         android:textStyle="italic"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvReformatted" />
+        app:layout_constraintTop_toBottomOf="@id/llSimple" />
 
     <TextView
         android:id="@+id/tvSignedData"

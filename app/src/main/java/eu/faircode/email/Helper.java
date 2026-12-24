@@ -2542,6 +2542,12 @@ public class Helper {
             return DateUtils.getRelativeTimeSpanString(context, millis);
     }
 
+    static boolean isSimple(Context context) {
+        // Simple layout: just the essentials, all other actions are in the menu of a message
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        return prefs.getBoolean("simple_view", true);
+    }
+
     static String formatHour(Context context, int minutes) {
         Calendar cal = Calendar.getInstance();
         cal.set(Calendar.HOUR_OF_DAY, minutes / 60);

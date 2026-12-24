@@ -101,6 +101,30 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tvLayoutHint" />
 
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/swSimple"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:checked="true"
+                    android:text="@string/title_simple_view"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/btnTheme"
+                    app:switchPadding="12dp" />
+
+                <TextView
+                    android:id="@+id/tvSimpleHint"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="48dp"
+                    android:text="@string/title_simple_view_hint"
+                    android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                    android:textStyle="italic"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/swSimple" />
+
                 <TextView
                     android:id="@+id/tvStartup"
                     android:layout_width="0dp"
@@ -112,7 +136,7 @@
                     android:textColor="?android:attr/textColorPrimary"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/btnTheme" />
+                    app:layout_constraintTop_toBottomOf="@id/tvSimpleHint" />
 
                 <eu.faircode.email.SpinnerEx
                     android:id="@+id/spStartup"

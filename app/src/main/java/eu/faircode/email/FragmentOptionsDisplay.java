@@ -69,6 +69,7 @@ public class FragmentOptionsDisplay extends FragmentBase implements SharedPrefer
     private ImageButton ibHelp;
     private Button btnTheme;
     private Spinner spStartup;
+    private SwitchCompat swSimple;
     private SwitchCompat swDate;
     private SwitchCompat swDateWeek;
     private SwitchCompat swDateFixed;
@@ -220,7 +221,7 @@ public class FragmentOptionsDisplay extends FragmentBase implements SharedPrefer
     final static int[] account_color_sizes = {3, 6, 12};
 
     final static List<String> RESET_OPTIONS = Collections.unmodifiableList(Arrays.asList(
-            "theme", "startup",
+            "theme", "simple_view", "startup",
             "date", "date_week", "date_fixed", "date_bold", "date_time", "group_category",
             "cards", "beige", "tabular_card_bg", "shadow_unread", "shadow_border", "shadow_highlight", "dividers", "tabular_unread_bg",
             "portrait2", "portrait2c", "landscape", "close_pane", "column_width",
@@ -258,6 +259,7 @@ public class FragmentOptionsDisplay extends FragmentBase implements SharedPrefer
         ibHelp = view.findViewById(R.id.ibHelp);
         btnTheme = view.findViewById(R.id.btnTheme);
         spStartup = view.findViewById(R.id.spStartup);
+        swSimple = view.findViewById(R.id.swSimple);
         swDate = view.findViewById(R.id.swDate);
         swDateWeek = view.findViewById(R.id.swDateWeek);
         swDateFixed = view.findViewById(R.id.swDateFixed);
@@ -453,6 +455,14 @@ public class FragmentOptionsDisplay extends FragmentBase implements SharedPrefer
             @Override
             public void onNothingSelected(AdapterView<?> parent) {
                 prefs.edit().remove("startup").apply();
+            }
+        });
+
+        swSimple.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton compoundButton, boolean checked) {
+                prefs.edit().putBoolean("simple_view", checked).apply();
+                setOptions();
             }
         });
 
@@ -1644,16 +1654,20 @@ public class FragmentOptionsDisplay extends FragmentBase implements SharedPrefer
                     break;
                 }
 
+            boolean simple = Helper.isSimple(getContext());
+            swSimple.setChecked(simple);
             swDate.setChecked(prefs.getBoolean("date", true));
+            swDate.setEnabled(!simple);
             swDateWeek.setChecked(prefs.getBoolean("date_week", false));
-            swDateWeek.setEnabled(swDate.isChecked());
+            swDateWeek.setEnabled(swDate.isChecked() && !simple);
             swDateFixed.setChecked(prefs.getBoolean("date_fixed", false));
-            swDateFixed.setEnabled(!swDate.isChecked());
+            swDateFixed.setEnabled(!swDate.isChecked() && !simple);
             swDateBold.setChecked(prefs.getBoolean("date_bold", false));
-            swDateBold.setEnabled(swDate.isChecked() || swDateFixed.isChecked());
+            swDateBold.setEnabled((swDate.isChecked() || swDateFixed.isChecked()) && !simple);
             swDateTime.setChecked(prefs.getBoolean("date_time", false));
             swCategory.setChecked(prefs.getBoolean("group_category", false));
             swCards.setChecked(prefs.getBoolean("cards", true));
+            swCards.setEnabled(!simple);
             swBeige.setChecked(prefs.getBoolean("beige", false));
             swTabularBackground.setChecked(prefs.getBoolean("tabular_card_bg", false));
             swShadow.setChecked(prefs.getBoolean("shadow_unread", false));
@@ -1681,9 +1695,9 @@ public class FragmentOptionsDisplay extends FragmentBase implements SharedPrefer
 
             swHideToolbar.setChecked(prefs.getBoolean("hide_toolbar", !BuildConfig.PLAY_STORE_RELEASE));
             swEdgeToEdge.setChecked(prefs.getBoolean("edge_to_edge", false));
-            swNavOptions.setChecked(prefs.getBoolean("nav_options", true));
+            swNavOptions.setChecked(prefs.getBoolean("nav_options", !simple));
             swNavCategories.setChecked(prefs.getBoolean("nav_categories", false));
-            swNavLastSync.setChecked(prefs.getBoolean("nav_last_sync", true));
+            swNavLastSync.setChecked(prefs.getBoolean("nav_last_sync", !simple));
             swNavMessageCount.setChecked(prefs.getBoolean("nav_count", false));
             swNavUnseenDrafts.setChecked(prefs.getBoolean("nav_unseen_drafts", false));
             swNavPinnedCount.setChecked(prefs.getBoolean("nav_count_pinned", false));
@@ -1804,10 +1818,10 @@ public class FragmentOptionsDisplay extends FragmentBase implements SharedPrefer
             swLabels.setChecked(prefs.getBoolean("labels_header", true));
             swFlags.setChecked(prefs.getBoolean("flags", true));
             swFlagsBackground.setChecked(prefs.getBoolean("flags_background", false));
-            swPreview.setChecked(prefs.getBoolean("preview", false));
+            swPreview.setChecked(prefs.getBoolean("preview", simple));
             swPreviewItalic.setChecked(prefs.getBoolean("preview_italic", false));
             swPreviewItalic.setEnabled(swPreview.isChecked());
-            spPreviewLines.setSelection(prefs.getInt("preview_lines", 1) - 1);
+            spPreviewLines.setSelection(prefs.getInt("preview_lines", simple ? 2 : 1) - 1);
             spPreviewLines.setEnabled(swPreview.isChecked());
             swAlignHeader.setChecked(prefs.getBoolean("align_header", false));
 
@@ -1841,7 +1855,7 @@ public class FragmentOptionsDisplay extends FragmentBase implements SharedPrefer
             }
 
             swMonospacedPre.setChecked(prefs.getBoolean("monospaced_pre", false));
-            swTextSeparators.setChecked(prefs.getBoolean("text_separators", true));
+            swTextSeparators.setChecked(prefs.getBoolean("text_separators", !simple));
             swCollapseQuotes.setChecked(prefs.getBoolean("collapse_quotes", false));
             swImagesPlaceholders.setChecked(prefs.getBoolean("image_placeholders", true));
             swImagesInline.setChecked(prefs.getBoolean("inline_images", false));
@@ -1866,7 +1880,7 @@ public class FragmentOptionsDisplay extends FragmentBase implements SharedPrefer
             swBackgroundColor.setChecked(prefs.getBoolean("background_color", false));
             swTextColor.setChecked(prefs.getBoolean("text_color", true));
             swTextSize.setChecked(prefs.getBoolean("text_size", true));
-            swTextFont.setChecked(prefs.getBoolean("text_font", true));
+            swTextFont.setChecked(prefs.getBoolean("text_font", !simple));
             swTextAlign.setChecked(prefs.getBoolean("text_align", true));
             swTextTitles.setChecked(prefs.getBoolean("text_titles", false));
             swAuthentication.setChecked(prefs.getBoolean("authentication", true));

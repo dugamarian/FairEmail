@@ -472,14 +472,14 @@ public class HtmlHelper {
         boolean background_color = (!view || (!bw && prefs.getBoolean("background_color", false)));
         boolean text_color = (!view || (!bw && prefs.getBoolean("text_color", true)));
         boolean text_size = (!view || prefs.getBoolean("text_size", true));
-        boolean text_font = (!view || prefs.getBoolean("text_font", true));
+        boolean text_font = (!view || prefs.getBoolean("text_font", !Helper.isSimple(context)));
         boolean text_align = prefs.getBoolean("text_align", true);
         boolean text_titles = prefs.getBoolean("text_titles", false);
         boolean display_hidden = prefs.getBoolean("display_hidden", false);
         boolean disable_tracking = prefs.getBoolean("disable_tracking", true);
         boolean parse_classes = prefs.getBoolean("parse_classes", true);
         boolean inline_images = prefs.getBoolean("inline_images", false);
-        boolean text_separators = prefs.getBoolean("text_separators", true);
+        boolean text_separators = prefs.getBoolean("text_separators", !Helper.isSimple(context));
         boolean image_placeholders = prefs.getBoolean("image_placeholders", true);
 
         boolean dark = Helper.isDarkTheme(context);

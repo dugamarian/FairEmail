@@ -743,7 +743,7 @@ public class FragmentOptionsBehavior extends FragmentBase implements SharedPrefe
             swPullAll.setEnabled(swPull.isChecked());
             swAutoScroll.setChecked(prefs.getBoolean("autoscroll", false));
             swQuickFilter.setChecked(prefs.getBoolean("quick_filter", false));
-            swQuickScroll.setChecked(prefs.getBoolean("quick_scroll", true));
+            swQuickScroll.setChecked(prefs.getBoolean("quick_scroll", !Helper.isSimple(getContext())));
             swQuickActions.setChecked(prefs.getBoolean("quick_actions", true));
 
             int swipe_sensitivity = prefs.getInt("swipe_sensitivity", DEFAULT_SWIPE_SENSITIVITY);
@@ -765,7 +765,7 @@ public class FragmentOptionsBehavior extends FragmentBase implements SharedPrefe
             swExpandAll.setChecked(prefs.getBoolean("expand_all", false));
             swExpandOne.setChecked(prefs.getBoolean("expand_one", true));
             swExpandOne.setEnabled(!swExpandAll.isChecked());
-            swCollapseMultiple.setChecked(prefs.getBoolean("collapse_multiple", true));
+            swCollapseMultiple.setChecked(prefs.getBoolean("collapse_multiple", !Helper.isSimple(getContext())));
 
             int seen_delay = prefs.getInt("seen_delay", 0);
             for (int pos = 0; pos < undoValues.length; pos++)

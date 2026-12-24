@@ -21,6 +21,20 @@
         app:showAsAction="always" />
 
     <item
+        android:id="@+id/menu_above"
+        android:icon="@drawable/twotone_expand_less_24"
+        android:title="@string/title_simple_above"
+        android:visible="false"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/menu_below"
+        android:icon="@drawable/twotone_expand_more_24"
+        android:title="@string/title_simple_below"
+        android:visible="false"
+        app:showAsAction="always" />
+
+    <item
         android:id="@+id/menu_folders"
         android:actionLayout="@layout/action_button"
         android:icon="@drawable/twotone_folder_special_24"

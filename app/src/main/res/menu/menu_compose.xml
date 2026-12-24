@@ -20,10 +20,45 @@
         app:showAsAction="always" />
 
     <item
+        android:id="@+id/menu_attach"
+        android:icon="@drawable/twotone_attachment_24"
+        android:title="@string/title_add_attachment"
+        android:visible="false"
+        app:showAsAction="always" />
+
+    <item
         android:id="@+id/menu_send"
         android:icon="@drawable/twotone_send_24"
         android:title="@string/title_send"
         app:showAsAction="always" />
+
+    <!-- Simple layout -->
+    <group android:id="@+id/group_draft">
+        <item
+            android:id="@+id/menu_store"
+            android:icon="@drawable/twotone_save_alt_24"
+            android:title="@string/title_simple_save_draft"
+            android:visible="false"
+            app:showAsAction="never" />
+        <item
+            android:id="@+id/menu_undo"
+            android:icon="@drawable/twotone_undo_24"
+            android:title="@string/title_undo"
+            android:visible="false"
+            app:showAsAction="never" />
+        <item
+            android:id="@+id/menu_redo"
+            android:icon="@drawable/twotone_redo_24"
+            android:title="@string/title_redo"
+            android:visible="false"
+            app:showAsAction="never" />
+        <item
+            android:id="@+id/menu_discard"
+            android:icon="@drawable/twotone_delete_24"
+            android:title="@string/title_simple_discard_draft"
+            android:visible="false"
+            app:showAsAction="never" />
+    </group>
 
     <group android:id="@+id/group_appearance">
         <item

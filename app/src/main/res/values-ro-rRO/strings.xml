@@ -1359,7 +1359,7 @@
     <string name="title_copy">Copiere &#8230;</string>
     <string name="title_copy_to">Copiază în &#8230;</string>
     <string name="title_subscribe">Abonare</string>
-    <string name="title_delete">Şterge</string>
+    <string name="title_delete">Șterge</string>
     <string name="title_delete_all">Ștergeți tot</string>
     <string name="title_more">Mai mult</string>
     <string name="title_less">Mai puțin</string>
@@ -2454,4 +2454,22 @@
         <item>Altele</item>
         <item>Mobil</item>
     </string-array>
+
+    <string name="title_simple_view">Aspect simplu</string>
+    <string name="title_simple_view_hint">Afișează doar esențialul, celelalte acțiuni sunt în meniul mesajului</string>
+    <string name="title_simple_archive">Arhivează</string>
+    <string name="title_simple_reply_all">Răspunde tuturor</string>
+    <string name="title_simple_show_images">Arată imaginile</string>
+    <string name="title_simple_show_original">Mesajul original</string>
+    <string name="title_simple_show_simplified">Mesajul simplificat</string>
+    <string name="title_simple_move_inbox">Mută în Primite</string>
+    <string name="title_simple_more_options">Mai multe opțiuni</string>
+    <string name="title_simple_reply_sender">Răspunde expeditorului</string>
+    <string name="title_simple_unread">%1$s necitite</string>
+    <string name="title_simple_save_attachments">Salvează atașamentele</string>
+    <string name="title_simple_save_draft">Salvează ciorna</string>
+    <string name="title_simple_discard_draft">Șterge ciorna</string>
+    <string name="title_simple_compose">Mesaj nou</string>
+    <string name="title_simple_above">Mesajul de deasupra</string>
+    <string name="title_simple_below">Mesajul de dedesubt</string>
 </resources>

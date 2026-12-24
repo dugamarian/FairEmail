@@ -3067,4 +3067,22 @@
     <string name="fingerprint_fdroid" translatable="false">77CD40058858DC3A38523E01C227A39AA019F88B</string>
     <string name="fingerprint_amazon" translatable="false">200D0AA43A8ADBC7BB8237023C1553F4753CA7D2</string>
     <string name="public_key" translatable="false">MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtFbxEbzL8u5accPGgBw/XdyiSS5BBE6ZQ9ELpKyJ/OQN+kdYniCAOw3lsQ/GuJScy4Y2HobqbBgLL8GLHG+Yu2EHC9dLjA3v2Mc25vvnfn86BsrpQvz1poN2n+roTBdq09FWbtebJ8m0hDBVmtfRi7RhTKIL4No3kodLhksdnucKjcFheubebWKgpmvbmw7NwuELhaZmyhw8WTtnQ4rZPMhjY1JJZgzwNExXgD7zzg4pJPkuQlfkuRkkvBpHpi3C7VDnYjrBlLHngI4wv3wxQBVwJqlvAT9PmX8dOVnTsWWdJdLQBZVWphuqVY54kjBIovN+o8w03WjsV9QiOQq+XwIDAQAB</string>
+
+    <string name="title_simple_view">Simple layout</string>
+    <string name="title_simple_view_hint">Show just the essentials, all other actions are in the menu of a message</string>
+    <string name="title_simple_archive">Archive</string>
+    <string name="title_simple_reply_all">Reply all</string>
+    <string name="title_simple_show_images">Show images</string>
+    <string name="title_simple_show_original">Original message</string>
+    <string name="title_simple_show_simplified">Simplified message</string>
+    <string name="title_simple_move_inbox">Move to inbox</string>
+    <string name="title_simple_more_options">More options</string>
+    <string name="title_simple_reply_sender">Reply to sender</string>
+    <string name="title_simple_unread">%1$s unread</string>
+    <string name="title_simple_save_attachments">Save attachments</string>
+    <string name="title_simple_save_draft">Save draft</string>
+    <string name="title_simple_discard_draft">Delete draft</string>
+    <string name="title_simple_compose">New message</string>
+    <string name="title_simple_above">Message above</string>
+    <string name="title_simple_below">Message below</string>
 </resources>

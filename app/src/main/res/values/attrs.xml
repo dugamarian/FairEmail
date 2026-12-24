@@ -8,5 +8,6 @@
     </declare-styleable>
     <declare-styleable name="ViewCardOptional">
         <attr name="fillContent" format="boolean" />
+        <attr name="plain" format="boolean" />
     </declare-styleable>
 </resources>

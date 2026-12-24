@@ -75,6 +75,7 @@ public class FragmentDialogDownloadAttachments extends FragmentDialogBase {
                     protected void onPreExecute(Bundle args) {
                         tvRemark.setVisibility(View.GONE);
                         btnDownload.setVisibility(View.GONE);
+                        tvSize.setVisibility(View.GONE);
                         pbDownloaded.setVisibility(View.VISIBLE);
                         tvRemaining.setVisibility(View.VISIBLE);
                     }
@@ -155,7 +156,7 @@ public class FragmentDialogDownloadAttachments extends FragmentDialogBase {
         });
 
         tvSize.setText("~ " + Helper.humanReadableByteCount(size));
-        tvSize.setVisibility(size > 0 ? View.VISIBLE : View.GONE);
+        tvSize.setVisibility(size > 0 && !remaining.isEmpty() ? View.VISIBLE : View.GONE);
 
         cbAutoConfirm.setChecked(attachments_auto_confirm);
         cbAutoConfirm.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {

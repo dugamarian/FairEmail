@@ -701,7 +701,7 @@ public class FragmentDialogSend extends FragmentDialogBase {
 
                 if (!data) {
                     String reason = args.getString("reason");
-                    if (BuildConfig.DEBUG)
+                    if (BuildConfig.DEBUG && !Helper.isSimple(context))
                         cbArchive.setText(reason);
                     else
                         Log.i("Auto archive reason=" + reason);

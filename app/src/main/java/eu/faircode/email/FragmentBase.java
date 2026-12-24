@@ -539,8 +539,13 @@ public class FragmentBase extends Fragment {
                     }
                     if (tvTitle != null)
                         tvTitle.setText(title == null ? getString(R.string.app_name) : title);
-                    if (tvSubtitle != null)
+                    if (tvSubtitle != null) {
                         tvSubtitle.setText(subtitle);
+                        // Center the title if there is nothing below it
+                        boolean empty = (subtitle == null || TextUtils.isEmpty(subtitle.toString().trim()));
+                        tvSubtitle.setVisibility(empty && Helper.isSimple(activity)
+                                ? View.GONE : View.VISIBLE);
+                    }
                 }
             }
         }

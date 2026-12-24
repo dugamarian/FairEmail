@@ -63,6 +63,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.PopupMenu;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.Group;
 import androidx.core.app.NotificationCompat;
 import androidx.core.util.Consumer;
@@ -237,7 +238,7 @@ public class ActivityView extends ActivityBilling implements FragmentManager.OnB
         startup = prefs.getString("startup", "unified");
         nav_expanded = getDrawerExpanded();
         nav_pinned = getDrawerPinned();
-        nav_options = prefs.getBoolean("nav_options", true);
+        nav_options = prefs.getBoolean("nav_options", !Helper.isSimple(this));
 
         // Fix imported settings from other device
         if (nav_expanded && nav_pinned && !canExpandAndPin())
@@ -725,7 +726,8 @@ public class ActivityView extends ActivityBilling implements FragmentManager.OnB
             }
         };
         itemDecorator.setDrawable(d);
-        rvMenuExtra.addItemDecoration(itemDecorator);
+        if (!Helper.isSimple(this))
+            rvMenuExtra.addItemDecoration(itemDecorator);
 
         boolean minimal = prefs.getBoolean("minimal", false);
         ibExpanderExtra.setImageLevel(minimal ? 1 /* more */ : 0 /* less */);
@@ -747,6 +749,9 @@ public class ActivityView extends ActivityBilling implements FragmentManager.OnB
                     });
             }
         });
+
+        if (Helper.isSimple(this))
+            setSimpleDrawer();
 
         getSupportFragmentManager().addOnBackStackChangedListener(this);
         getOnBackPressedDispatcher().addCallback(this, backPressedCallback);
@@ -801,6 +806,34 @@ public class ActivityView extends ActivityBilling implements FragmentManager.OnB
         checkCrash();
 
         Shortcuts.update(this, this);
+    }
+
+    private void setSimpleDrawer() {
+        // First the mailboxes, next the accounts and finally the settings
+        setBelow(ibExpanderUnified, R.id.vSeparatorOptions);
+        setBelow(ibExpanderAccount, R.id.vSeparatorUnified);
+        setBelow(ibExpanderSearch, R.id.vSeparatorAccount);
+
+        // Do not scroll the toolbar away
+        drawerContainer.setNestedScrollingEnabled(false);
+
+        // No expanders: always show what is available
+        ibExpanderUnified.setVisibility(View.GONE);
+        ibExpanderAccount.setVisibility(View.GONE);
+        ibExpanderMenu.setVisibility(View.GONE);
+        ibExpanderExtra.setVisibility(View.GONE);
+        drawerContainer.findViewById(R.id.vSeparatorMenu).setVisibility(View.GONE);
+
+        rvUnified.setVisibility(View.VISIBLE);
+        rvAccount.setVisibility(View.VISIBLE);
+        rvMenu.setVisibility(View.VISIBLE);
+        rvMenuExtra.setVisibility(View.GONE);
+    }
+
+    private static void setBelow(View view, int above) {
+        ConstraintLayout.LayoutParams lp = (ConstraintLayout.LayoutParams) view.getLayoutParams();
+        lp.topToBottom = above;
+        view.setLayoutParams(lp);
     }
 
     public boolean isSplit() {
@@ -970,8 +1003,6 @@ public class ActivityView extends ActivityBilling implements FragmentManager.OnB
             }
         }));
 
-        adapterNavMenu.set(menus, nav_expanded);
-
         // Collapsible menus
 
         List<NavMenuItem> extra = new ArrayList<>();
@@ -1086,6 +1117,29 @@ public class ActivityView extends ActivityBilling implements FragmentManager.OnB
                 }
             }).setExternal(true));
 
+        if (Helper.isSimple(this)) {
+            // Just the settings, everything else is one tap away
+            NavMenuItem setup = menus.remove(menus.size() - 1);
+            extra.addAll(0, menus);
+            menus.clear();
+            menus.add(setup);
+            menus.add(new NavMenuItem(R.drawable.twotone_more_horiz_24, R.string.title_more, new RunnableEx("view:more") {
+                @Override
+                public void delegate() {
+                    boolean show = (rvMenuExtra.getVisibility() != View.VISIBLE);
+                    rvMenuExtra.setVisibility(show ? View.VISIBLE : View.GONE);
+                    if (show)
+                        getMainHandler().post(new RunnableEx("fullScroll") {
+                            @Override
+                            public void delegate() {
+                                drawerContainer.fullScroll(View.FOCUS_DOWN);
+                            }
+                        });
+                }
+            }));
+        }
+
+        adapterNavMenu.set(menus, nav_expanded);
         adapterNavMenuExtra.set(extra, nav_expanded);
 
         // Live data
@@ -1130,7 +1184,8 @@ public class ActivityView extends ActivityBilling implements FragmentManager.OnB
                 adapterNavSearch.set(searches, nav_expanded);
 
                 boolean nav_search = prefs.getBoolean("nav_search", true);
-                ibExpanderSearch.setVisibility(searches.size() > 0 ? View.VISIBLE : View.GONE);
+                ibExpanderSearch.setVisibility(searches.size() > 0 &&
+                        !Helper.isSimple(ActivityView.this) ? View.VISIBLE : View.GONE);
                 rvSearch.setVisibility(searches.size() > 0 && nav_search ? View.VISIBLE : View.GONE);
                 vSeparatorSearch.setVisibility(searches.size() > 0 ? View.VISIBLE : View.GONE);
             }
@@ -1154,11 +1209,12 @@ public class ActivityView extends ActivityBilling implements FragmentManager.OnB
                 navOperations.setWarning(warning);
                 navOperations.setCount(count);
 
-                int pos = adapterNavMenu.getPosition(navOperations);
+                AdapterNavMenu adapter = (Helper.isSimple(ActivityView.this) ? adapterNavMenuExtra : adapterNavMenu);
+                int pos = adapter.getPosition(navOperations);
                 if (pos < 0)
-                    adapterNavMenu.notifyDataSetChanged();
+                    adapter.notifyDataSetChanged();
                 else
-                    adapterNavMenu.notifyItemChanged(pos);
+                    adapter.notifyItemChanged(pos);
             }
         });
 
@@ -1308,7 +1364,7 @@ public class ActivityView extends ActivityBilling implements FragmentManager.OnB
     public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
         super.onSharedPreferenceChanged(prefs, key);
         if ("nav_options".equals(key)) {
-            nav_options = prefs.getBoolean(key, true);
+            nav_options = prefs.getBoolean(key, !Helper.isSimple(this));
             ibExpanderNav.setVisibility(nav_options ? View.VISIBLE : View.GONE);
             grpOptions.setVisibility(nav_expanded && nav_options ? View.VISIBLE : View.GONE);
             vSeparatorOptions.setVisibility(nav_options ? View.VISIBLE : View.GONE);

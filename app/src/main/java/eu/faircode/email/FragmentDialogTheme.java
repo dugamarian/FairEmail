@@ -696,6 +696,11 @@ public class FragmentDialogTheme extends FragmentDialogBase {
         // https://m3.material.io/styles/color/roles
         if (compose)
             return Helper.resolveColor(context, com.google.android.material.R.attr.colorSurface);
+        else if (context instanceof ActivityView && Helper.isSimple(context))
+            // One surface for the toolbar and the messages
+            return Helper.resolveColor(context, dark || solarized
+                    ? com.google.android.material.R.attr.colorSurface
+                    : R.attr.colorCardBackground);
         else if (cards) {
             if (beige && !dark && !solarized)
                 return ContextCompat.getColor(context, R.color.lightColorBackground_cards_beige);

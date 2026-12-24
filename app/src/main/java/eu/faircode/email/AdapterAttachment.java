@@ -82,6 +82,7 @@ public class AdapterAttachment extends RecyclerView.Adapter<AdapterAttachment.Vi
     private boolean vt_enabled;
     private String vt_apikey;
     private boolean debug;
+    private boolean simple;
     private int dp12;
     private int dp36;
     private int textColorPrimary;
@@ -218,6 +219,15 @@ public class AdapterAttachment extends RecyclerView.Adapter<AdapterAttachment.Vi
                     sb.append(' ').append(attachment.encryption);
             }
             tvType.setText(sb.toString());
+
+            if (simple) {
+                // Just the name and size; tap to view
+                tvType.setText(attachment.size == null ? null : tvSize.getText());
+                tvSize.setVisibility(View.GONE);
+                ivDisposition.setVisibility(View.GONE);
+                if (attachment.available)
+                    ivStatus.setVisibility(View.GONE);
+            }
 
             tvError.setText(attachment.error);
             tvError.setTextColor(Helper.resolveColor(context, attachment.available ? R.attr.colorWarning : androidx.appcompat.R.attr.colorError));
@@ -634,6 +644,7 @@ public class AdapterAttachment extends RecyclerView.Adapter<AdapterAttachment.Vi
         this.vt_enabled = prefs.getBoolean("vt_enabled", false);
         this.vt_apikey = prefs.getString("vt_apikey", null);
         this.debug = prefs.getBoolean("debug", false);
+        this.simple = Helper.isSimple(context);
         this.dp12 = Helper.dp2pixels(context, 12);
         this.dp36 = Helper.dp2pixels(context, 36);
         this.textColorPrimary = Helper.resolveColor(context, android.R.attr.textColorPrimary);

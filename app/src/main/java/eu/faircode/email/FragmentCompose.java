@@ -91,6 +91,7 @@ import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
+import android.view.SubMenu;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
@@ -294,6 +295,7 @@ public class FragmentCompose extends FragmentBase {
     private HorizontalScrollView style_bar;
     private ImageButton ibLink;
     private ImageButton ibAnswer;
+    private boolean simple = false;
     private BottomNavigationView media_bar;
     private BottomNavigationView bottom_navigation;
     private ContentLoadingProgressBar pbWait;
@@ -391,7 +393,9 @@ public class FragmentCompose extends FragmentBase {
         compose_monospaced = prefs.getBoolean("compose_monospaced", false);
         display_font = prefs.getString("display_font", "");
         style = prefs.getBoolean("compose_style", false);
-        media = prefs.getBoolean("compose_media", true);
+        simple = Helper.isSimple(context);
+        // Simple layout: attach and send are in the toolbar
+        media = (prefs.getBoolean("compose_media", true) && !simple);
         compact = prefs.getBoolean("compose_compact", false);
         zoom = prefs.getInt("compose_zoom", compact ? 0 : 1);
         nav_color = prefs.getBoolean("send_nav_color", false);
@@ -403,8 +407,19 @@ public class FragmentCompose extends FragmentBase {
         if (compose_color != Color.TRANSPARENT && Helper.isDarkTheme(context))
             compose_color = HtmlHelper.adjustLuminance(compose_color, true, HtmlHelper.MIN_LUMINANCE_COMPOSE);
 
-        setTitle(R.string.page_compose);
-        setSubtitle(getResources().getQuantityString(R.plurals.page_message, 1));
+        if (simple) {
+            String a = getArguments().getString("action");
+            if ("reply".equals(a) || "reply_all".equals(a) || "list".equals(a))
+                setTitle(R.string.title_reply);
+            else if ("forward".equals(a))
+                setTitle(R.string.title_forward);
+            else
+                setTitle(R.string.title_simple_compose);
+            setSubtitle(null);
+        } else {
+            setTitle(R.string.page_compose);
+            setSubtitle(getResources().getQuantityString(R.plurals.page_message, 1));
+        }
 
         int max = Helper.hasPhotoPicker() ? MediaStore.getPickImagesMaxLimit() : 20;
         pickImages =
@@ -433,6 +448,8 @@ public class FragmentCompose extends FragmentBase {
         ibBccAdd = view.findViewById(R.id.ibBccAdd);
         etSubject = view.findViewById(R.id.etSubject);
         ibCcBcc = view.findViewById(R.id.ibCcBcc);
+        if (simple)
+            ibCcBcc.setImageResource(R.drawable.expander);
         ibRemoveAttachments = view.findViewById(R.id.ibRemoveAttachments);
         ibExpanderAttachments = view.findViewById(R.id.ibExpanderAttachments);
         tvAttachments = view.findViewById(R.id.tvAttachments);
@@ -468,6 +485,13 @@ public class FragmentCompose extends FragmentBase {
         grpAttachments = view.findViewById(R.id.grpAttachments);
         grpBody = view.findViewById(R.id.grpBody);
         grpSignature = view.findViewById(R.id.grpSignature);
+
+        if (simple) {
+            // Signatures can be edited in the settings
+            grpSignature.removeView(ibSignature);
+            ibSignature.setVisibility(View.INVISIBLE);
+            tvSignature.setMinHeight(Helper.dp2pixels(getContext(), 48));
+        }
         grpReferenceHint = view.findViewById(R.id.grpReferenceHint);
 
         resolver = getContext().getContentResolver();
@@ -2075,6 +2099,28 @@ public class FragmentCompose extends FragmentBase {
         inflater.inflate(R.menu.menu_compose, menu);
 
         final Context context = getContext();
+        if (simple) {
+            // Keep the menu short
+            SubMenu sub = menu.addSubMenu(R.string.title_more).setIcon(R.drawable.twotone_more_horiz_24);
+            for (int id : new int[]{
+                    R.id.menu_save_drafts,
+                    R.id.menu_send_dialog,
+                    R.id.menu_image_dialog,
+                    R.id.menu_markdown,
+                    R.id.menu_contact_group,
+                    R.id.menu_manage_android_contacts,
+                    R.id.menu_manage_local_contacts,
+                    R.id.menu_answer_create,
+                    R.id.menu_select_identity,
+                    R.id.menu_clear}) {
+                MenuItem item = menu.findItem(id);
+                menu.removeItem(id);
+                sub.add(Menu.NONE, id, Menu.NONE, item.getTitle())
+                        .setIcon(item.getIcon())
+                        .setCheckable(item.isCheckable());
+            }
+        }
+
         PopupMenuLifecycle.insertIcons(context, menu, false);
 
         ActionBar actionBar = getSupportActionBar();
@@ -2147,10 +2193,10 @@ public class FragmentCompose extends FragmentBase {
         });
         menu.findItem(R.id.menu_translate).setActionView(ibTranslate);
 
-        ImageButton ibSend = (ImageButton) infl.inflate(R.layout.action_button, null);
+        ImageButton ibSend = (ImageButton) infl.inflate(simple ? R.layout.action_send_simple : R.layout.action_button, null);
         ibSend.setId(View.generateViewId());
         ibSend.setImageResource(R.drawable.twotone_send_24);
-        ibSend.setContentDescription(getString(R.string.title_translate));
+        ibSend.setContentDescription(getString(R.string.title_send));
         ibSend.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -2257,6 +2303,36 @@ public class FragmentCompose extends FragmentBase {
             tv.setText(null);
         }
 
+        if (simple) {
+            boolean ready = (state == State.LOADED);
+
+            View send = menu.findItem(R.id.menu_send).getActionView();
+            send.setEnabled(ready);
+            send.setAlpha(ready ? 1f : Helper.LOW_LIGHT);
+            menu.findItem(R.id.menu_send).setVisible(true);
+            menu.findItem(R.id.menu_attach).setVisible(true).setEnabled(ready);
+
+            Menu actions = bottom_navigation.getMenu();
+            menu.findItem(R.id.menu_store).setVisible(true).setEnabled(ready);
+            menu.findItem(R.id.menu_undo)
+                    .setVisible(actions.findItem(R.id.action_undo).isVisible()).setEnabled(ready);
+            menu.findItem(R.id.menu_redo)
+                    .setVisible(actions.findItem(R.id.action_redo).isVisible()).setEnabled(ready);
+            menu.findItem(R.id.menu_discard).setVisible(true).setEnabled(ready);
+
+            // Options for the bars at the bottom
+            menu.findItem(R.id.menu_media).setVisible(false);
+            menu.findItem(R.id.menu_compact).setVisible(false);
+            menu.findItem(R.id.menu_send_chips).setVisible(false);
+            menu.findItem(R.id.menu_legend).setVisible(false);
+
+            // Show the lock only if the message will be signed or encrypted
+            menu.findItem(R.id.menu_encrypt).setShowAsAction(
+                    encrypt == null || EntityMessage.ENCRYPT_NONE.equals(encrypt)
+                            ? MenuItem.SHOW_AS_ACTION_NEVER : MenuItem.SHOW_AS_ACTION_ALWAYS);
+            menu.findItem(R.id.menu_zoom).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+        }
+
         ImageButton ibTranslate = (ImageButton) menu.findItem(R.id.menu_translate).getActionView();
         ibTranslate.setAlpha(state == State.LOADED ? 1f : Helper.LOW_LIGHT);
         ibTranslate.setEnabled(state == State.LOADED);
@@ -2333,6 +2409,22 @@ public class FragmentCompose extends FragmentBase {
         } else if (itemId == R.id.menu_encrypt) {
             onMenuEncrypt();
             return true;
+        } else if (itemId == R.id.menu_attach) {
+            onMenuAttach();
+            return true;
+        } else if (itemId == R.id.menu_store) {
+            saved = true;
+            onAction(R.id.action_save, "save");
+            return true;
+        } else if (itemId == R.id.menu_undo) {
+            onAction(R.id.action_undo, "navigation");
+            return true;
+        } else if (itemId == R.id.menu_redo) {
+            onAction(R.id.action_redo, "navigation");
+            return true;
+        } else if (itemId == R.id.menu_discard) {
+            onActionDiscard();
+            return true;
         } else if (itemId == R.id.menu_translate) {
             onTranslate(vwAnchorMenu);
             return true;
@@ -2395,6 +2487,16 @@ public class FragmentCompose extends FragmentBase {
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    private void onMenuAttach() {
+        Helper.hideKeyboard(view);
+        new BottomSheetMenu(getContext(), getViewLifecycleOwner(), null)
+                .addItem(R.drawable.twotone_image_24, R.string.title_add_image, () -> onActionImage(false, false))
+                .addItem(R.drawable.twotone_photo_camera_24, R.string.title_attachment_photo, () -> onActionImage(true, false))
+                .addItem(R.drawable.twotone_attachment_24, R.string.title_attachment_file, this::onActionAttachment)
+                .addItem(R.drawable.twotone_record_voice_over_24, R.string.title_attachment_audio, this::onActionRecordAudio)
+                .show();
     }
 
     private void onMenuAddresses() {
@@ -6775,6 +6877,17 @@ public class FragmentCompose extends FragmentBase {
             AdapterIdentitySelect iadapter = new AdapterIdentitySelect(getContext(), data.identities);
             spIdentity.setAdapter(iadapter);
 
+            if (simple && data.identities.size() == 1) {
+                // There is nothing to choose; the size cannot be zero, or the identity won't be selected
+                ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) spIdentity.getLayoutParams();
+                lp.height = 1;
+                lp.topMargin = 0;
+                spIdentity.setLayoutParams(lp);
+                spIdentity.setAlpha(0f);
+                spIdentity.setFocusable(false);
+                spIdentity.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+            }
+
             // Select identity
             if (data.draft.identity != null)
                 for (int pos = 0; pos < data.identities.size(); pos++) {
@@ -8335,7 +8448,7 @@ public class FragmentCompose extends FragmentBase {
                 media_bar.setVisibility(media && (style || !etBody.hasSelection()) ? View.VISIBLE : View.GONE);
                 bottom_navigation.getMenu().findItem(R.id.action_undo).setVisible(draft.revision > 1);
                 bottom_navigation.getMenu().findItem(R.id.action_redo).setVisible(draft.revision < draft.revisions);
-                bottom_navigation.setVisibility(View.VISIBLE);
+                bottom_navigation.setVisibility(simple ? View.GONE : View.VISIBLE);
 
                 Helper.setViewsEnabled(view, true);
 

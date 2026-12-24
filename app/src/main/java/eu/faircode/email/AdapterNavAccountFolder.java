@@ -56,6 +56,7 @@ public class AdapterNavAccountFolder extends RecyclerView.Adapter<AdapterNavAcco
     private LayoutInflater inflater;
 
     private boolean nav_last_sync;
+    private boolean simple;
     private boolean nav_count;
     private boolean nav_count_pinned;
     private boolean nav_unseen_drafts;
@@ -111,7 +112,12 @@ public class AdapterNavAccountFolder extends RecyclerView.Adapter<AdapterNavAcco
 
         private void bindTo(TupleAccountFolder account) {
             if (account.folderName == null) {
-                if ("connected".equals(account.state))
+                if (simple)
+                    // Show problems only
+                    ivItem.setImageResource("connected".equals(account.state) || account.backoff_until == null
+                            ? R.drawable.twotone_account_circle_24
+                            : R.drawable.twotone_update_24);
+                else if ("connected".equals(account.state))
                     ivItem.setImageResource(account.primary
                             ? R.drawable.twotone_folder_special_24
                             : R.drawable.twotone_folder_done_24);
@@ -127,7 +133,7 @@ public class AdapterNavAccountFolder extends RecyclerView.Adapter<AdapterNavAcco
                 else if (account.executing > 0)
                     ivItem.setImageResource(R.drawable.twotone_dns_24);
                 else
-                    ivItem.setImageResource("connected".equals(account.folderState)
+                    ivItem.setImageResource("connected".equals(account.folderState) && !simple
                             ? R.drawable.twotone_folder_done_24
                             : R.drawable.twotone_folder_24);
             }
@@ -288,7 +294,8 @@ public class AdapterNavAccountFolder extends RecyclerView.Adapter<AdapterNavAcco
         this.inflater = LayoutInflater.from(context);
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-        this.nav_last_sync = prefs.getBoolean("nav_last_sync", true);
+        this.simple = Helper.isSimple(context);
+        this.nav_last_sync = prefs.getBoolean("nav_last_sync", !simple);
         this.nav_count = prefs.getBoolean("nav_count", false);
         this.nav_count_pinned = prefs.getBoolean("nav_count_pinned", false);
         this.nav_unseen_drafts = prefs.getBoolean("nav_unseen_drafts", false);

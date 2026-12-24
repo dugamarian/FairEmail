@@ -56,6 +56,7 @@ import android.content.res.ColorStateList;
 import android.database.sqlite.SQLiteConstraintException;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.Rect;
 import android.graphics.Typeface;
@@ -150,6 +151,7 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.android.material.navigation.NavigationBarView;
 import com.google.android.material.snackbar.Snackbar;
 
 import org.bouncycastle.asn1.ASN1Encodable;
@@ -382,6 +384,7 @@ public class FragmentMessages extends FragmentBase
     private int searchIndex = 0;
     private TextView searchView = null;
 
+    private boolean simple;
     private boolean cards;
     private boolean dividers;
     private boolean group_category;
@@ -545,12 +548,13 @@ public class FragmentMessages extends FragmentBase
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getContext());
 
-        cards = prefs.getBoolean("cards", true);
+        simple = Helper.isSimple(getContext());
+        cards = (prefs.getBoolean("cards", true) && !simple);
         dividers = prefs.getBoolean("dividers", true);
         group_category = (category == null && prefs.getBoolean("group_category", false));
-        date = prefs.getBoolean("date", true);
+        date = (prefs.getBoolean("date", true) && !simple);
         date_week = prefs.getBoolean("date_week", false);
-        date_fixed = (!date && prefs.getBoolean("date_fixed", false));
+        date_fixed = (!date && !simple && prefs.getBoolean("date_fixed", false));
         date_bold = prefs.getBoolean("date_bold", false);
         threading = (prefs.getBoolean("threading", true) ||
                 args.getBoolean("force_threading"));
@@ -561,15 +565,15 @@ public class FragmentMessages extends FragmentBase
         move_thread_sent = (move_thread_all || prefs.getBoolean("move_thread_sent", false));
         swipe_trash_all = prefs.getBoolean("swipe_trash_all", true);
         actionbar = prefs.getBoolean("actionbar", true);
-        boolean actionbar_swap = prefs.getBoolean("actionbar_swap", false);
+        boolean actionbar_swap = (prefs.getBoolean("actionbar_swap", false) && !simple);
         actionbar_delete_id = (actionbar_swap ? R.id.action_archive : R.id.action_delete);
         actionbar_archive_id = (actionbar_swap ? R.id.action_delete : R.id.action_archive);
-        actionbar_color = prefs.getBoolean("actionbar_color", false);
+        actionbar_color = (prefs.getBoolean("actionbar_color", false) && !simple);
         seen_delay = prefs.getInt("seen_delay", 0);
         autoexpand = prefs.getBoolean("autoexpand", true);
         autoclose = prefs.getBoolean("autoclose", true);
         onclose = (autoclose ? null : prefs.getString("onclose", null));
-        quick_scroll = prefs.getBoolean("quick_scroll", true);
+        quick_scroll = prefs.getBoolean("quick_scroll", !simple);
         auto_hide_answer = prefs.getBoolean("auto_hide_answer", false);
         swipe_reply = prefs.getBoolean("swipe_reply", false);
         quick_actions = prefs.getBoolean("quick_actions", true);
@@ -586,12 +590,18 @@ public class FragmentMessages extends FragmentBase
                     viewType = AdapterMessage.ViewType.UNIFIED;
                 else
                     viewType = AdapterMessage.ViewType.FOLDER;
-                setTitle(getResources().getQuantityString(
-                        threading ? R.plurals.page_conversation : R.plurals.page_message, 10));
+                if (simple)
+                    setTitle(viewType == AdapterMessage.ViewType.FOLDER ? "" : getString(R.string.title_folder_inbox));
+                else
+                    setTitle(getResources().getQuantityString(
+                            threading ? R.plurals.page_conversation : R.plurals.page_message, 10));
             } else {
                 viewType = AdapterMessage.ViewType.THREAD;
-                setTitle(getResources().getQuantityString(
-                        threading ? R.plurals.page_conversation : R.plurals.page_message, 1));
+                if (simple)
+                    setTitle("");
+                else
+                    setTitle(getResources().getQuantityString(
+                            threading ? R.plurals.page_conversation : R.plurals.page_message, 1));
             }
         else {
             viewType = AdapterMessage.ViewType.SEARCH;
@@ -812,6 +822,8 @@ public class FragmentMessages extends FragmentBase
             public void onClick(View v) {
                 prefs.edit().putBoolean("message_swipe", true).apply();
                 grpHintSwipe.setVisibility(View.GONE);
+                if (simple && !prefs.getBoolean("message_select", false))
+                    grpHintSelect.setVisibility(View.VISIBLE);
             }
         });
 
@@ -943,7 +955,31 @@ public class FragmentMessages extends FragmentBase
         };
         rvMessage.setLayoutManager(llm);
 
-        if (!cards && dividers) {
+        if (simple) {
+            // Hairline below the text, but not below the last message
+            Paint paint = new Paint();
+            paint.setColor(colorSeparator);
+            int inset = Helper.dp2pixels(getContext(),
+                    viewType == AdapterMessage.ViewType.THREAD ? 16 : 24 + 44 + 12);
+            rvMessage.addItemDecoration(new RecyclerView.ItemDecoration() {
+                @Override
+                public void onDraw(@NonNull Canvas canvas, @NonNull RecyclerView parent, @NonNull RecyclerView.State state) {
+                    boolean rtl = (parent.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL);
+                    for (int i = 0; i < parent.getChildCount(); i++) {
+                        View view = parent.getChildAt(i);
+                        int pos = parent.getChildAdapterPosition(view);
+                        View clItem = view.findViewById(R.id.clItem);
+                        if (pos == NO_POSITION || pos == state.getItemCount() - 1 ||
+                                clItem == null || clItem.getVisibility() == View.GONE)
+                            continue;
+                        float y = view.getBottom() + view.getTranslationY();
+                        canvas.drawRect(
+                                view.getLeft() + (rtl ? 0 : inset), y - 1,
+                                view.getRight() - (rtl ? inset : 0), y, paint);
+                    }
+                }
+            });
+        } else if (!cards && dividers) {
             DividerItemDecoration itemDecorator = new DividerItemDecoration(getContext(), llm.getOrientation()) {
                 @Override
                 public void getItemOffsets(Rect outRect, View view, RecyclerView parent, RecyclerView.State state) {
@@ -1533,6 +1569,17 @@ public class FragmentMessages extends FragmentBase
             }
         });
 
+        if (simple) {
+            // Just a few actions, but with labels
+            bottom_navigation.getMenu().clear();
+            bottom_navigation.inflateMenu(R.menu.action_messages_simple);
+            bottom_navigation.setLabelVisibilityMode(NavigationBarView.LABEL_VISIBILITY_LABELED);
+            bottom_navigation.setBackgroundResource(R.drawable.simple_bar_background);
+            ViewGroup.LayoutParams lp = bottom_navigation.getLayoutParams();
+            lp.height = getResources().getDimensionPixelSize(R.dimen.bottom_toolbar_height_labeled);
+            bottom_navigation.setLayoutParams(lp);
+        }
+
         bottom_navigation.setOnNavigationItemSelectedListener(new BottomNavigationView.OnNavigationItemSelectedListener() {
             @Override
             public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
@@ -1549,6 +1596,12 @@ public class FragmentMessages extends FragmentBase
                     return true;
                 } else if (itemId == actionbar_archive_id) {
                     onActionMove(EntityFolder.ARCHIVE);
+                    return true;
+                } else if (itemId == R.id.action_move) {
+                    moveThread();
+                    return true;
+                } else if (itemId == R.id.action_reply) {
+                    onSimpleReply();
                     return true;
                 } else if (itemId == R.id.action_prev) {
                     navigate(prev, true, false);
@@ -2119,13 +2172,11 @@ public class FragmentMessages extends FragmentBase
         ibUp.setVisibility(View.GONE);
         tvDebug.setText(null);
         tvDebug.setVisibility(
-                BuildConfig.DEBUG && viewType != AdapterMessage.ViewType.THREAD
+                BuildConfig.DEBUG && !simple && viewType != AdapterMessage.ViewType.THREAD
                         ? View.VISIBLE : View.GONE);
         ibSeen.setVisibility(View.GONE);
         ibUnflagged.setVisibility(View.GONE);
         ibSnoozed.setVisibility(View.GONE);
-        bottom_navigation.getMenu().findItem(R.id.action_prev).setEnabled(false);
-        bottom_navigation.getMenu().findItem(R.id.action_next).setEnabled(false);
         updateNavPrevNext();
         bottom_navigation.setVisibility(actionbar && viewType == AdapterMessage.ViewType.THREAD ? View.INVISIBLE : View.GONE);
         grpReady.setVisibility(View.GONE);
@@ -2180,8 +2231,6 @@ public class FragmentMessages extends FragmentBase
                         next = id;
                     else
                         prev = id;
-                    bottom_navigation.getMenu().findItem(R.id.action_prev).setEnabled(prev != null);
-                    bottom_navigation.getMenu().findItem(R.id.action_next).setEnabled(next != null);
                     updateNavPrevNext();
                 }
 
@@ -2192,8 +2241,6 @@ public class FragmentMessages extends FragmentBase
                         prev = id;
                     else
                         next = id;
-                    bottom_navigation.getMenu().findItem(R.id.action_prev).setEnabled(prev != null);
-                    bottom_navigation.getMenu().findItem(R.id.action_next).setEnabled(next != null);
                     updateNavPrevNext();
                 }
 
@@ -4229,6 +4276,85 @@ public class FragmentMessages extends FragmentBase
         }
     }
 
+    private TupleMessageEx getReplyMessage() {
+        List<TupleMessageEx> list = adapter.getCurrentList();
+        if (list == null)
+            return null;
+
+        // The opened message, else the most recent message
+        List<Long> expanded = values.get("expanded");
+        TupleMessageEx result = null;
+        for (TupleMessageEx message : list)
+            if (message != null &&
+                    !EntityFolder.DRAFTS.equals(message.folderType) &&
+                    !EntityFolder.OUTBOX.equals(message.folderType)) {
+                if (expanded != null && expanded.size() == 1 && expanded.contains(message.id))
+                    return message;
+                if (result == null || message.received > result.received)
+                    result = message;
+            }
+        return result;
+    }
+
+    private void onSimpleReply() {
+        TupleMessageEx message = getReplyMessage();
+        if (message == null)
+            return;
+
+        AdapterMessage.ViewHolder holder =
+                (AdapterMessage.ViewHolder) rvMessage.findViewHolderForAdapterPosition(
+                        adapter.getPositionForKey(message.id));
+        CharSequence selected = (holder == null ? null : holder.getSelectedText());
+
+        if (!message.content) {
+            onReply(message, selected, bottom_navigation);
+            return;
+        }
+
+        Bundle args = new Bundle();
+        args.putLong("id", message.id);
+
+        new SimpleTask<Integer>() {
+            @Override
+            protected Integer onExecute(Context context, Bundle args) {
+                long id = args.getLong("id");
+
+                DB db = DB.getInstance(context);
+                EntityMessage message = db.message().getMessage(id);
+                if (message == null)
+                    return 0;
+
+                List<TupleIdentityEx> identities = db.identity().getComposableIdentities(null);
+                return message.getAllRecipients(identities, message.account).length;
+            }
+
+            @Override
+            protected void onExecuted(Bundle args, Integer others) {
+                if (others == 0)
+                    onSimpleReply(message, "reply", selected);
+                else
+                    // Make clear who will receive the answer
+                    new BottomSheetMenu(getContext(), getViewLifecycleOwner(), null)
+                            .addItem(R.drawable.twotone_reply_24, R.string.title_simple_reply_sender,
+                                    () -> onSimpleReply(message, "reply", selected))
+                            .addItem(R.drawable.twotone_reply_all_24, R.string.title_simple_reply_all,
+                                    () -> onSimpleReply(message, "reply_all", selected))
+                            .addItem(R.drawable.twotone_forward_24, R.string.title_forward,
+                                    () -> onSimpleReply(message, "forward", null))
+                            .show();
+            }
+
+            @Override
+            protected void onException(Bundle args, Throwable ex) {
+                Log.unexpectedError(getParentFragmentManager(), ex);
+            }
+        }.setLog(false).execute(this, args, "messages:reply");
+    }
+
+    void onSimpleReply(TupleMessageEx message, String action, CharSequence selected) {
+        onMenuReply(message, action, null, selected);
+    }
+
     private void onReply(final TupleMessageEx message, final CharSequence selected, final View anchor) {
         Bundle args = new Bundle();
         args.putLong("id", message.id);
@@ -4504,11 +4630,14 @@ public class FragmentMessages extends FragmentBase
                 "editasnew".equals(action)) {
             Bundle args = new Bundle();
             args.putLong("id", message.id);
+            // Attachments are not included in replies, except for inline images
+            args.putBoolean("inline", simple && ("reply".equals(action) || "reply_all".equals(action)));
 
             new SimpleTask<List<Long>>() {
                 @Override
                 protected List<Long> onExecute(Context context, Bundle args) {
                     long id = args.getLong("id");
+                    boolean inline = args.getBoolean("inline");
                     List<Long> download = new ArrayList<>();
 
                     long size = 0;
@@ -4519,7 +4648,8 @@ public class FragmentMessages extends FragmentBase
                         for (EntityAttachment attachment : attachments)
                             if (!attachment.available &&
                                     attachment.subsequence == null &&
-                                    !attachment.isEncryption()) {
+                                    !attachment.isEncryption() &&
+                                    (!inline || attachment.cid != null)) {
                                 if (attachment.size != null)
                                     size += attachment.size;
                                 download.add(attachment.id);
@@ -5768,7 +5898,9 @@ public class FragmentMessages extends FragmentBase
         grpHintSupport.setVisibility(app_support || !hints || junk ? View.GONE : View.VISIBLE);
         grpHintSwipe.setVisibility(message_swipe || !hints || junk ? View.GONE : View.VISIBLE);
         grpHintOutbox.setVisibility(message_outbox || !hints || !outbox ? View.GONE : View.VISIBLE);
-        grpHintSelect.setVisibility(message_select || !hints || junk ? View.GONE : View.VISIBLE);
+        // One hint at a time in the simple layout
+        grpHintSelect.setVisibility(message_select || !hints || junk ||
+                (simple && !message_swipe) ? View.GONE : View.VISIBLE);
         grpHintJunk.setVisibility(message_junk || !junk ? View.GONE : View.VISIBLE);
         grpMotd.setVisibility(motd ? View.VISIBLE : View.GONE);
 
@@ -5838,6 +5970,9 @@ public class FragmentMessages extends FragmentBase
                     @Override
                     public void onChanged(TupleThreadStats stats) {
                         if (stats == null)
+                            return;
+
+                        if (simple)
                             return;
 
                         int unseen = stats.count - stats.seen;
@@ -6893,16 +7028,66 @@ public class FragmentMessages extends FragmentBase
             ibUnflagged.setVisibility(quick_filter && folder ? View.VISIBLE : View.GONE);
             ibSnoozed.setVisibility(quick_filter && folder && !drafts ? View.VISIBLE : View.GONE);
 
+            if (simple)
+                prepareSimpleMenu(menu);
+
             super.onPrepareOptionsMenu(menu);
         } catch (Throwable ex) {
             Log.e(ex);
         }
     }
 
+    private void prepareSimpleMenu(Menu menu) {
+        // Options that do not apply to the simple layout
+        menu.findItem(R.id.menu_folders).setVisible(false);
+        menu.findItem(R.id.menu_padding).setVisible(false);
+        menu.findItem(R.id.menu_compact).setVisible(false);
+        menu.findItem(R.id.menu_large_buttons).setVisible(false);
+        menu.findItem(R.id.menu_sort_on).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+        menu.findItem(R.id.menu_zoom).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+        menu.findItem(R.id.menu_mark_all_read).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+
+        if (viewType == AdapterMessage.ViewType.THREAD) {
+            // Most options are in the menu of the message
+            boolean reversed = PreferenceManager.getDefaultSharedPreferences(getContext())
+                    .getBoolean("reversed", false);
+            Long above = (reversed ? prev : next);
+            Long below = (reversed ? next : prev);
+            setArrow(menu.findItem(R.id.menu_above), above != null);
+            setArrow(menu.findItem(R.id.menu_below), below != null);
+
+            menu.findItem(R.id.menu_sort_on).setVisible(false);
+            menu.findItem(R.id.menu_filter).setVisible(false);
+            menu.findItem(R.id.menu_zoom).setVisible(false);
+            menu.findItem(R.id.menu_theme).setVisible(false);
+            menu.findItem(R.id.menu_confirm_links).setVisible(false);
+            menu.findItem(R.id.menu_sync).setVisible(false);
+            menu.findItem(R.id.menu_force_sync).setVisible(false);
+        }
+    }
+
+    private void setArrow(MenuItem item, boolean enabled) {
+        item.setVisible(prev != null || next != null).setEnabled(enabled);
+        Drawable d = item.getIcon();
+        if (d != null) {
+            d = d.mutate();
+            d.setAlpha(enabled ? 255 : 97 /* 38% */);
+            item.setIcon(d);
+        }
+    }
+
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int itemId = item.getItemId();
-        if (itemId == R.id.menu_search) {
+        if (itemId == R.id.menu_above || itemId == R.id.menu_below) {
+            boolean reversed = PreferenceManager.getDefaultSharedPreferences(getContext())
+                    .getBoolean("reversed", false);
+            boolean left = (reversed == (itemId == R.id.menu_above));
+            Long to = (left ? prev : next);
+            if (to != null)
+                navigate(to, left, !left);
+            return true;
+        } else if (itemId == R.id.menu_search) {
             onMenuSearch();
             return true;
         } else if (itemId == R.id.menu_save_search || itemId == R.id.menu_edit_search) {
@@ -7316,7 +7501,7 @@ public class FragmentMessages extends FragmentBase
         adapter.setFilterTrash(filter);
     }
 
-    private void onMenuZoom() {
+    void onMenuZoom() {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getContext());
         boolean compact = prefs.getBoolean("compact", false);
         int zoom = prefs.getInt("view_zoom", compact ? 0 : 1);
@@ -7725,9 +7910,29 @@ public class FragmentMessages extends FragmentBase
         }
 
         // Show name/unread
-        if (unseen > 0)
-            name = getString(R.string.title_name_count, name, NF.format(unseen));
-        setSubtitle(name);
+        if (simple) {
+            String accountName = null;
+            if (viewType == AdapterMessage.ViewType.UNIFIED) {
+                if (type == null)
+                    setTitle(category == null ? getString(R.string.title_folder_inbox) : category);
+                else
+                    setTitle(EntityFolder.localizeType(context, type));
+            } else if (folders.size() > 0) {
+                setTitle(folders.get(0).getDisplayName(context));
+                accountName = folders.get(0).accountName;
+            }
+
+            List<String> info = new ArrayList<>();
+            if (accountName != null)
+                info.add(accountName);
+            if (unseen > 0)
+                info.add(getString(R.string.title_simple_unread, NF.format(unseen)));
+            setSubtitle(info.isEmpty() ? null : TextUtils.join(" · ", info));
+        } else {
+            if (unseen > 0)
+                name = getString(R.string.title_name_count, name, NF.format(unseen));
+            setSubtitle(name);
+        }
 
         fabError.setTag(accountErrors);
         if (folderErrors || accountErrors)
@@ -8064,6 +8269,13 @@ public class FragmentMessages extends FragmentBase
 
             Log.i("Submit messages=" + messages.size());
             adapter.submitList(messages);
+
+            if (simple && viewType == AdapterMessage.ViewType.THREAD)
+                for (TupleMessageEx message : messages)
+                    if (message != null && message.id.equals(id)) {
+                        setTitle(message.getFolderName(getContext()));
+                        break;
+                    }
 
             updateExpanded();
 
@@ -8404,6 +8616,8 @@ public class FragmentMessages extends FragmentBase
                     EntityFolder archive;
 
                     boolean trashable = false;
+                    boolean deletable = false;
+                    boolean movable = false;
                     boolean snoozable = false;
                     boolean archivable = false;
                     Boolean junkOnly = null;
@@ -8438,6 +8652,14 @@ public class FragmentMessages extends FragmentBase
                                     !EntityFolder.JUNK.equals(folder.type))
                                 trashable = true;
 
+                            if (!folder.read_only && EntityFolder.TRASH.equals(folder.type))
+                                deletable = true;
+
+                            if (!folder.read_only &&
+                                    (!EntityFolder.isOutgoing(folder.type) ||
+                                            (EntityFolder.SENT.equals(folder.type) && move_thread_sent)))
+                                movable = true;
+
                             if (!EntityFolder.OUTBOX.equals(folder.type))
                                 snoozable = true;
 
@@ -8460,9 +8682,13 @@ public class FragmentMessages extends FragmentBase
                     boolean pop = (account != null && account.protocol == EntityAccount.TYPE_POP);
 
                     ActionData data = new ActionData();
-                    data.delete = (trash == null || junkOnly || pop);
+                    // Everything in the trash already
+                    deletable = (deletable && !trashable && !junkOnly);
+
+                    data.delete = (trash == null || junkOnly || pop || (simple && deletable));
                     data.forever = (data.delete && (!pop || !account.leave_deleted));
-                    data.trashable = trashable || junkOnly;
+                    data.trashable = trashable || junkOnly || (simple && deletable);
+                    data.movable = (movable && !pop);
                     data.snoozable = snoozable;
                     data.archivable = (archivable && archive != null);
                     return data;
@@ -8495,6 +8721,17 @@ public class FragmentMessages extends FragmentBase
                     }
 
                     bottom_navigation.setTag(data);
+
+                    if (simple) {
+                        Menu menu = bottom_navigation.getMenu();
+                        menu.findItem(R.id.action_delete)
+                                .setIcon(data.forever ? R.drawable.twotone_delete_forever_24 : R.drawable.twotone_delete_24)
+                                .setEnabled(data.trashable);
+                        menu.findItem(R.id.action_archive).setVisible(data.archivable);
+                        menu.findItem(R.id.action_move).setVisible(data.movable);
+                        bottom_navigation.setVisibility(View.VISIBLE);
+                        return;
+                    }
 
                     bottom_navigation.getMenu().findItem(actionbar_delete_id)
                             .setIcon(data.forever ? R.drawable.twotone_delete_forever_24 : R.drawable.twotone_delete_24)
@@ -8538,8 +8775,17 @@ public class FragmentMessages extends FragmentBase
     }
 
     private void updateNavPrevNext() {
+        if (simple) {
+            // Arrows in the toolbar
+            if (viewType == AdapterMessage.ViewType.THREAD)
+                invalidateOptionsMenu();
+            return;
+        }
+
         MenuItem prev = bottom_navigation.getMenu().findItem(R.id.action_prev);
         MenuItem next = bottom_navigation.getMenu().findItem(R.id.action_next);
+        prev.setEnabled(this.prev != null);
+        next.setEnabled(this.next != null);
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getContext());
         if (prefs.getBoolean("updown", true)) {
@@ -8577,7 +8823,7 @@ public class FragmentMessages extends FragmentBase
             return;
 
         int expanded = (values.containsKey("expanded") ? values.get("expanded").size() : 0);
-        if (auto_hide_answer && scrolling)
+        if (simple || (auto_hide_answer && scrolling))
             fabReply.hide();
         else {
             if (expanded == 1) {
@@ -9593,7 +9839,7 @@ public class FragmentMessages extends FragmentBase
                     return;
 
                 SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getContext());
-                boolean collapse_multiple = prefs.getBoolean("collapse_multiple", true);
+                boolean collapse_multiple = prefs.getBoolean("collapse_multiple", !simple);
 
                 int count = 0;
                 for (int i = 0; i < adapter.getItemCount(); i++) {
@@ -12283,6 +12529,7 @@ public class FragmentMessages extends FragmentBase
         private boolean delete; // Selects action
         private boolean forever; // Selects icon
         private boolean trashable;
+        private boolean movable;
         private boolean snoozable;
         private boolean archivable;
     }

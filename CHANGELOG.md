@@ -40,6 +40,7 @@ For support you can use [the contact form](https://contact.faircode.eu/?product=
 * Redesigned the user interface with [Material 3 Expressive](https://m3.material.io/) components, icons, shapes and fonts
 * Changed the default theme to Material You on Android 12 and later (when no theme was selected before)
 * Changed the default avatar colors, card spacing, and disabled beige background and italics by default
+* Added a simple layout, which is enabled by default and can be disabled in the display settings tab page
 * Small improvements and minor bug fixes
 
 ### 1.2345 2026-12-19
