@@ -80,6 +80,7 @@ import com.steadystate.css.parser.selectors.ElementSelectorImpl;
 
 import org.jsoup.nodes.Attribute;
 import org.jsoup.nodes.Comment;
+import org.jsoup.nodes.DataNode;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.nodes.Node;
@@ -153,6 +154,11 @@ public class HtmlHelper {
     private static final int GRAY_THRESHOLD = Math.round(255 * 0.2f);
     private static final int COLOR_THRESHOLD = Math.round(255 * 0.1f);
     private static final int TAB_SIZE = 4;
+    private static final int MAX_NOWRAP_TEXT = 30; // characters
+    private static final int MAX_FIXED_WIDTH = 700; // pixels
+    private static final Pattern CSS_WIDTH =
+            Pattern.compile("(?i)(?:^|;)\\s*(?:min-)?width\\s*:\\s*(\\d{1,5})(?:\\.\\d+)?px[^;]*");
+
     private static final int MAX_ALT = 250;
     private static final int MAX_AUTO_LINK = 250;
     private static final int MAX_FORMAT_TEXT_SIZE = 100 * 1024; // characters
@@ -2605,6 +2611,57 @@ public class HtmlHelper {
 
         if (BuildConfig.DEBUG)
             Log.i(document.head().html());
+    }
+
+    static void wrapWide(Document document, boolean pre) {
+        // Fitting a message with very wide text to the screen results in unreadably small text,
+        // so let long lines wrap and let very wide elements shrink
+        for (Element style : document.select("style")) {
+            String css = style.data();
+            String wrapped = wrapCss(css);
+            if (!css.equals(wrapped))
+                style.empty().appendChild(new DataNode(wrapped));
+        }
+
+        for (Element e : document.select("[nowrap]"))
+            if (e.text().length() > MAX_NOWRAP_TEXT)
+                e.removeAttr("nowrap");
+
+        for (Element e : document.select("[style],[width]")) {
+            String style = e.attr("style");
+
+            String wrapped = wrapCss(style);
+            if (!style.equals(wrapped) && e.text().length() > MAX_NOWRAP_TEXT)
+                style = wrapped;
+
+            int width = 0;
+            String attr = e.attr("width").trim();
+            if (attr.matches("\\d{1,5}(px)?"))
+                width = Integer.parseInt(attr.replace("px", ""));
+            Matcher matcher = CSS_WIDTH.matcher(style);
+            while (matcher.find())
+                width = Math.max(width, Integer.parseInt(matcher.group(1)));
+
+            if (width > MAX_FIXED_WIDTH) {
+                e.removeAttr("width");
+                style = CSS_WIDTH.matcher(style).replaceAll("")
+                        + ";width:100%;max-width:" + width + "px"
+                        + ("img".equals(e.tagName()) ? ";height:auto" : "");
+            }
+
+            if (!style.equals(e.attr("style")))
+                e.attr("style", style);
+        }
+
+        document.head().appendElement("style")
+                .appendChild(new DataNode("body{overflow-wrap:break-word;}" +
+                        (pre ? "pre{white-space:pre-wrap;}" : "")));
+    }
+
+    private static String wrapCss(String css) {
+        return css
+                .replaceAll("(?i)(white-space\\s*:\\s*)nowrap", "$1normal")
+                .replaceAll("(?i)(white-space\\s*:\\s*pre)(?![-\\w])", "$1-wrap");
     }
 
     static void overrideWidth(Document document) {

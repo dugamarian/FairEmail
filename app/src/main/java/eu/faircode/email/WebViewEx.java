@@ -75,7 +75,7 @@ public class WebViewEx extends WebView implements DownloadListener, View.OnLongC
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
         this.viewportHeight = prefs.getInt("viewport_height", getDefaultViewportHeight(context));
         this.extraHeight = Helper.dp2pixels(context, prefs.getInt("viewport_extra", 0));
-        boolean overview_mode = prefs.getBoolean("overview_mode", false);
+        boolean overview_mode = prefs.getBoolean("overview_mode", Helper.isSimple(context));
         boolean safe_browsing = prefs.getBoolean("safe_browsing", false);
 
         setVerticalScrollBarEnabled(false);

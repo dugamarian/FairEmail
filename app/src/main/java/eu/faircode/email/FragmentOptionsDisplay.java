@@ -1336,7 +1336,8 @@ public class FragmentOptionsDisplay extends FragmentBase implements SharedPrefer
         swOverviewMode.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean checked) {
-                prefs.edit().putBoolean("overview_mode", checked).apply();
+                if (checked != prefs.getBoolean("overview_mode", Helper.isSimple(getContext())))
+                    prefs.edit().putBoolean("overview_mode", checked).apply();
             }
         });
 
@@ -1841,7 +1842,7 @@ public class FragmentOptionsDisplay extends FragmentBase implements SharedPrefer
                 sbMessageZoom.setProgress(message_zoom - 50);
 
             swEditorZoom.setChecked(prefs.getBoolean("editor_zoom", true));
-            swOverviewMode.setChecked(prefs.getBoolean("overview_mode", false));
+            swOverviewMode.setChecked(prefs.getBoolean("overview_mode", Helper.isSimple(getContext())));
 
             int line_spacing = prefs.getInt("line_spacing", 100);
             tvLineSpacing.setText(getString(R.string.title_advanced_line_spacing, NF.format(line_spacing)));
