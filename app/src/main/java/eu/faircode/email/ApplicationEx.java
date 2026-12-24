@@ -1147,6 +1147,11 @@ public class ApplicationEx extends Application
         if (version < 2343)
             editor.putInt("viewport_height", 0);
 
+        if (!prefs.getBoolean("tonal_avatars", false)) {
+            ContactInfo.clearCache(context); // Generated icon colors
+            editor.putBoolean("tonal_avatars", true);
+        }
+
         if (version < BuildConfig.VERSION_CODE)
             editor.putInt("previous_version", version);
         editor.putInt("version", BuildConfig.VERSION_CODE);

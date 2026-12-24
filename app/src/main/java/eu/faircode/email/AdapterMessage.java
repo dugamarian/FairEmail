@@ -1405,23 +1405,24 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             bindSeen(message);
 
             // Account color
+            boolean pro = ActivityBilling.isPro(context);
             int colorBackground =
-                    (message.accountColor == null || !ActivityBilling.isPro(context)
-                            ? colorSeparator : message.accountColor);
+                    (message.accountColor == null || !pro
+                            ? Color.TRANSPARENT : message.accountColor);
 
             if (account_color == 2 &&
                     !Objects.equals(ivBadge.getTag(), colorBackground)) {
                 ivBadge.setTag(colorBackground);
                 Helper.setColor(ivBadge.getDrawable(), colorBackground);
             }
-            ivBadge.setVisibility(account_color == 2 ? View.VISIBLE : View.GONE);
+            ivBadge.setVisibility(account_color == 2 && pro ? View.VISIBLE : View.GONE);
 
             if (account_color == 1 &&
                     !Objects.equals(vwColor.getTag(), colorBackground)) {
                 vwColor.setTag(colorBackground);
                 vwColor.setBackgroundColor(colorBackground);
             }
-            vwColor.setVisibility(account_color == 1 ? View.VISIBLE : View.GONE);
+            vwColor.setVisibility(account_color == 1 && pro ? View.VISIBLE : View.GONE);
 
             // Expander
             if (!Objects.equals(ibExpander.getTag(), expanded)) {

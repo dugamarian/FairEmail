@@ -267,7 +267,6 @@ public class FragmentOptions extends FragmentBase {
         final Context context = getContext();
 
         TabLayout tabLayout = view.findViewById(R.id.tab_layout);
-        tabLayout.setBackgroundColor(Helper.resolveColor(context, R.attr.colorCardBackground));
         tabLayout.setupWithViewPager(pager);
 
         int colorAccent = Helper.resolveColor(context, androidx.appcompat.R.attr.colorAccent);

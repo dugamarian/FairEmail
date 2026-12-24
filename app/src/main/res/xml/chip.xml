@@ -2,7 +2,7 @@
 <chip xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:ellipsize="middle"
-    android:textAppearance="@style/TextAppearance.AppCompat.Small"
+    android:textAppearance="@style/AppChipText"
     app:closeIconStartPadding="3dp"
     app:closeIconVisible="false"
     app:textEndPadding="0dp"

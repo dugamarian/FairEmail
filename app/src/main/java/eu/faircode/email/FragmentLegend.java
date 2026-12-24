@@ -85,7 +85,6 @@ public class FragmentLegend extends FragmentBase {
             final Context context = getContext();
 
             TabLayout tabLayout = view.findViewById(R.id.tab_layout);
-            tabLayout.setBackgroundColor(Helper.resolveColor(context, R.attr.colorCardBackground));
             tabLayout.setupWithViewPager(pager);
 
             Bundle args = getArguments();

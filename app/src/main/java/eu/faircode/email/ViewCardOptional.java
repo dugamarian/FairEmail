@@ -22,6 +22,7 @@ package eu.faircode.email;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Resources;
+import android.content.res.TypedArray;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
@@ -41,6 +42,7 @@ public class ViewCardOptional extends CardView {
     private int margin;
     private int margin_side;
     private int content;
+    private boolean fill = false;
     private Integer color = null;
 
     public ViewCardOptional(@NonNull Context context) {
@@ -51,11 +53,13 @@ public class ViewCardOptional extends CardView {
     public ViewCardOptional(@NonNull Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
         init(context);
+        init(context, attrs);
     }
 
     public ViewCardOptional(@NonNull Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
         init(context);
+        init(context, attrs);
     }
 
     private void init(Context context) {
@@ -74,6 +78,12 @@ public class ViewCardOptional extends CardView {
         setClipToOutline(cards);
         setCardElevation(0);
         setCardBackgroundColor(Color.TRANSPARENT);
+    }
+
+    private void init(Context context, AttributeSet attrs) {
+        TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.ViewCardOptional);
+        fill = a.getBoolean(R.styleable.ViewCardOptional_fillContent, false);
+        a.recycle();
     }
 
     Drawable getOutline(int color) {
@@ -96,7 +106,10 @@ public class ViewCardOptional extends CardView {
             setLayoutParams(lparam);
         }
 
-        setContentPadding(content, content, content, content);
+        if (fill && getChildCount() > 0) // For the state colors to fill the card
+            getChildAt(0).setPadding(content, content, content, content);
+        else
+            setContentPadding(content, content, content, content);
 
         super.onAttachedToWindow();
     }

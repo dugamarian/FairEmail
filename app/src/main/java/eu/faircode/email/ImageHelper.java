@@ -81,6 +81,10 @@ import java.util.WeakHashMap;
 import java.util.concurrent.Semaphore;
 
 class ImageHelper {
+    static final int DEFAULT_SATURATION = 40; // Percent
+    static final int DEFAULT_BRIGHTNESS = 92; // Percent
+    static final int DEFAULT_THRESHOLD = 25; // Percent
+
     static final int DOWNLOAD_TIMEOUT = 15; // seconds
     static final int DEFAULT_PNG_COMPRESSION = 90;
     private static final int MAX_PROBE = 128 * 1024; // bytes
@@ -129,8 +133,8 @@ class ImageHelper {
 
     static Bitmap generateIdenticon(byte[] hash, float h, int size, int pixels, Context context) {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-        int s = prefs.getInt("saturation", 100);
-        int v = prefs.getInt("brightness", 100);
+        int s = prefs.getInt("saturation", DEFAULT_SATURATION);
+        int v = prefs.getInt("brightness", DEFAULT_BRIGHTNESS);
 
         int bg = Color.HSVToColor(new float[]{h, s / 100f, v / 100f});
 
@@ -179,9 +183,9 @@ class ImageHelper {
 
     static Bitmap generateLetterIcon(String letter, float h, int size, Context context) {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-        float s = prefs.getInt("saturation", 100) / 100f;
-        float v = prefs.getInt("brightness", 100) / 100f;
-        float t = prefs.getInt("threshold", 50) / 100f;
+        float s = prefs.getInt("saturation", DEFAULT_SATURATION) / 100f;
+        float v = prefs.getInt("brightness", DEFAULT_BRIGHTNESS) / 100f;
+        float t = prefs.getInt("threshold", DEFAULT_THRESHOLD) / 100f;
 
         int bg = Color.HSVToColor(new float[]{h, s, v});
         double lum = ColorUtils.calculateLuminance(bg);
@@ -192,7 +196,7 @@ class ImageHelper {
 
         Paint paint = new Paint();
         paint.setAntiAlias(true);
-        paint.setColor(lum < t ? Color.WHITE : Color.BLACK);
+        paint.setColor(lum < t ? Color.WHITE : Color.HSVToColor(new float[]{h, 0.8f, 0.3f}));
         paint.setTextSize(size / 2f);
         try {
             paint.setTypeface(Helper.getTypeface(context, true));

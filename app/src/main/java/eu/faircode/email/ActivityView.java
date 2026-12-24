@@ -1409,7 +1409,7 @@ public class ActivityView extends ActivityBilling implements FragmentManager.OnB
             DisplayMetrics dm = getResources().getDisplayMetrics();
             int screenWidth = Math.min(dm.widthPixels, dm.heightPixels);
             // Screen width 320 - action bar 64 = 256 dp
-            // Icons 6 x (24 width + 2x8 padding) + 8 margin = 248 dp
+            // Icons 48 + 5 x (24 width + 2x8 padding) + 4 margin = 252 dp
             int drawerWidth = screenWidth - actionBarHeight;
 
             // https://github.com/flutter/flutter/issues/123380

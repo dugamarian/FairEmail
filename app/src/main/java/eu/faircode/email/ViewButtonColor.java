@@ -87,7 +87,7 @@ public class ViewButtonColor extends AppCompatButton {
         } else {
             GradientDrawable background = new GradientDrawable();
             background.setColor(color);
-            background.setCornerRadius(Helper.dp2pixels(getContext(), 20));
+            background.setCornerRadius(Helper.dp2pixels(getContext(), 28));
             background.setStroke(
                     Helper.dp2pixels(getContext(), 1),
                     Helper.resolveColor(getContext(), R.attr.colorSeparator));

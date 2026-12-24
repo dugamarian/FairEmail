@@ -23,7 +23,6 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
-import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
@@ -179,7 +178,7 @@ public class AdapterAttachment extends RecyclerView.Adapter<AdapterAttachment.Vi
             boolean dangerous = EntityAttachment.DANGEROUS_EXTENSIONS.contains(Helper.getExtension(attachment.name));
             tvName.setText(attachment.name);
             tvName.setTextColor(dangerous ? colorWarning : textColorPrimary);
-            tvName.setTypeface(null, dangerous ? Typeface.BOLD : Typeface.NORMAL);
+            tvName.setTypeface(Helper.getTypeface(context, dangerous));
 
             if (attachment.size != null)
                 tvSize.setText(Helper.humanReadableByteCount(attachment.size));

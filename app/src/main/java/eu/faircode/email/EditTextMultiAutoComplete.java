@@ -415,7 +415,6 @@ public class EditTextMultiAutoComplete extends AppCompatMultiAutoCompleteTextVie
                 final Context context = getContext();
                 final Resources res = getResources();
                 final Editable edit = getText();
-                final int dp3 = Helper.dp2pixels(context, 3);
                 final int dp24 = Helper.dp2pixels(context, 24);
                 final boolean send_chips = prefs.getBoolean("send_chips", true);
                 boolean generated = prefs.getBoolean("generated_icons", true);
@@ -497,7 +496,7 @@ public class EditTextMultiAutoComplete extends AppCompatMultiAutoCompleteTextVie
                                             bm = ImageHelper.generateLetterIcon(email, personal, dp24, context);
 
                                     if (bm != null && circular && !identicons)
-                                        bm = ImageHelper.makeCircular(bm, dp3);
+                                        bm = ImageHelper.makeCircular(bm, null);
 
                                     Drawable avatar = (bm == null ? null : new BitmapDrawable(res, bm));
 

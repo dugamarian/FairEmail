@@ -1739,17 +1739,17 @@ public class FragmentOptionsDisplay extends FragmentBase implements SharedPrefer
             swIdenticons.setEnabled(swGeneratedIcons.isChecked());
             swCircular.setChecked(prefs.getBoolean("circular", true));
 
-            int saturation = prefs.getInt("saturation", 100);
+            int saturation = prefs.getInt("saturation", ImageHelper.DEFAULT_SATURATION);
             tvSaturation.setText(getString(R.string.title_advanced_color_saturation, NF.format(saturation)));
             sbSaturation.setProgress(saturation);
             sbSaturation.setEnabled(swGeneratedIcons.isChecked());
 
-            int brightness = prefs.getInt("brightness", 100);
+            int brightness = prefs.getInt("brightness", ImageHelper.DEFAULT_BRIGHTNESS);
             tvBrightness.setText(getString(R.string.title_advanced_color_value, NF.format(brightness)));
             sbBrightness.setProgress(brightness);
             sbBrightness.setEnabled(swGeneratedIcons.isChecked());
 
-            int threshold = prefs.getInt("threshold", 50);
+            int threshold = prefs.getInt("threshold", ImageHelper.DEFAULT_THRESHOLD);
             tvThreshold.setText(getString(R.string.title_advanced_color_threshold, NF.format(threshold)));
             sbThreshold.setProgress(threshold);
             sbThreshold.setEnabled(swGeneratedIcons.isChecked());

@@ -363,11 +363,10 @@ abstract class ActivityBase extends AppCompatActivity implements SharedPreferenc
             WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(window, window.getDecorView());
             controller.setAppearanceLightStatusBars(lumStatus > LUMINANCE_THRESHOLD);
             controller.setAppearanceLightNavigationBars(lumNavigation > LUMINANCE_THRESHOLD);
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM)
                 window.setNavigationBarColor(Color.TRANSPARENT);
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
-                    window.setNavigationBarContrastEnforced(false);
-            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
+                window.setNavigationBarContrastEnforced(false);
         }
 
         String requestKey = getRequestKey();

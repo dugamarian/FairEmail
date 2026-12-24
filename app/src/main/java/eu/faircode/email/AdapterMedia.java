@@ -26,7 +26,6 @@ import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.pdf.PdfRenderer;
@@ -338,7 +337,7 @@ public class AdapterMedia extends RecyclerView.Adapter<AdapterMedia.ViewHolder> 
                                     !TextUtils.isEmpty(uri.getScheme()) &&
                                     !"tel".equals(uri.getScheme()));
 
-                            tvContent.setTypeface(null, openable ? Typeface.NORMAL : Typeface.BOLD);
+                            tvContent.setTypeface(Helper.getTypeface(context, !openable));
                             int flags = tvContent.getPaintFlags();
                             if (openable)
                                 flags |= Paint.UNDERLINE_TEXT_FLAG;

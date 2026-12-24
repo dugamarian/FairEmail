@@ -6,4 +6,7 @@
     <declare-styleable name="TextViewAutoCompleteAction">
         <attr name="end_drawable" format="reference" />
     </declare-styleable>
+    <declare-styleable name="ViewCardOptional">
+        <attr name="fillContent" format="boolean" />
+    </declare-styleable>
 </resources>

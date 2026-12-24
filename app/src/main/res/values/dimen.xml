@@ -17,4 +17,6 @@
     <dimen name="line_dash_length">3dp</dimen>
     <dimen name="search_in_text_margin">48dp</dimen>
     <dimen name="ripple_radius">24dp</dimen>
+    <dimen name="bottom_toolbar_height_labeled">72dp</dimen>
+    <dimen name="bottom_toolbar_height_compact">52dp</dimen>
 </resources>

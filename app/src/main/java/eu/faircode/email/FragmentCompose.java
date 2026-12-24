@@ -2613,7 +2613,9 @@ public class FragmentCompose extends FragmentBase {
                 ? LabelVisibilityMode.LABEL_VISIBILITY_UNLABELED
                 : LabelVisibilityMode.LABEL_VISIBILITY_LABELED);
         ViewGroup.LayoutParams params = bottom_navigation.getLayoutParams();
-        params.height = Helper.dp2pixels(view.getContext(), compact ? 36 : 56);
+        params.height = getResources().getDimensionPixelSize(compact
+                ? R.dimen.bottom_toolbar_height_compact
+                : R.dimen.bottom_toolbar_height_labeled);
         bottom_navigation.setLayoutParams(params);
     }
 

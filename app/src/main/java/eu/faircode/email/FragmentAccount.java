@@ -32,7 +32,6 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -1739,7 +1738,7 @@ public class FragmentAccount extends FragmentBase {
 
                             private View updateView(int position, View view) {
                                 TextView tv = view.findViewById(android.R.id.text1);
-                                tv.setTypeface(null, position == 1 ? Typeface.BOLD : Typeface.NORMAL);
+                                tv.setTypeface(Helper.getTypeface(tv.getContext(), position == 1));
                                 tv.setTextColor(position == 1 ? colorAccent : textColorSecondary);
 
                                 return view;
