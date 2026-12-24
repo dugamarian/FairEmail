@@ -1,8 +1,12 @@
 name: Debug APK
 
-# Builds an installable test version without needing any secrets.
-# The test version is signed with a temporary debug key and
-# has its own application ID, so it installs next to the regular app.
+# Builds an installable test version.
+# The test version has its own application ID, so it installs next to the regular app.
+#
+# Optional secret DEBUG_KEYSTORE_BASE64: base64 encoded keystore to sign all builds with the same key,
+# so that a new build can be installed over a previous one. Without it, a temporary key is used.
+# The keystore must use the standard Android debug values:
+# alias androiddebugkey, store and key password "android".
 
 on:
   push:
@@ -36,8 +40,31 @@ jobs:
         distribution: 'temurin'
         cache: gradle
 
+    - name: Install signing key
+      env:
+        DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+      run: |
+        if [ -z "$DEBUG_KEYSTORE_BASE64" ]; then
+          echo "::notice::DEBUG_KEYSTORE_BASE64 is not set: signing with a temporary key"
+          exit 0
+        fi
+        umask 077
+        mkdir -p "$HOME/.android"
+        KEYSTORE="$HOME/.android/debug.keystore"
+        if ! printf '%s' "$DEBUG_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > "$KEYSTORE" ||
+           ! keytool -list -keystore "$KEYSTORE" -storepass android -alias androiddebugkey > /dev/null; then
+          echo "::error::DEBUG_KEYSTORE_BASE64 is not a valid keystore with alias androiddebugkey and password android"
+          exit 1
+        fi
+
     - name: Build with Gradle
       run: ./gradlew --no-daemon --console=plain :app:assembleGithubDebug
+
+    - name: Show signing certificate
+      run: |
+        APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+        "$APKSIGNER" verify --print-certs app/build/outputs/apk/github/debug/*.apk |
+          grep "certificate SHA-256 digest" | tee -a "$GITHUB_STEP_SUMMARY"
 
     - uses: actions/upload-artifact@v6
       with:
