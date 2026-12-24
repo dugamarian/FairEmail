@@ -29,7 +29,6 @@ import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
-import android.graphics.Typeface;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -456,7 +455,7 @@ public class FragmentDialogSearch extends FragmentDialogBase {
                 int color = Helper.resolveColor(context, all ? android.R.attr.textColorSecondary : R.attr.colorWarning);
                 ibMore.setImageTintList(ColorStateList.valueOf(color));
                 tvMore.setTextColor(color);
-                tvMore.setTypeface(all ? Typeface.DEFAULT : Typeface.DEFAULT_BOLD);
+                tvMore.setTypeface(Helper.getTypeface(tvMore.getContext(), !all));
             }
         };
 

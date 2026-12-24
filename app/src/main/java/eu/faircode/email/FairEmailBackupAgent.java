@@ -76,7 +76,7 @@ public class FairEmailBackupAgent extends BackupAgent {
                 String theme = prefs.getString("theme", null);
                 if (!TextUtils.isEmpty(theme))
                     jsettings.put("theme", theme);
-                jsettings.put("beige", prefs.getBoolean("beige", true));
+                jsettings.put("beige", prefs.getBoolean("beige", false));
                 jsettings.put("cards", prefs.getBoolean("cards", true));
                 jsettings.put("threading", prefs.getBoolean("threading", true));
                 jroot.put("settings", jsettings);
@@ -190,7 +190,7 @@ public class FairEmailBackupAgent extends BackupAgent {
                         String theme = jsettings.optString("theme", null);
                         if (!TextUtils.isEmpty(theme))
                             editor.putString("theme", theme);
-                        editor.putBoolean("beige", jsettings.optBoolean("beige", true));
+                        editor.putBoolean("beige", jsettings.optBoolean("beige", false));
                         editor.putBoolean("cards", jsettings.optBoolean("cards", true));
                         editor.putBoolean("threading", jsettings.optBoolean("threading", true));
                         editor.putBoolean("google_backup", true);

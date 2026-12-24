@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- https://m3.material.io/components/text-fields/ -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetTop="4dp"
+    android:insetBottom="4dp">
+    <selector>
+        <item android:state_enabled="false">
+            <shape android:shape="rectangle">
+                <corners android:radius="12dp" />
+                <solid android:color="@color/text_field_disabled" />
+                <padding
+                    android:bottom="10dp"
+                    android:left="14dp"
+                    android:right="14dp"
+                    android:top="10dp" />
+            </shape>
+        </item>
+        <item android:state_focused="true">
+            <shape android:shape="rectangle">
+                <corners android:radius="12dp" />
+                <solid android:color="@color/text_field" />
+                <stroke
+                    android:width="2dp"
+                    android:color="?attr/colorPrimary" />
+                <padding
+                    android:bottom="10dp"
+                    android:left="14dp"
+                    android:right="14dp"
+                    android:top="10dp" />
+            </shape>
+        </item>
+        <item>
+            <shape android:shape="rectangle">
+                <corners android:radius="12dp" />
+                <solid android:color="@color/text_field" />
+                <padding
+                    android:bottom="10dp"
+                    android:left="14dp"
+                    android:right="14dp"
+                    android:top="10dp" />
+            </shape>
+        </item>
+    </selector>
+</inset>

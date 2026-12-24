@@ -1,10 +1,16 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
+<vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
+    android:tint="?attr/colorControlNormal"
     android:viewportWidth="24"
-    android:viewportHeight="24"
-    android:tint="?attr/colorControlNormal">
-  <path
-      android:fillColor="@android:color/white"
-      android:pathData="M10,18h4v-2h-4v2zM3,6v2h18L21,6L3,6zM6,13h12v-2L6,11v2z"/>
+    android:viewportHeight="24">
+    <group
+        android:scaleX="0.025"
+        android:scaleY="0.025"
+        android:translateY="24">
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M429.76-228.04q-14.51 0-24.29-9.7-9.77-9.69-9.77-24.25 0-14.55 9.82-24.37 9.82-9.81 24.24-9.81h100.72q14.27 0 24.05 9.99 9.77 9.99 9.77 24.54 0 14.56-9.82 24.08-9.82 9.52-24.24 9.52H429.76ZM268.57-446.17q-14.51 0-24.17-9.7-9.66-9.69-9.66-24.25 0-14.55 9.66-24.25t24.17-9.7H691.2q14.5 0 24.28 9.88 9.78 9.87 9.78 24.42 0 14.56-9.78 24.08-9.78 9.52-24.28 9.52H268.57Zm-120.72-217.9q-14.51 0-24.17-9.81-9.66-9.81-9.66-24.37 0-14.55 9.82-24.25t24.25-9.7h664.06q14.51 0 24.29 9.88 9.78 9.87 9.78 24.42 0 14.56-9.94 24.2-9.94 9.63-24.37 9.63H147.85Z" />
+    </group>
 </vector>

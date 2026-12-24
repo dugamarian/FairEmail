@@ -54,7 +54,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatMultiAutoCompleteTextView;
 import androidx.core.content.ContextCompat;
-import androidx.core.graphics.ColorUtils;
 import androidx.preference.PreferenceManager;
 
 import com.google.android.material.chip.ChipDrawable;
@@ -73,7 +72,8 @@ import javax.mail.internet.InternetAddress;
 public class EditTextMultiAutoComplete extends AppCompatMultiAutoCompleteTextView {
     private SharedPreferences prefs;
     private boolean dark;
-    private int colorAccent;
+    private int colorChipBackground;
+    private int colorChipForeground;
     private Tokenizer tokenizer;
     private float dragDownX;
     private float dragDownY;
@@ -141,8 +141,8 @@ public class EditTextMultiAutoComplete extends AppCompatMultiAutoCompleteTextVie
 
         prefs = PreferenceManager.getDefaultSharedPreferences(context);
         dark = Helper.isDarkTheme(context);
-        colorAccent = Helper.resolveColor(context, androidx.appcompat.R.attr.colorAccent);
-        colorAccent = ColorUtils.setAlphaComponent(colorAccent, 5 * 255 / 100);
+        colorChipBackground = Helper.resolveColor(context, com.google.android.material.R.attr.colorSecondaryContainer);
+        colorChipForeground = Helper.resolveColor(context, com.google.android.material.R.attr.colorOnSecondaryContainer);
 
         addTextChangedListener(new TextWatcher() {
             private Integer backspace = null;
@@ -515,7 +515,9 @@ public class EditTextMultiAutoComplete extends AppCompatMultiAutoCompleteTextVie
                                             Log.e(ex);
                                         }
                                     cd.setText(text);
-                                    cd.setChipBackgroundColor(ColorStateList.valueOf(colorAccent));
+                                    cd.setTextColor(colorChipForeground);
+                                    cd.setChipBackgroundColor(ColorStateList.valueOf(colorChipBackground));
+                                    cd.setChipStrokeWidth(0);
 
                                     ClipImageSpan is = new ClipImageSpan(cd);
                                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)

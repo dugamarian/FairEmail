@@ -33,7 +33,6 @@ import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.Typeface;
 import android.graphics.drawable.AnimatedImageDrawable;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
@@ -196,7 +195,7 @@ class ImageHelper {
         paint.setColor(lum < t ? Color.WHITE : Color.BLACK);
         paint.setTextSize(size / 2f);
         try {
-            paint.setTypeface(Typeface.DEFAULT_BOLD);
+            paint.setTypeface(Helper.getTypeface(context, true));
         } catch (Throwable ex) {
             Log.e(ex);
             /*

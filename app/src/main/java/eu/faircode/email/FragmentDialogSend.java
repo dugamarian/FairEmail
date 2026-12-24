@@ -31,7 +31,6 @@ import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
@@ -242,7 +241,7 @@ public class FragmentDialogSend extends FragmentDialogBase {
                 int color = Helper.resolveColor(tvMore.getContext(), warning ? R.attr.colorWarning : android.R.attr.textColorSecondary);
                 ibMore.setImageTintList(ColorStateList.valueOf(color));
                 tvMore.setTextColor(color);
-                tvMore.setTypeface(warning ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+                tvMore.setTypeface(Helper.getTypeface(tvMore.getContext(), warning));
                 tvMore.setCompoundDrawablesRelativeWithIntrinsicBounds(
                         0, 0,
                         warning ? R.drawable.twotone_warning_24 : 0, 0);

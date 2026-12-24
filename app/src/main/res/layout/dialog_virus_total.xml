@@ -13,6 +13,7 @@
 
         <TextView
             android:id="@+id/tvTitle"
+            style="@style/captionStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:drawableStart="@drawable/twotone_travel_explore_24"
@@ -58,7 +59,7 @@
 
         <Button
             android:id="@+id/btnUpload"
-            style="?android:attr/buttonStyleSmall"
+            style="@style/buttonStyleSmall"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"

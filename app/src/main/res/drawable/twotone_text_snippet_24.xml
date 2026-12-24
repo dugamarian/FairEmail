@@ -1,16 +1,17 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
+<vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24"
+    android:autoMirrored="true"
     android:tint="?attr/colorControlNormal"
-    android:autoMirrored="true">
-  <path
-      android:fillColor="@android:color/white"
-      android:pathData="M14.17,5L19,9.83V19H5V5L14.17,5L14.17,5M7,15h10v2H7V15zM7,11h10v2H7V11zM7,7h7v2H7V7z"
-      android:strokeAlpha="0.3"
-      android:fillAlpha="0.3"/>
-  <path
-      android:fillColor="@android:color/white"
-      android:pathData="M14.17,5L19,9.83V19H5V5L14.17,5L14.17,5M14.17,3H5C3.9,3 3,3.9 3,5v14c0,1.1 0.9,2 2,2h14c1.1,0 2,-0.9 2,-2V9.83c0,-0.53 -0.21,-1.04 -0.59,-1.41l-4.83,-4.83C15.21,3.21 14.7,3 14.17,3L14.17,3zM7,15h10v2H7V15zM7,11h10v2H7V11zM7,7h7v2H7V7z"/>
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:scaleX="0.025"
+        android:scaleY="0.025"
+        android:translateY="24">
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M182.15-182.15h595.7v-375l-220.7-220.7h-375v595.7Zm0 68.13q-28.1 0-48.12-20.01-20.01-20.02-20.01-48.12v-595.7q0-28.2 20.01-48.28 20.02-20.09 48.12-20.09h375q14.06 0 26.8 5.72 12.75 5.72 22.18 14.91l219.46 219.46q9.19 9.43 14.91 22.18 5.72 12.74 5.72 26.8v375q0 28.1-20.09 48.12-20.08 20.01-48.28 20.01h-595.7Zm125.61-178.41h344.77q12.89 0 21.64-8.92 8.74-8.91 8.74-22.02t-8.76-21.69q-8.76-8.57-21.72-8.57H307.48q-12.9 0-21.65 8.75-8.74 8.75-8.74 21.86t8.91 21.85q8.92 8.74 21.76 8.74Zm-.01-156.14H652.3q12.88 0 21.75-8.91 8.86-8.91 8.86-21.98 0-13.06-8.91-21.8-8.92-8.74-21.75-8.74H307.7q-12.88 0-21.75 8.91-8.86 8.92-8.86 21.98 0 13.07 8.91 21.81 8.92 8.73 21.75 8.73Zm.05-156.36h215.03q13.01 0 21.87-8.92 8.87-8.91 8.87-21.98 0-13.06-8.92-21.8-8.91-8.74-21.8-8.74H307.82q-13 0-21.87 8.92-8.86 8.91-8.86 21.97 0 13.07 8.91 21.81 8.92 8.74 21.8 8.74ZM182.15-182.15v-595.7 595.7Z" />
+    </group>
 </vector>

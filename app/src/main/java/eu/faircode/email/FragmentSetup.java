@@ -33,7 +33,6 @@ import android.content.res.ColorStateList;
 import android.content.res.Resources;
 import android.graphics.Paint;
 import android.graphics.Rect;
-import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.net.ConnectivityManager;
 import android.net.Network;
@@ -974,7 +973,7 @@ public class FragmentSetup extends FragmentBase implements SharedPreferences.OnS
 
                 btnIdentity.setEnabled(done);
                 btnInbox.setEnabled(done);
-                btnInbox.setTypeface(done ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+                btnInbox.setTypeface(Helper.getTypeface(btnInbox.getContext(), done));
 
                 boolean outlook = false;
                 if (accounts != null)

@@ -250,8 +250,7 @@ public class FragmentDialogOpenLink extends FragmentDialogBase {
                         secure ? R.string.title_link_https : R.string.title_link_http);
                 cbSecure.setTextColor(Helper.resolveColor(context,
                         secure ? android.R.attr.textColorSecondary : R.attr.colorWarning));
-                cbSecure.setTypeface(
-                        secure ? Typeface.DEFAULT : Typeface.DEFAULT_BOLD);
+                cbSecure.setTypeface(Helper.getTypeface(cbSecure.getContext(), !secure));
 
                 cbSecure.setVisibility(hyperlink ? View.VISIBLE : View.GONE);
             }
@@ -335,8 +334,7 @@ public class FragmentDialogOpenLink extends FragmentDialogBase {
             public void onCheckedChanged(CompoundButton compoundButton, boolean checked) {
                 cbSanitize.setTextColor(Helper.resolveColor(context,
                         checked ? android.R.attr.textColorSecondary : R.attr.colorWarning));
-                cbSanitize.setTypeface(
-                        checked ? Typeface.DEFAULT : Typeface.DEFAULT_BOLD);
+                cbSanitize.setTypeface(Helper.getTypeface(cbSanitize.getContext(), !checked));
 
                 Uri link = (checked ? sanitized : uri);
                 boolean secure = cbSecure.isChecked();

@@ -21,7 +21,11 @@ package eu.faircode.email;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.Resources;
 import android.graphics.Color;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
 import android.util.AttributeSet;
 import android.view.ViewGroup;
 
@@ -35,7 +39,8 @@ public class ViewCardOptional extends CardView {
     private boolean compact;
     private int padding;
     private int margin;
-    private int ident;
+    private int margin_side;
+    private int content;
     private Integer color = null;
 
     public ViewCardOptional(@NonNull Context context) {
@@ -59,22 +64,39 @@ public class ViewCardOptional extends CardView {
         compact = prefs.getBoolean("compact", false);
         padding = prefs.getInt("view_padding", compact || !cards ? 0 : 1);
 
-        margin = Helper.dp2pixels(context, (padding + (cards ? 1 : 0)) * 3);
+        // Vertical margin / horizontal margin / content padding
+        margin = Helper.dp2pixels(context, cards ? padding + 1 : 0);
+        margin_side = Helper.dp2pixels(context, cards ? 8 : 0);
+        content = Helper.dp2pixels(context, cards ? (padding + 1) * 4 : padding * 3);
 
-        setRadius(cards ? margin : 0);
+        Resources res = context.getResources();
+        setRadius(cards ? res.getDimension(R.dimen.message_corner_radius) : 0);
+        setClipToOutline(cards);
         setCardElevation(0);
         setCardBackgroundColor(Color.TRANSPARENT);
+    }
+
+    Drawable getOutline(int color) {
+        // Background of the parent view to show an outline around the card
+        Resources res = getResources();
+        int dp2 = Helper.dp2pixels(getContext(), 2);
+        GradientDrawable outline = new GradientDrawable();
+        outline.setColor(color);
+        outline.setCornerRadius(res.getDimension(R.dimen.message_corner_radius) + dp2);
+        return new InsetDrawable(outline,
+                Math.max(0, margin_side - dp2), Math.max(0, margin - dp2),
+                Math.max(0, margin_side - dp2), Math.max(0, margin - dp2));
     }
 
     @Override
     protected void onAttachedToWindow() {
         if (cards) {
             ViewGroup.MarginLayoutParams lparam = (ViewGroup.MarginLayoutParams) getLayoutParams();
-            lparam.setMargins(margin, margin, margin, margin);
+            lparam.setMargins(margin_side, margin, margin_side, margin);
             setLayoutParams(lparam);
         }
 
-        setContentPadding(margin, margin, margin, margin);
+        setContentPadding(content, content, content, content);
 
         super.onAttachedToWindow();
     }

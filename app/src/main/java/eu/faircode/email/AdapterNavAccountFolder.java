@@ -25,8 +25,6 @@ import static android.view.View.IMPORTANT_FOR_ACCESSIBILITY_YES;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.Color;
-import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -36,7 +34,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.core.graphics.ColorUtils;
 import androidx.lifecycle.LifecycleOwner;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import androidx.preference.PreferenceManager;
@@ -65,11 +62,8 @@ public class AdapterNavAccountFolder extends RecyclerView.Adapter<AdapterNavAcco
     private boolean nav_categories;
     private boolean show_unexposed;
 
-    private int dp6;
-    private int dp12;
     private int colorUnread;
     private int textColorSecondary;
-    private int colorWarning;
 
     private boolean expanded = true;
     private boolean folders = true;
@@ -116,9 +110,6 @@ public class AdapterNavAccountFolder extends RecyclerView.Adapter<AdapterNavAcco
         }
 
         private void bindTo(TupleAccountFolder account) {
-            int start = (account.folderName == null ? 0 : (expanded ? dp12 : dp6));
-            view.setPaddingRelative(start, 0, 0, 0);
-
             if (account.folderName == null) {
                 if ("connected".equals(account.state))
                     ivItem.setImageResource(account.primary
@@ -172,7 +163,7 @@ public class AdapterNavAccountFolder extends RecyclerView.Adapter<AdapterNavAcco
             }
 
             tvItem.setTextColor(count == 0 ? textColorSecondary : colorUnread);
-            tvItem.setTypeface(count == 0 ? Typeface.DEFAULT : Typeface.DEFAULT_BOLD);
+            tvItem.setTypeface(Helper.getTypeface(tvItem.getContext(), count != 0));
             tvItem.setVisibility(expanded ? View.VISIBLE : View.GONE);
 
             ivItem.setContentDescription(tvItem.getText());
@@ -201,18 +192,19 @@ public class AdapterNavAccountFolder extends RecyclerView.Adapter<AdapterNavAcco
 
             Integer percent = account.getQuotaPercentage();
 
+            boolean warning = false;
             if (account.error != null && account.folderName == null) {
+                warning = true;
                 ivWarning.setImageResource(R.drawable.twotone_warning_24);
                 ivWarning.setVisibility(expanded ? View.VISIBLE : View.GONE);
-                view.setBackgroundColor(expanded ? Color.TRANSPARENT : colorWarning);
             } else if (percent != null && percent > EntityAccount.QUOTA_WARNING && account.folderName == null) {
+                warning = true;
                 ivWarning.setImageResource(R.drawable.twotone_disc_full_24);
                 ivWarning.setVisibility(expanded ? View.VISIBLE : View.GONE);
-                view.setBackgroundColor(expanded ? Color.TRANSPARENT : colorWarning);
-            } else {
+            } else
                 ivWarning.setVisibility(View.GONE);
-                view.setBackgroundColor(Color.TRANSPARENT);
-            }
+
+            Helper.setNavigationItem(view, expanded, account.folderName != null, warning);
         }
 
         @Override
@@ -306,11 +298,8 @@ public class AdapterNavAccountFolder extends RecyclerView.Adapter<AdapterNavAcco
         boolean highlight_unread = prefs.getBoolean("highlight_unread", true);
         int colorHighlight = prefs.getInt("highlight_color", Helper.resolveColor(context, R.attr.colorUnreadHighlight));
 
-        this.dp6 = Helper.dp2pixels(context, 6);
-        this.dp12 = Helper.dp2pixels(context, 12);
         this.colorUnread = (highlight_unread ? colorHighlight : Helper.resolveColor(context, R.attr.colorUnread));
         this.textColorSecondary = Helper.resolveColor(context, android.R.attr.textColorSecondary);
-        this.colorWarning = ColorUtils.setAlphaComponent(Helper.resolveColor(context, R.attr.colorWarning), 128);
 
         this.TF = Helper.getTimeInstance(context, SimpleDateFormat.SHORT);
         this.DF = new SimpleDateFormat(

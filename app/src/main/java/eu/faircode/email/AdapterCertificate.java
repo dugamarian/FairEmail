@@ -231,7 +231,7 @@ public class AdapterCertificate extends RecyclerView.Adapter<AdapterCertificate.
 
         private void bindTo(EntityCertificate certificate) {
             tvEmail.setText(certificate.email);
-            tvEmail.setTypeface(certificate.intermediate ? Typeface.DEFAULT : Typeface.DEFAULT_BOLD);
+            tvEmail.setTypeface(Helper.getTypeface(tvEmail.getContext(), !(certificate.intermediate)));
             ivIntermediate.setVisibility(certificate.intermediate ? View.VISIBLE : View.INVISIBLE);
 
             String subject = certificate.subject;

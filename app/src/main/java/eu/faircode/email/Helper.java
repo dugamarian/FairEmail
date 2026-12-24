@@ -57,6 +57,7 @@ import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
@@ -127,7 +128,7 @@ import androidx.browser.customtabs.CustomTabsClient;
 import androidx.browser.customtabs.CustomTabsIntent;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.content.ContextCompat;
-import androidx.core.graphics.ColorUtils;
+import androidx.core.content.res.ResourcesCompat;
 import androidx.core.view.SoftwareKeyboardControllerCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -216,7 +217,6 @@ public class Helper {
     static final int PIN_FAILURE_DELAY = 3; // seconds
     static final long PIN_FAILURE_DELAY_MAX = 20 * 60 * 1000L; // milliseconds
     static final float BNV_LUMINANCE_THRESHOLD = 0.7f;
-    static final float MIN_SNACKBAR_LUMINANCE = 0.3f;
 
     static final String PLAY_PACKAGE_NAME = "com.android.vending";
 
@@ -1028,7 +1028,7 @@ public class Helper {
     }
 
     static int getActionBarHeight(Context context) {
-        return Helper.dp2pixels(context, 56);
+        return Helper.dp2pixels(context, 64);
     }
 
     static int getBottomNavigationHeight(Context context) {
@@ -1293,13 +1293,12 @@ public class Helper {
                 reportNoViewer(context, uri, ex);
             }
         } else {
-            int colorPrimary = resolveColor(context, androidx.appcompat.R.attr.colorPrimary);
-            int colorPrimaryDark = resolveColor(context, androidx.appcompat.R.attr.colorPrimaryDark);
+            int colorToolbar = resolveColor(context, com.google.android.material.R.attr.colorSurfaceContainer);
 
             CustomTabColorSchemeParams.Builder schemes = new CustomTabColorSchemeParams.Builder()
-                    .setToolbarColor(colorPrimary)
-                    .setSecondaryToolbarColor(colorPrimaryDark)
-                    .setNavigationBarColor(colorPrimaryDark);
+                    .setToolbarColor(colorToolbar)
+                    .setSecondaryToolbarColor(colorToolbar)
+                    .setNavigationBarColor(colorToolbar);
 
             // https://developer.chrome.com/multidevice/android/customtabs
             CustomTabsIntent.Builder builder = new CustomTabsIntent.Builder()
@@ -2201,6 +2200,31 @@ public class Helper {
         }
     }
 
+    static void setNavigationItem(View view, boolean expanded, boolean nested, boolean warning) {
+        view.setBackgroundResource(warning && !expanded
+                ? R.drawable.nav_item_warning
+                : R.drawable.nav_item_background);
+
+        // Setting an inset background sets the view padding too
+        Context context = view.getContext();
+        int start = (expanded ? (nested ? 24 : 8) : (nested ? 4 : 0));
+        int end = (expanded ? 8 : 0);
+        view.setPaddingRelative(dp2pixels(context, start), 0, dp2pixels(context, end), 0);
+    }
+
+    static Typeface getTypeface(Context context, boolean bold) {
+        // The font has no Cyrillic, Greek, etc, for which the system fonts will be used
+        try {
+            Typeface typeface = ResourcesCompat.getFont(context.getApplicationContext(),
+                    bold ? R.font.google_sans_flex_bold : R.font.google_sans_flex);
+            if (typeface != null)
+                return typeface;
+        } catch (Throwable ex) {
+            Log.e(ex);
+        }
+        return (bold ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+    }
+
     static int resolveColor(Context context, int attr) {
         return resolveColor(context, attr, 0xFF0000);
     }
@@ -2249,13 +2273,8 @@ public class Helper {
     }
 
     static Snackbar setSnackbarOptions(Snackbar snackbar) {
+        // Colors and shape are defined by the theme
         snackbar.setGestureInsetBottomIgnored(true);
-        int colorAccent = Helper.resolveColor(snackbar.getContext(), android.R.attr.colorAccent);
-        double lum = ColorUtils.calculateLuminance(colorAccent);
-        if (lum < MIN_SNACKBAR_LUMINANCE) {
-            colorAccent = ColorUtils.blendARGB(colorAccent, Color.WHITE, MIN_SNACKBAR_LUMINANCE);
-            snackbar.setActionTextColor(colorAccent);
-        }
         return snackbar;
     }
 

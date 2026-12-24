@@ -29,7 +29,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -394,7 +393,7 @@ public class FragmentPop extends FragmentBase {
             public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
                 cbClientDelete.setEnabled(!isChecked);
                 cbLeaveServer.setTextColor(isChecked ? textColorSecondary : colorWarning);
-                cbLeaveServer.setTypeface(isChecked ? Typeface.DEFAULT : Typeface.DEFAULT_BOLD);
+                cbLeaveServer.setTypeface(Helper.getTypeface(cbLeaveServer.getContext(), !isChecked));
                 cbLeaveServer.setCompoundDrawablesRelativeWithIntrinsicBounds(
                         0, 0, isChecked ? 0 : R.drawable.twotone_warning_24, 0);
             }
@@ -998,7 +997,7 @@ public class FragmentPop extends FragmentBase {
 
                     cbLeaveServer.setChecked(account == null ? true : account.leave_on_server);
                     cbLeaveServer.setTextColor(cbLeaveServer.isChecked() ? textColorSecondary : colorWarning);
-                    cbLeaveServer.setTypeface(cbLeaveServer.isChecked() ? Typeface.DEFAULT : Typeface.DEFAULT_BOLD);
+                    cbLeaveServer.setTypeface(Helper.getTypeface(cbLeaveServer.getContext(), !(cbLeaveServer.isChecked())));
                     cbLeaveServer.setCompoundDrawablesRelativeWithIntrinsicBounds(
                             0, 0, cbLeaveServer.isChecked() ? 0 : R.drawable.twotone_warning_24, 0);
 

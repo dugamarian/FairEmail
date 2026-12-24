@@ -127,7 +127,7 @@
 
     <Button
         android:id="@+id/btnCalendarAccept"
-        style="?android:attr/buttonStyleSmall"
+        style="@style/buttonStyleSmall"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="6dp"
@@ -141,7 +141,7 @@
 
     <Button
         android:id="@+id/btnCalendarDecline"
-        style="?android:attr/buttonStyleSmall"
+        style="@style/buttonStyleSmall"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="6dp"
@@ -155,7 +155,7 @@
 
     <Button
         android:id="@+id/btnCalendarMaybe"
-        style="?android:attr/buttonStyleSmall"
+        style="@style/buttonStyleSmall"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="6dp"

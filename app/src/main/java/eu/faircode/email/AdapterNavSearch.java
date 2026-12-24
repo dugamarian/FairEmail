@@ -86,6 +86,8 @@ public class AdapterNavSearch extends RecyclerView.Adapter<AdapterNavSearch.View
         }
 
         private void bindTo(EntitySearch search) {
+            Helper.setNavigationItem(view, expanded, false, false);
+
             ivItem.setImageResource(R.drawable.twotone_search_24);
             if (search.color == null)
                 ivItem.clearColorFilter();

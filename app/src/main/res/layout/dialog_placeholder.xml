@@ -7,6 +7,7 @@
 
     <TextView
         android:id="@+id/tvName"
+        style="@style/captionStyle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:labelFor="@+id/etName"
@@ -17,6 +18,7 @@
 
     <TextView
         android:id="@+id/tvBefore"
+        style="@style/captionStyle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="9dp"
@@ -44,6 +46,7 @@
 
     <TextView
         android:id="@+id/tvAfter"
+        style="@style/captionStyle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"

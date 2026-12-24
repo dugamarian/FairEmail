@@ -24,7 +24,6 @@ import static eu.faircode.email.ServiceAuthenticator.AUTH_TYPE_PASSWORD;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Paint;
-import android.graphics.Typeface;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.Uri;
@@ -877,10 +876,10 @@ public class FragmentQuickSetup extends FragmentBase {
 
         tvImapFingerprint.setText(EntityCertificate.getKeyFingerprint(imap_certificate));
         tvImapDnsNames.setText(TextUtils.join(", ", imapNames));
-        tvImapDnsNames.setTypeface(imapMatches ? Typeface.DEFAULT : Typeface.DEFAULT_BOLD);
+        tvImapDnsNames.setTypeface(Helper.getTypeface(tvImapDnsNames.getContext(), !imapMatches));
         tvSmtpFingerprint.setText(EntityCertificate.getKeyFingerprint(smtp_certificate));
         tvSmtpDnsNames.setText(TextUtils.join(", ", smtpNames));
-        tvSmtpDnsNames.setTypeface(smtpMatches ? Typeface.DEFAULT : Typeface.DEFAULT_BOLD);
+        tvSmtpDnsNames.setTypeface(Helper.getTypeface(tvSmtpDnsNames.getContext(), !smtpMatches));
 
         grpCertificate.setVisibility(
                 imap_certificate == null && smtp_certificate == null

@@ -26,9 +26,17 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatViewInflater;
+import androidx.appcompat.widget.AppCompatButton;
+import androidx.appcompat.widget.AppCompatCheckBox;
 import androidx.appcompat.widget.AppCompatImageButton;
 import androidx.appcompat.widget.AppCompatImageView;
+import androidx.appcompat.widget.AppCompatRadioButton;
 import androidx.appcompat.widget.AppCompatTextView;
+
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.checkbox.MaterialCheckBox;
+import com.google.android.material.materialswitch.MaterialSwitch;
+import com.google.android.material.radiobutton.MaterialRadioButton;
 
 public class AppCompatViewInflaterEx extends AppCompatViewInflater {
     // <item name="viewInflaterClass">eu.faircode.email.AppCompatViewInflaterEx</item>
@@ -105,6 +113,9 @@ public class AppCompatViewInflaterEx extends AppCompatViewInflater {
         if ("androidx.core.widget.NestedScrollView".equals(name))
             return new FixedNestedScrollView(context, attrs);
 
+        if ("androidx.appcompat.widget.SwitchCompat".equals(name))
+            return new MaterialSwitch(context, attrs);
+
         return super.createView(context, name, attrs);
     }
 
@@ -124,5 +135,23 @@ public class AppCompatViewInflaterEx extends AppCompatViewInflater {
     @Override
     protected AppCompatImageButton createImageButton(Context context, AttributeSet attrs) {
         return new FixedImageButton(context, attrs);
+    }
+
+    @NonNull
+    @Override
+    protected AppCompatButton createButton(Context context, AttributeSet attrs) {
+        return new MaterialButton(context, attrs);
+    }
+
+    @NonNull
+    @Override
+    protected AppCompatCheckBox createCheckBox(Context context, AttributeSet attrs) {
+        return new MaterialCheckBox(context, attrs);
+    }
+
+    @NonNull
+    @Override
+    protected AppCompatRadioButton createRadioButton(Context context, AttributeSet attrs) {
+        return new MaterialRadioButton(context, attrs);
     }
 }

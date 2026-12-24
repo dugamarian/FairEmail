@@ -24,12 +24,10 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.Color;
 import android.graphics.Paint;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
-import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
@@ -103,7 +101,7 @@ public class FragmentDialogTheme extends FragmentDialogBase {
 
         final Context context = getContext();
         final SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-        String theme = prefs.getString("theme", "blue_orange_system");
+        String theme = getThemeName(prefs);
         boolean default_light = prefs.getBoolean("default_light", false);
         boolean composer_light = prefs.getBoolean("composer_light", false);
         boolean debug = prefs.getBoolean("debug", false);
@@ -178,7 +176,7 @@ public class FragmentDialogTheme extends FragmentDialogBase {
         boolean dark = (theme.endsWith("dark") || theme.equals("black"));
         boolean system = (theme.endsWith("system") || theme.endsWith("system_black"));
         boolean black = (!"black".equals(theme) && theme.endsWith("black"));
-        boolean beige = prefs.getBoolean("beige", true);
+        boolean beige = prefs.getBoolean("beige", false);
 
         swReverse.setChecked(reversed);
 
@@ -409,7 +407,7 @@ public class FragmentDialogTheme extends FragmentDialogBase {
 
     static int getTheme(Context context) {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-        String theme = prefs.getString("theme", "blue_orange_system");
+        String theme = getThemeName(prefs);
         boolean composer_light = prefs.getBoolean("composer_light", false);
 
         boolean night = Helper.isNight(context);
@@ -661,60 +659,54 @@ public class FragmentDialogTheme extends FragmentDialogBase {
                     return (night ? R.style.AppThemeYouMonoReversedBlack : R.style.AppThemeYouMonoReversedLight);
 
             default:
-                if (!theme.startsWith("you_") && !theme.startsWith("you_mono_"))
+                if (theme.startsWith("you_")) {
+                    // Material You requires Android 12
+                    if (theme.endsWith("_dark"))
+                        night = !light;
+                    else if (theme.endsWith("_black") && !theme.endsWith("_system_black"))
+                        return (light ? R.style.AppThemeBlueOrangeLight : R.style.AppThemeBlueOrangeBlack);
+                    else if (theme.endsWith("_light"))
+                        night = false;
+                    if (night)
+                        return (theme.endsWith("_black") ? R.style.AppThemeBlueOrangeBlack : R.style.AppThemeBlueOrangeDark);
+                } else
                     Log.e("Unknown theme=" + theme);
                 return R.style.AppThemeBlueOrangeLight;
         }
     }
 
-    static void setBackground(Context context, View view, boolean compose) {
+    static String getThemeName(SharedPreferences prefs) {
+        return prefs.getString("theme", getDefaultTheme());
+    }
+
+    static String getDefaultTheme() {
+        // Material You: dynamic colors
+        return (Build.VERSION.SDK_INT < Build.VERSION_CODES.S ? "blue_orange_system" : "you_mono_system");
+    }
+
+    static int getBackgroundColor(Context context, boolean compose) {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
         boolean cards = prefs.getBoolean("cards", true);
-        boolean beige = prefs.getBoolean("beige", true);
+        boolean beige = prefs.getBoolean("beige", false);
         boolean tabular_card_bg = prefs.getBoolean("tabular_card_bg", false);
-        String theme = prefs.getString("theme", "blue_orange_system");
+        String theme = getThemeName(prefs);
         boolean dark = Helper.isDarkTheme(context);
-        boolean black = (theme.endsWith("black") || "black_and_white".equals(theme));
         boolean solarized = theme.startsWith("solarized");
-        boolean you = theme.startsWith("you_");
 
-        Integer color = null;
-        if (cards) {
-            if (you && !black && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                if (!dark && beige)
-                    color = ContextCompat.getColor(context, R.color.lightColorBackground_cards_beige);
-                else
-                    color = ContextCompat.getColor(context, dark
-                            ? android.R.color.system_background_dark
-                            : android.R.color.system_background_light);
-            } else {
-                if (compose) {
-                    if (!dark || solarized)
-                        color = Helper.resolveColor(context, R.attr.colorCardBackground);
-                } else {
-                    if (!dark && !solarized)
-                        color = ContextCompat.getColor(context, beige
-                                ? R.color.lightColorBackground_cards_beige
-                                : R.color.lightColorBackground_cards);
-                }
-            }
-        } else {
-            if (tabular_card_bg)
-                color = Helper.resolveColor(context, R.attr.colorCardBackground);
-        }
+        // https://m3.material.io/styles/color/roles
+        if (compose)
+            return Helper.resolveColor(context, com.google.android.material.R.attr.colorSurface);
+        else if (cards) {
+            if (beige && !dark && !solarized)
+                return ContextCompat.getColor(context, R.color.lightColorBackground_cards_beige);
+            return Helper.resolveColor(context, R.attr.colorPageBackground);
+        } else
+            return Helper.resolveColor(context, tabular_card_bg
+                    ? R.attr.colorCardBackground
+                    : com.google.android.material.R.attr.colorSurface);
+    }
 
-        if (color == null)
-            if (dark && black)
-                color = Color.BLACK;
-            else {
-                TypedValue a = new TypedValue();
-                context.getTheme().resolveAttribute(android.R.attr.windowBackground, a, true);
-                if (a.type >= TypedValue.TYPE_FIRST_COLOR_INT && a.type <= TypedValue.TYPE_LAST_COLOR_INT)
-                    color = a.data;
-                else
-                    color = Color.parseColor(dark ? "#121316" : "#FAF9FD");
-            }
-
-        view.setBackgroundColor(color);
+    static void setBackground(Context context, View view, boolean compose) {
+        view.setBackgroundColor(getBackgroundColor(context, compose));
     }
 }

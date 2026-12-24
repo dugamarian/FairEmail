@@ -8712,8 +8712,8 @@ public class FragmentCompose extends FragmentBase {
 
             if (identity != null && nav_color) {
                 Integer color = (identity.color == null ? identity.accountColor : identity.color);
-                bottom_navigation.setBackgroundColor(color == null
-                        ? Helper.resolveColor(context, androidx.appcompat.R.attr.colorPrimary) : color);
+                bottom_navigation.setBackgroundTintList(color == null
+                        ? null : ColorStateList.valueOf(color));
 
                 ColorStateList itemColor;
                 if (color == null)

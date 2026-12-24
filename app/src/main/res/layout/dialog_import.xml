@@ -13,6 +13,7 @@
 
         <TextView
             android:id="@+id/tvCaption"
+            style="@style/captionStyle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:drawableStart="@drawable/twotone_unarchive_24"

@@ -12,6 +12,7 @@
 
         <TextView
             android:id="@+id/tvUnsubscribe"
+            style="@style/captionStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:drawableStart="@drawable/twotone_unsubscribe_24"
@@ -44,7 +45,7 @@
 
         <Button
             android:id="@+id/btnUnsubscribe"
-            style="?android:attr/buttonStyleSmall"
+            style="@style/buttonStyleSmall"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"

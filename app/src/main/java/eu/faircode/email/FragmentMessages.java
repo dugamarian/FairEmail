@@ -742,7 +742,7 @@ public class FragmentMessages extends FragmentBase
 
         int c = Helper.resolveColor(getContext(), R.attr.colorInfoForeground);
         swipeRefresh.setColorSchemeColors(c, c, c);
-        swipeRefresh.setProgressBackgroundColorSchemeColor(colorPrimary);
+        swipeRefresh.setProgressBackgroundColorSchemeColor(Helper.resolveColor(getContext(), R.attr.colorInfoBackground));
 
         swipeRefresh.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
             @Override
@@ -1038,7 +1038,7 @@ public class FragmentMessages extends FragmentBase
         if (cards)
             vFixedSeparator.setVisibility(View.GONE);
         if (date_bold)
-            tvFixedDate.setTypeface(Typeface.DEFAULT_BOLD);
+            tvFixedDate.setTypeface(Helper.getTypeface(tvFixedDate.getContext(), true));
 
         DividerItemDecoration spacingDecorator = new DividerItemDecoration(getContext(), llm.getOrientation()) {
             @Override
@@ -1166,7 +1166,7 @@ public class FragmentMessages extends FragmentBase
                 if (ch) {
                     tvCategory.setText(message.accountCategory);
                     if (date_bold)
-                        tvCategory.setTypeface(Typeface.DEFAULT_BOLD);
+                        tvCategory.setTypeface(Helper.getTypeface(tvCategory.getContext(), true));
                 }
 
                 if (dh) {
@@ -1175,7 +1175,7 @@ public class FragmentMessages extends FragmentBase
                         zoom--;
                     tvDate.setTextSize(TypedValue.COMPLEX_UNIT_PX, Helper.getTextSize(parent.getContext(), zoom));
                     if (date_bold)
-                        tvDate.setTypeface(Typeface.DEFAULT_BOLD);
+                        tvDate.setTypeface(Helper.getTypeface(tvDate.getContext(), true));
 
                     if (cards || !dividers) {
                         View vSeparator = header.findViewById(R.id.vSeparator);
@@ -6716,9 +6716,6 @@ public class FragmentMessages extends FragmentBase
                     filter_unknown ||
                     (language_detection && !TextUtils.isEmpty(filter_language)));
             int filterColor = Helper.resolveColor(context, androidx.appcompat.R.attr.colorAccent);
-            float filterLighten = 0.7f - (float) ColorUtils.calculateLuminance(filterColor);
-            if (filterLighten > 0)
-                filterColor = ColorUtils.blendARGB(filterColor, Color.WHITE, filterLighten);
             MenuItem menuFilter = menu.findItem(R.id.menu_filter);
             menuFilter.setShowAsAction(folder && filter_active
                     ? MenuItem.SHOW_AS_ACTION_ALWAYS
@@ -8475,7 +8472,7 @@ public class FragmentMessages extends FragmentBase
                 protected void onExecuted(Bundle args, ActionData data) {
                     if (actionbar_color && args.containsKey("color")) {
                         int color = args.getInt("color");
-                        bottom_navigation.setBackgroundColor(color);
+                        bottom_navigation.setBackgroundTintList(ColorStateList.valueOf(color));
 
                         Integer itemColor = null;
                         float lum = (float) ColorUtils.calculateLuminance(color);

@@ -191,8 +191,8 @@ public class FragmentFolders extends FragmentBase {
 
         int c = Helper.resolveColor(getContext(), R.attr.colorInfoForeground);
         swipeRefresh.setColorSchemeColors(c, c, c);
-        int colorPrimary = Helper.resolveColor(getContext(), androidx.appcompat.R.attr.colorPrimary);
-        swipeRefresh.setProgressBackgroundColorSchemeColor(colorPrimary);
+        int background = Helper.resolveColor(getContext(), R.attr.colorInfoBackground);
+        swipeRefresh.setProgressBackgroundColorSchemeColor(background);
         swipeRefresh.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
             @Override
             public void onRefresh() {

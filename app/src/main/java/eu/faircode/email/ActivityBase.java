@@ -94,7 +94,7 @@ abstract class ActivityBase extends AppCompatActivity implements SharedPreferenc
     private boolean contacts;
     private List<IKeyPressedListener> keyPressedListeners = new ArrayList<>();
 
-    private static final double LUMINANCE_THRESHOLD = 0.7f;
+    private static final double LUMINANCE_THRESHOLD = 0.5f;
 
     private static final String INTENT_KEY = UUID.randomUUID().toString();
 
@@ -119,16 +119,10 @@ abstract class ActivityBase extends AppCompatActivity implements SharedPreferenc
         boolean edge_to_edge = prefs.getBoolean("edge_to_edge", false);
         boolean keyboard_margin = prefs.getBoolean("keyboard_margin", false);
 
-        int bnv_height = Helper.dp2pixels(this, 24 + 2 * 8); // icon size + 2 x margin
-
-        int colorPrimary = Helper.resolveColor(this, androidx.appcompat.R.attr.colorPrimary);
-        double lum = ColorUtils.calculateLuminance(colorPrimary);
+        int bnv_height = getResources().getDimensionPixelSize(R.dimen.bottom_toolbar_height);
 
         LayoutInflater inflater = LayoutInflater.from(this);
-        ViewGroup holder = (ViewGroup) inflater.inflate(lum > LUMINANCE_THRESHOLD
-                        ? R.layout.toolbar_holder_light
-                        : R.layout.toolbar_holder_dark,
-                null);
+        ViewGroup holder = (ViewGroup) inflater.inflate(R.layout.toolbar_holder, null);
         if (BuildConfig.DEBUG)
             holder.setBackgroundColor(Color.RED);
 
@@ -303,11 +297,11 @@ abstract class ActivityBase extends AppCompatActivity implements SharedPreferenc
 
         super.setContentView(holder);
 
-        int colorPrimaryDark = Helper.resolveColor(this, androidx.appcompat.R.attr.colorPrimaryDark);
+        int colorBackground = FragmentDialogTheme.getBackgroundColor(this, this instanceof ActivityCompose);
         view.post(new RunnableEx("setBackgroundColor") {
             @Override
             public void delegate() {
-                getWindow().getDecorView().setBackgroundColor(colorPrimaryDark);
+                getWindow().getDecorView().setBackgroundColor(colorBackground);
             }
         });
     }
@@ -355,7 +349,7 @@ abstract class ActivityBase extends AppCompatActivity implements SharedPreferenc
             EdgeToEdge.enable(this);
 
             boolean edge_to_edge = prefs.getBoolean("edge_to_edge", false);
-            int colorStatus = Helper.resolveColor(this, androidx.appcompat.R.attr.colorPrimary);
+            int colorStatus = FragmentDialogTheme.getBackgroundColor(this, this instanceof ActivityCompose);
             int colorNavigation = (edge_to_edge
                     ? (Helper.isDarkTheme(this) ? Color.BLACK : Color.WHITE) : colorStatus);
             double lumStatus = ColorUtils.calculateLuminance(colorStatus);
@@ -405,7 +399,7 @@ abstract class ActivityBase extends AppCompatActivity implements SharedPreferenc
         try {
             boolean task_description = prefs.getBoolean("task_description", false);
             if (task_description) {
-                int colorPrimary = Helper.resolveColor(this, androidx.appcompat.R.attr.colorPrimaryDark);
+                int colorPrimary = Helper.resolveColor(this, com.google.android.material.R.attr.colorPrimaryContainer);
                 if (colorPrimary != 0 && Color.alpha(colorPrimary) != 255) {
                     Log.w("Task color primary=" + Integer.toHexString(colorPrimary));
                     colorPrimary = ColorUtils.setAlphaComponent(colorPrimary, 255);

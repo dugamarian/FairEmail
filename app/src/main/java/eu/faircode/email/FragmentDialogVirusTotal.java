@@ -21,7 +21,6 @@ package eu.faircode.email;
 
 import android.app.Dialog;
 import android.content.Context;
-import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -127,7 +126,7 @@ public class FragmentDialogVirusTotal extends FragmentDialogBase {
                 tvSummary.setText(getString(R.string.title_vt_summary, NF.format(malicious)));
                 tvSummary.setTextColor(Helper.resolveColor(context,
                         malicious == 0 ? android.R.attr.textColorPrimary : R.attr.colorWarning));
-                tvSummary.setTypeface(malicious == 0 ? Typeface.DEFAULT : Typeface.DEFAULT_BOLD);
+                tvSummary.setTypeface(Helper.getTypeface(tvSummary.getContext(), malicious != 0));
                 tvSummary.setVisibility(scans == null ? View.GONE : View.VISIBLE);
                 tvLabel.setText(label);
                 tvReport.setVisibility(scans == null ? View.GONE : View.VISIBLE);

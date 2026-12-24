@@ -2006,7 +2006,8 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                 if (!Objects.equals(itemView.getTag(), shadow)) {
                     itemView.setTag(shadow);
 
-                    itemView.setBackgroundColor(color);
+                    itemView.setBackground(shadow ? card.getOutline(color) : null);
+                    itemView.setPadding(0, 0, 0, 0);
 
                     ViewGroup.MarginLayoutParams lparam = (ViewGroup.MarginLayoutParams) itemView.getLayoutParams();
                     lparam.topMargin = (shadow ? dp1 : 0);
@@ -2032,15 +2033,12 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                 }
             }
 
-            Typeface typeface = (message.unseen > 0 ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+            Typeface typeface = Helper.getTypeface(context, message.unseen > 0);
             tvFrom.setTypeface(typeface);
             tvSize.setTypeface(typeface);
             tvTime.setTypeface(typeface);
             if (subject_italic)
-                if (message.unseen > 0)
-                    tvSubject.setTypeface(null, Typeface.BOLD_ITALIC);
-                else
-                    tvSubject.setTypeface(null, Typeface.ITALIC);
+                tvSubject.setTypeface(typeface, Typeface.ITALIC);
             else
                 tvSubject.setTypeface(typeface);
             tvCount.setTypeface(typeface);
@@ -2825,7 +2823,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             tvSubjectEx.setText(message.subject);
             boolean homoSubject = TextHelper.isSingleScript(message.subject);
             tvSubjectEx.setTextColor(homoSubject ? textColorTertiary : colorError);
-            tvSubjectEx.setTypeface(Typeface.DEFAULT,
+            tvSubjectEx.setTypeface(Helper.getTypeface(context, false),
                     (subject_italic ? Typeface.ITALIC : Typeface.NORMAL) |
                             (homoSubject ? Typeface.NORMAL : Typeface.BOLD));
             // Flags
@@ -8592,7 +8590,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
         if (fz_subject >= 0)
             font_size_subject = Helper.getTextSize(context, fz_subject);
 
-        this.subject_italic = prefs.getBoolean("subject_italic", true);
+        this.subject_italic = prefs.getBoolean("subject_italic", false);
         this.sender_ellipsize = prefs.getString("sender_ellipsize", compact ? "end" : "full");
         this.subject_ellipsize = prefs.getString("subject_ellipsize", "full");
         this.show_filtered = prefs.getBoolean("show_filtered", false);
@@ -8601,7 +8599,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
         this.flags = prefs.getBoolean("flags", true);
         this.flags_background = prefs.getBoolean("flags_background", false);
         this.preview = prefs.getBoolean("preview", false);
-        this.preview_italic = prefs.getBoolean("preview_italic", true);
+        this.preview_italic = prefs.getBoolean("preview_italic", false);
         this.preview_lines = prefs.getInt("preview_lines", 1);
         this.align_header = prefs.getBoolean("align_header", false);
         this.message_zoom = prefs.getInt("message_zoom", 100);
@@ -9461,7 +9459,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             else
                 holder.tvFolder.setText(context.getString(R.string.title_sent_to,
                         MessageHelper.formatAddresses(message.to, false, false)));
-            holder.tvFolder.setTypeface(message.unseen > 0 ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+            holder.tvFolder.setTypeface(Helper.getTypeface(holder.tvFolder.getContext(), message.unseen > 0));
             holder.tvFolder.setTextColor(message.unseen > 0 ? colorUnread : colorRead);
             holder.tvFolder.setAlpha(Helper.LOW_LIGHT);
             return;

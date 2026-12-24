@@ -14,6 +14,7 @@
 
         <TextView
             android:id="@+id/tvPending"
+            style="@style/captionStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:drawableEnd="@drawable/twotone_update_24"
@@ -27,6 +28,7 @@
 
         <TextView
             android:id="@+id/tvActivated"
+            style="@style/captionStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/title_pro_activated"
@@ -37,7 +39,7 @@
 
         <Button
             android:id="@+id/btnBackup"
-            style="?android:attr/buttonStyleSmall"
+            style="@style/buttonStyleSmall"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
@@ -95,7 +97,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:backgroundTint="?attr/colorInfoBackground"
+            app:backgroundTint="?attr/colorInfoBackground"
             android:drawableEnd="@drawable/twotone_shop_24"
             android:drawablePadding="6dp"
             android:text="@string/title_pro_purchase"
@@ -200,7 +202,7 @@
 
         <Button
             android:id="@+id/btnSupport"
-            style="?android:attr/buttonStyleSmall"
+            style="@style/buttonStyleSmall"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
@@ -212,7 +214,7 @@
 
         <Button
             android:id="@+id/btnConsume"
-            style="?android:attr/buttonStyleSmall"
+            style="@style/buttonStyleSmall"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"

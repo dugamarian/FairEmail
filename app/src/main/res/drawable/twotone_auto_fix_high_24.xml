@@ -1,24 +1,16 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
+<vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
+    android:tint="?attr/colorControlNormal"
     android:viewportWidth="24"
-    android:viewportHeight="24"
-    android:tint="?attr/colorControlNormal">
-  <path
-      android:fillColor="@android:color/white"
-      android:pathData="M4.4149,18.1666l7.17,-7.17l1.4142,1.4142l-7.17,7.17z"
-      android:strokeAlpha="0.3"
-      android:fillAlpha="0.3"/>
-  <path
-      android:fillColor="@android:color/white"
-      android:pathData="M20,7l0.94,-2.06l2.06,-0.94l-2.06,-0.94l-0.94,-2.06l-0.94,2.06l-2.06,0.94l2.06,0.94z"/>
-  <path
-      android:fillColor="@android:color/white"
-      android:pathData="M8.5,7l0.94,-2.06l2.06,-0.94l-2.06,-0.94l-0.94,-2.06l-0.94,2.06l-2.06,0.94l2.06,0.94z"/>
-  <path
-      android:fillColor="@android:color/white"
-      android:pathData="M20,12.5l-0.94,2.06l-2.06,0.94l2.06,0.94l0.94,2.06l0.94,-2.06l2.06,-0.94l-2.06,-0.94z"/>
-  <path
-      android:fillColor="@android:color/white"
-      android:pathData="M17.71,9.12l-2.83,-2.83C14.68,6.1 14.43,6 14.17,6c-0.26,0 -0.51,0.1 -0.71,0.29L2.29,17.46c-0.39,0.39 -0.39,1.02 0,1.41l2.83,2.83C5.32,21.9 5.57,22 5.83,22s0.51,-0.1 0.71,-0.29l11.17,-11.17C18.1,10.15 18.1,9.51 17.71,9.12zM5.83,19.59l-1.41,-1.41L11.59,11L13,12.41L5.83,19.59zM14.41,11L13,9.59l1.17,-1.17l1.41,1.41L14.41,11z"/>
+    android:viewportHeight="24">
+    <group
+        android:scaleX="0.025"
+        android:scaleY="0.025"
+        android:translateY="24">
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="m655.43-451.13-93.39 150.59q-8 13.24-22.62 10.24-14.62-3-18.62-17.24l-32.76-132.29-302.41 300.94q-10.2 10.43-23.87 10.43-13.67 0-23.87-10.43-10.19-10.2-10.19-23.87 0-13.67 10.19-23.87L439.3-487.8l-132.76-32.77q-14.24-4-17.12-18.61-2.88-14.62 10.12-22.86l150.59-94.39-12.24-176.07q-1-15.24 12.62-22.24 13.62-7 24.86 3l135.11 113.63 163.82-65.67q14-5 24.24 5.24 10.24 10.24 5.24 24.24l-66.67 163.82 113.63 135.35q10 11.24 3.5 24.86t-21.74 12.62l-177.07-13.48ZM126.46-720.04q-5.48-5.24-5.48-12.32 0-7.07 5.48-12.55l48.87-48.87q5.24-5.24 12.31-5.24 7.08 0 12.56 5.24l47.63 47.87q5.47 5.48 5.47 12.43 0 6.96-5.47 12.44l-48.87 48.87q-5.48 5.47-12.44 5.47-6.95 0-12.43-5.47l-47.63-47.87Zm433.02 301.5 61.56-99.13 116.89 8.76-76.08-89.61 44.04-108.13-108.13 43.8-89.85-76.08 9 116.89-99.37 62.32 113.89 28.29 28.05 112.89Zm161.56 292.08-48.87-48.63q-5.47-5.48-4.97-12.43.5-6.96 5.97-12.44l47.87-47.63q5.24-5.48 12.32-5.48 7.07 0 12.55 5.48l48.87 48.63q5.24 5.48 4.74 12.44-.5 6.95-5.74 12.43l-47.87 47.63q-5.48 5.48-12.43 5.48-6.96 0-12.44-5.48Zm-142.8-452.78Z" />
+    </group>
 </vector>

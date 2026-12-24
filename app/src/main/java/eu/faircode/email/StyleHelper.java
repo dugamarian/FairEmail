@@ -1849,7 +1849,7 @@ public class StyleHelper {
 
     static Typeface getTypeface(String family, Context context) {
         if (TextUtils.isEmpty(family))
-            return Typeface.DEFAULT;
+            return Helper.getTypeface(context, false);
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
         boolean bundled_fonts = prefs.getBoolean("bundled_fonts", true);

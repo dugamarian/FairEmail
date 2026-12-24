@@ -49,10 +49,10 @@
             android:id="@+id/cardFile"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="3dp"
-            android:layout_marginTop="24dp"
+            android:layout_marginHorizontal="6dp"
+            android:layout_marginTop="16dp"
             app:cardBackgroundColor="?attr/colorCardBackground"
-            app:cardCornerRadius="6dp"
+            app:cardCornerRadius="@dimen/card_corner_radius"
             app:cardElevation="0dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -61,11 +61,12 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingHorizontal="6dp"
-                android:paddingVertical="12dp">
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="16dp">
 
                 <TextView
                     android:id="@+id/tvFile"
+                    style="@style/captionStyle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:gravity="center"
@@ -101,7 +102,7 @@
 
                 <Button
                     android:id="@+id/btnExport"
-                    style="?android:attr/buttonStyleSmall"
+                    style="@style/buttonStyleSmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -124,7 +125,7 @@
 
                 <Button
                     android:id="@+id/btnImport"
-                    style="?android:attr/buttonStyleSmall"
+                    style="@style/buttonStyleSmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -167,10 +168,10 @@
             android:id="@+id/cardCloud"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="3dp"
-            android:layout_marginTop="24dp"
+            android:layout_marginHorizontal="6dp"
+            android:layout_marginTop="16dp"
             app:cardBackgroundColor="?attr/colorCardBackground"
-            app:cardCornerRadius="6dp"
+            app:cardCornerRadius="@dimen/card_corner_radius"
             app:cardElevation="0dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -179,11 +180,12 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingHorizontal="6dp"
-                android:paddingVertical="12dp">
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="16dp">
 
                 <TextView
                     android:id="@+id/tvCloud"
+                    style="@style/captionStyle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:gravity="center"
@@ -315,7 +317,7 @@
 
                 <Button
                     android:id="@+id/btnLogin"
-                    style="?android:attr/buttonStyleSmall"
+                    style="@style/buttonStyleSmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="24dp"
@@ -366,7 +368,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:backgroundTint="?attr/colorInfoBackground"
+                    app:backgroundTint="?attr/colorInfoBackground"
                     android:drawableEnd="@drawable/twotone_redeem_24"
                     android:drawablePadding="6dp"
                     android:paddingHorizontal="24dp"
@@ -430,7 +432,7 @@
 
                 <Button
                     android:id="@+id/btnLogout"
-                    style="?android:attr/buttonStyleSmall"
+                    style="@style/buttonStyleSmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="24dp"

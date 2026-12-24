@@ -13,6 +13,7 @@
 
         <TextView
             android:id="@+id/tvCaption"
+            style="@style/captionStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:drawableStart="@drawable/twotone_bug_report_24"
@@ -38,7 +39,7 @@
 
         <Button
             android:id="@+id/btnHelp"
-            style="?android:attr/buttonStyleSmall"
+            style="@style/buttonStyleSmall"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"

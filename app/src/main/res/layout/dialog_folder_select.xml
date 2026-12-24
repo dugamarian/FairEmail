@@ -42,7 +42,7 @@
 
     <Button
         android:id="@+id/btnFavorite1"
-        style="?android:attr/buttonStyleSmall"
+        style="@style/buttonStyleSmall"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:ellipsize="start"
@@ -60,7 +60,7 @@
 
     <Button
         android:id="@+id/btnFavorite2"
-        style="?android:attr/buttonStyleSmall"
+        style="@style/buttonStyleSmall"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:ellipsize="start"
@@ -78,7 +78,7 @@
 
     <Button
         android:id="@+id/btnFavorite3"
-        style="?android:attr/buttonStyleSmall"
+        style="@style/buttonStyleSmall"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:ellipsize="start"

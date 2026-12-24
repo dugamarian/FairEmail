@@ -22,9 +22,9 @@
             android:id="@+id/cardWelcome"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="3dp"
+            android:layout_marginHorizontal="6dp"
             app:cardBackgroundColor="?attr/colorCardBackground"
-            app:cardCornerRadius="6dp"
+            app:cardCornerRadius="@dimen/card_corner_radius"
             app:cardElevation="0dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -33,12 +33,13 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingHorizontal="6dp"
-                android:paddingTop="12dp"
+                android:paddingHorizontal="16dp"
+                android:paddingTop="16dp"
                 android:tag="nosuggest">
 
                 <TextView
                     android:id="@+id/tvWelcome"
+                    style="@style/captionStyle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/title_welcome"
@@ -199,10 +200,10 @@
             android:id="@+id/cardWizard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="3dp"
-            android:layout_marginTop="24dp"
+            android:layout_marginHorizontal="6dp"
+            android:layout_marginTop="16dp"
             app:cardBackgroundColor="?attr/colorCardBackground"
-            app:cardCornerRadius="6dp"
+            app:cardCornerRadius="@dimen/card_corner_radius"
             app:cardElevation="0dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -211,8 +212,8 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingHorizontal="6dp"
-                android:paddingVertical="12dp"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="16dp"
                 android:tag="nosuggest">
 
                 <ImageView
@@ -287,7 +288,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:backgroundTint="?attr/colorInfoBackground"
+                    app:backgroundTint="?attr/colorInfoBackground"
                     android:drawableEnd="@drawable/twotone_auto_fix_high_24"
                     android:drawablePadding="6dp"
                     android:paddingHorizontal="24dp"
@@ -381,9 +382,9 @@
                     android:id="@+id/cardManual"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="3dp"
+                    android:layout_marginHorizontal="6dp"
                     app:cardBackgroundColor="@color/background_warning"
-                    app:cardCornerRadius="6dp"
+                    app:cardCornerRadius="@dimen/card_corner_radius"
                     app:cardElevation="0dp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -392,8 +393,8 @@
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:paddingHorizontal="6dp"
-                        android:paddingVertical="6dp">
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="16dp">
 
                         <androidx.constraintlayout.widget.Guideline
                             android:id="@+id/guideline_center"
@@ -438,7 +439,7 @@
 
                         <Button
                             android:id="@+id/btnAccount"
-                            style="?android:attr/buttonStyleSmall"
+                            style="@style/buttonStyleSmall"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="12dp"
@@ -487,7 +488,7 @@
 
                         <Button
                             android:id="@+id/btnIdentity"
-                            style="?android:attr/buttonStyleSmall"
+                            style="@style/buttonStyleSmall"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="12dp"
@@ -597,7 +598,7 @@
 
                 <Button
                     android:id="@+id/btnInbox"
-                    style="?android:attr/buttonStyleSmall"
+                    style="@style/buttonStyleSmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -614,10 +615,10 @@
             android:id="@+id/cardPermissions"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="3dp"
-            android:layout_marginTop="24dp"
+            android:layout_marginHorizontal="6dp"
+            android:layout_marginTop="16dp"
             app:cardBackgroundColor="?attr/colorCardBackground"
-            app:cardCornerRadius="6dp"
+            app:cardCornerRadius="@dimen/card_corner_radius"
             app:cardElevation="0dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -626,8 +627,8 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingHorizontal="6dp"
-                android:paddingVertical="12dp"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="16dp"
                 android:tag="nosuggest">
 
                 <ImageView
@@ -753,7 +754,7 @@
 
                 <Button
                     android:id="@+id/btnGraphContacts"
-                    style="?android:attr/buttonStyleSmall"
+                    style="@style/buttonStyleSmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -775,10 +776,10 @@
             android:id="@+id/cardDoze"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="3dp"
-            android:layout_marginTop="24dp"
+            android:layout_marginHorizontal="6dp"
+            android:layout_marginTop="16dp"
             app:cardBackgroundColor="?attr/colorCardBackground"
-            app:cardCornerRadius="6dp"
+            app:cardCornerRadius="@dimen/card_corner_radius"
             app:cardElevation="0dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -787,8 +788,8 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingHorizontal="6dp"
-                android:paddingVertical="12dp"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="16dp"
                 android:tag="nosuggest">
 
                 <ImageView
@@ -939,7 +940,7 @@
 
                 <Button
                     android:id="@+id/btnBackgroundRestricted"
-                    style="?android:attr/buttonStyleSmall"
+                    style="@style/buttonStyleSmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
@@ -967,7 +968,7 @@
 
                 <Button
                     android:id="@+id/btnDataSaver"
-                    style="?android:attr/buttonStyleSmall"
+                    style="@style/buttonStyleSmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
@@ -1060,10 +1061,10 @@
             android:id="@+id/cardExtra"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="3dp"
-            android:layout_marginTop="24dp"
+            android:layout_marginHorizontal="6dp"
+            android:layout_marginTop="16dp"
             app:cardBackgroundColor="?attr/colorCardBackground"
-            app:cardCornerRadius="6dp"
+            app:cardCornerRadius="@dimen/card_corner_radius"
             app:cardElevation="0dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -1072,8 +1073,8 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingHorizontal="6dp"
-                android:paddingTop="12dp">
+                android:paddingHorizontal="16dp"
+                android:paddingTop="16dp">
 
                 <TextView
                     android:id="@+id/tvExtra"
@@ -1089,7 +1090,7 @@
 
                 <Button
                     android:id="@+id/btnNotification"
-                    style="?android:attr/buttonStyleSmall"
+                    style="@style/buttonStyleSmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -1113,7 +1114,7 @@
 
                 <Button
                     android:id="@+id/btnDefaultIdentity"
-                    style="?android:attr/buttonStyleSmall"
+                    style="@style/buttonStyleSmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -1126,7 +1127,7 @@
 
                 <Button
                     android:id="@+id/btnSignature"
-                    style="?android:attr/buttonStyleSmall"
+                    style="@style/buttonStyleSmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -1139,7 +1140,7 @@
 
                 <Button
                     android:id="@+id/btnReorderAccounts"
-                    style="?android:attr/buttonStyleSmall"
+                    style="@style/buttonStyleSmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -1151,7 +1152,7 @@
 
                 <Button
                     android:id="@+id/btnReorderFolders"
-                    style="?android:attr/buttonStyleSmall"
+                    style="@style/buttonStyleSmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -1163,7 +1164,7 @@
 
                 <Button
                     android:id="@+id/btnPassword"
-                    style="?android:attr/buttonStyleSmall"
+                    style="@style/buttonStyleSmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -1175,7 +1176,7 @@
 
                 <Button
                     android:id="@+id/btnDelete"
-                    style="?android:attr/buttonStyleSmall"
+                    style="@style/buttonStyleSmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -1199,7 +1200,7 @@
 
                 <Button
                     android:id="@+id/btnApp"
-                    style="?android:attr/buttonStyleSmall"
+                    style="@style/buttonStyleSmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -1211,7 +1212,7 @@
 
                 <Button
                     android:id="@+id/btnMore"
-                    style="?android:attr/buttonStyleSmall"
+                    style="@style/buttonStyleSmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -1235,7 +1236,7 @@
 
                 <Button
                     android:id="@+id/btnSupport"
-                    style="?android:attr/buttonStyleSmall"
+                    style="@style/buttonStyleSmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"

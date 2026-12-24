@@ -288,7 +288,7 @@ public class AdapterAccount extends RecyclerView.Adapter<AdapterAccount.ViewHold
                     } else
                         tvName.setText(account.name);
 
-                    tvName.setTypeface(account.unseen > 0 ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+                    tvName.setTypeface(Helper.getTypeface(tvName.getContext(), account.unseen > 0));
                     tvName.setTextColor(account.unseen > 0 ? colorUnread : textColorSecondary);
                 }
 
@@ -353,10 +353,10 @@ public class AdapterAccount extends RecyclerView.Adapter<AdapterAccount.ViewHold
                 tvQuota.setVisibility(settings && (account.quota_usage != null || account.quota_limit != null) ? View.VISIBLE : View.GONE);
 
                 tvUsage.setTextColor(warning ? colorWarning : textColorSecondary);
-                tvUsage.setTypeface(warning ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+                tvUsage.setTypeface(Helper.getTypeface(tvUsage.getContext(), warning));
 
                 tvQuota.setTextColor(warning ? colorWarning : textColorSecondary);
-                tvQuota.setTypeface(warning ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+                tvQuota.setTypeface(Helper.getTypeface(tvQuota.getContext(), warning));
 
                 tvMaxSize.setText(account.max_size == null ? null : Helper.humanReadableByteCount(account.max_size));
                 tvMaxSize.setVisibility(settings && account.max_size != null && BuildConfig.DEBUG ? View.VISIBLE : View.GONE);
@@ -405,7 +405,7 @@ public class AdapterAccount extends RecyclerView.Adapter<AdapterAccount.ViewHold
                 else
                     tvName.setText(account.getName(context));
 
-                tvName.setTypeface(account.unseen > 0 ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+                tvName.setTypeface(Helper.getTypeface(tvName.getContext(), account.unseen > 0));
                 tvName.setTextColor(account.unseen > 0 ? colorUnread : textColorSecondary);
 
                 tvUser.setVisibility(View.GONE);

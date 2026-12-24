@@ -20,7 +20,6 @@ package eu.faircode.email;
 */
 
 import android.content.Context;
-import android.graphics.Typeface;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -72,7 +71,7 @@ public class AdapterVirusTotal extends RecyclerView.Adapter<AdapterVirusTotal.Vi
             tvName.setText(scan.name);
             tvCategory.setText(scan.category);
             tvCategory.setTextColor(malicious ? colorWarning : textColorSecondary);
-            tvCategory.setTypeface(malicious ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+            tvCategory.setTypeface(Helper.getTypeface(tvCategory.getContext(), malicious));
         }
     }
 

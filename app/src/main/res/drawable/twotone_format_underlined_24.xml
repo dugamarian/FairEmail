@@ -1,10 +1,16 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
+<vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
+    android:tint="?attr/colorControlNormal"
     android:viewportWidth="24"
-    android:viewportHeight="24"
-    android:tint="?attr/colorControlNormal">
-  <path
-      android:fillColor="@android:color/white"
-      android:pathData="M5,19h14v2H5zM6,3v8c0,3.31 2.69,6 6,6s6,-2.69 6,-6V3h-2.5v8c0,1.93 -1.57,3.5 -3.5,3.5S8.5,12.93 8.5,11V3H6z"/>
+    android:viewportHeight="24">
+    <group
+        android:scaleX="0.025"
+        android:scaleY="0.025"
+        android:translateY="24">
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M230-125.65q-14.67 0-24.37-9.7-9.7-9.69-9.7-24.37 0-14.67 9.7-24.49 9.7-9.81 24.37-9.81h500q14.67 0 24.37 9.81 9.7 9.82 9.7 24.49 0 14.68-9.7 24.37-9.7 9.7-24.37 9.7H230Zm87.28-205.44q-59.13-59.93-59.13-162.8v-300.57q0-18.67 13.46-31.75 13.46-13.07 32.13-13.07t31.87 13.07q13.19 13.08 13.19 31.75v299.37q0 63 34.6 100.17 34.6 37.16 96.6 37.16 62 0 96.6-37.16 34.6-37.17 34.6-100.17v-299.37q0-18.67 13.57-31.75 13.58-13.07 32.25-13.07 18.68 0 31.87 13.07 13.2 13.08 13.2 31.75v300.57q0 102.87-59.25 162.8-59.25 59.94-162.84 59.94t-162.72-59.94Z" />
+    </group>
 </vector>

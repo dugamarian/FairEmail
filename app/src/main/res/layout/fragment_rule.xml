@@ -689,7 +689,7 @@
 
                 <Button
                     android:id="@+id/btnDateAfter"
-                    style="?android:attr/buttonStyleSmall"
+                    style="@style/buttonStyleSmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -714,7 +714,7 @@
 
                 <Button
                     android:id="@+id/btnDateBefore"
-                    style="?android:attr/buttonStyleSmall"
+                    style="@style/buttonStyleSmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -1091,7 +1091,7 @@
 
                 <Button
                     android:id="@+id/btnFolder"
-                    style="?android:attr/buttonStyleSmall"
+                    style="@style/buttonStyleSmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
@@ -1297,7 +1297,7 @@
 
                 <Button
                     android:id="@+id/btnTtsSetup"
-                    style="?android:attr/buttonStyleSmall"
+                    style="@style/buttonStyleSmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -1309,7 +1309,7 @@
 
                 <Button
                     android:id="@+id/btnTtsData"
-                    style="?android:attr/buttonStyleSmall"
+                    style="@style/buttonStyleSmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -1321,7 +1321,7 @@
 
                 <Button
                     android:id="@+id/btnSound"
-                    style="?android:attr/buttonStyleSmall"
+                    style="@style/buttonStyleSmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -1665,11 +1665,9 @@
 
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/bottom_navigation"
+            style="@style/bottomToolbarStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="?attr/colorPrimary"
-            app:itemIconTint="@color/action_foreground"
-            app:itemTextColor="@color/action_foreground"
             app:labelVisibilityMode="labeled"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"

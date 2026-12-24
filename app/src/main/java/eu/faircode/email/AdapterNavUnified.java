@@ -25,7 +25,6 @@ import static android.view.View.IMPORTANT_FOR_ACCESSIBILITY_YES;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -57,8 +56,6 @@ public class AdapterNavUnified extends RecyclerView.Adapter<AdapterNavUnified.Vi
     private LifecycleOwner owner;
     private LayoutInflater inflater;
 
-    private int dp6;
-    private int dp12;
     private boolean nav_count;
     private boolean nav_count_pinned;
     private boolean nav_unseen_drafts;
@@ -104,8 +101,7 @@ public class AdapterNavUnified extends RecyclerView.Adapter<AdapterNavUnified.Vi
         }
 
         private void bindTo(TupleFolderUnified folder) {
-            int start = (folder.category == null ? 0 : (expanded ? dp12 : dp6));
-            view.setPaddingRelative(start, 0, 0, 0);
+            Helper.setNavigationItem(view, expanded, folder.category != null, false);
 
             if (folder.type == null)
                 ivItem.setImageResource(R.drawable.twotone_all_inbox_24);
@@ -155,7 +151,7 @@ public class AdapterNavUnified extends RecyclerView.Adapter<AdapterNavUnified.Vi
                 tvItem.setText(name);
 
             tvItem.setTextColor(count == 0 ? textColorSecondary : colorUnread);
-            tvItem.setTypeface(count == 0 ? Typeface.DEFAULT : Typeface.DEFAULT_BOLD);
+            tvItem.setTypeface(Helper.getTypeface(tvItem.getContext(), count != 0));
             tvItem.setVisibility(expanded ? View.VISIBLE : View.GONE);
 
             ivItem.setContentDescription(tvItem.getText());
@@ -240,8 +236,6 @@ public class AdapterNavUnified extends RecyclerView.Adapter<AdapterNavUnified.Vi
         this.owner = owner;
         this.inflater = LayoutInflater.from(context);
 
-        this.dp6 = Helper.dp2pixels(context, 6);
-        this.dp12 = Helper.dp2pixels(context, 12);
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
         this.nav_count = prefs.getBoolean("nav_count", false);

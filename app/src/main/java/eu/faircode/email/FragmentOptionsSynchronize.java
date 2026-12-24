@@ -24,7 +24,6 @@ import android.app.TimePickerDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.format.DateFormat;
@@ -683,7 +682,7 @@ public class FragmentOptionsSynchronize extends FragmentBase implements SharedPr
 
             for (int i = 0; i < 7; i++) {
                 boolean weekend = CalendarHelper.isWeekend(context, i + 1);
-                cbDay[i].setTypeface(weekend ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+                cbDay[i].setTypeface(Helper.getTypeface(cbDay[i].getContext(), weekend));
                 cbDay[i].setTextColor(weekend ? colorAccent : textColorTertiary);
                 cbDay[i].setChecked(prefs.getBoolean("schedule_day" + i, true));
             }

@@ -13,6 +13,7 @@
 
         <eu.faircode.email.FixedTextView
             android:id="@+id/tvCaption"
+            style="@style/captionStyle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:drawableEnd="@drawable/twotone_palette_24"
@@ -225,7 +226,7 @@
 
         <Button
             android:id="@+id/btnMore"
-            style="?android:attr/buttonStyleSmall"
+            style="@style/buttonStyleSmall"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"

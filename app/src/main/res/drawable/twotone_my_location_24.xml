@@ -1,18 +1,16 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
+<vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
+    android:tint="?attr/colorControlNormal"
     android:viewportWidth="24"
-    android:viewportHeight="24"
-    android:tint="?attr/colorControlNormal">
-  <path
-      android:fillColor="@android:color/white"
-      android:pathData="M13,3.06V1h-2v2.06C6.83,3.52 3.52,6.83 3.06,11H1v2h2.06c0.46,4.17 3.77,7.48 7.94,7.94V23h2v-2.06c4.17,-0.46 7.48,-3.77 7.94,-7.94H23v-2h-2.06c-0.46,-4.17 -3.77,-7.48 -7.94,-7.94zM12,19c-3.87,0 -7,-3.13 -7,-7s3.13,-7 7,-7 7,3.13 7,7 -3.13,7 -7,7z"/>
-  <path
-      android:fillColor="@android:color/white"
-      android:pathData="M12,12m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0"
-      android:strokeAlpha="0.3"
-      android:fillAlpha="0.3"/>
-  <path
-      android:fillColor="@android:color/white"
-      android:pathData="M12,8c-2.21,0 -4,1.79 -4,4s1.79,4 4,4 4,-1.79 4,-4 -1.79,-4 -4,-4zM12,14c-1.1,0 -2,-0.9 -2,-2s0.9,-2 2,-2 2,0.9 2,2 -0.9,2 -2,2z"/>
+    android:viewportHeight="24">
+    <group
+        android:scaleX="0.025"
+        android:scaleY="0.025"
+        android:translateY="24">
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M447.37-68.89v-42.37Q309.89-125.5 217.58-217.82q-92.32-92.31-106.32-229.55H68.89q-14.03 0-23.33-9.29-9.3-9.28-9.3-23.29t9.3-23.34q9.3-9.34 23.33-9.34h42.37q14.24-137.48 106.56-229.79 92.31-92.32 229.55-106.32v-42.37q0-14.03 9.29-23.33 9.28-9.3 23.29-9.3t23.34 9.3q9.34 9.3 9.34 23.33v42.37q137.24 14 229.55 106.32 92.32 92.31 106.56 229.79h42.37q14.03 0 23.33 9.29 9.3 9.28 9.3 23.29t-9.3 23.34q-9.3 9.34-23.33 9.34h-42.37q-14 137.24-106.32 229.55-92.31 92.32-229.79 106.56v42.37q0 14.03-9.29 23.33-9.28 9.3-23.29 9.3t-23.34-9.3q-9.34-9.3-9.34-23.33Zm245.7-198q88.78-88.75 88.78-213.07t-88.74-213.11q-88.75-88.78-213.07-88.78t-213.11 88.74q-88.78 88.75-88.78 213.07t88.74 213.11q88.75 88.78 213.07 88.78t213.11-88.74ZM373.5-373.5Q330-417 330-480t43.5-106.5Q417-630 480-630t106.5 43.5Q630-543 630-480t-43.5 106.5Q543-330 480-330t-106.5-43.5Zm166.55-46.39q24.45-24.4 24.45-60.06 0-35.66-24.39-60.1-24.4-24.45-60.06-24.45-35.66 0-60.1 24.39-24.45 24.4-24.45 60.06 0 35.66 24.39 60.1 24.4 24.45 60.06 24.45 35.66 0 60.1-24.39ZM480-480Z" />
+    </group>
 </vector>

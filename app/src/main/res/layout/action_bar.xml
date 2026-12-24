@@ -11,7 +11,8 @@
         android:ellipsize="end"
         android:singleLine="true"
         android:text="Title"
-        android:textAppearance="@style/TextAppearance.AppCompat.Widget.ActionBar.Title"
+        android:fontFamily="@font/google_sans_flex_rounded"
+        android:textAppearance="@style/AppToolbarTitle"
         app:layout_constraintEnd_toStartOf="@+id/count"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -24,7 +25,7 @@
         android:paddingStart="6dp"
         android:singleLine="true"
         android:text="123"
-        android:textAppearance="@style/TextAppearance.AppCompat.Widget.ActionBar.Subtitle"
+        android:textAppearance="@style/AppToolbarSubtitle"
         android:textSize="12dp"
         app:layout_constraintBottom_toBottomOf="@id/title"
         app:layout_constraintEnd_toEndOf="parent"
@@ -37,7 +38,7 @@
         android:ellipsize="start"
         android:singleLine="true"
         android:text="Subtitle"
-        android:textAppearance="@style/TextAppearance.AppCompat.Widget.ActionBar.Subtitle"
+        android:textAppearance="@style/AppToolbarSubtitle"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/title" />

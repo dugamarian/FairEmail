@@ -25,8 +25,6 @@ import static android.view.View.IMPORTANT_FOR_ACCESSIBILITY_YES;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
-import android.graphics.Color;
-import android.graphics.Typeface;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -34,7 +32,6 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.core.graphics.ColorUtils;
 import androidx.lifecycle.LifecycleOwner;
 import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.DiffUtil;
@@ -56,7 +53,6 @@ public class AdapterNavMenu extends RecyclerView.Adapter<AdapterNavMenu.ViewHold
     private int colorUnread;
     private int colorControlNormal;
     private int textColorSecondary;
-    private int colorWarning;
 
     private boolean expanded = true;
     private List<NavMenuItem> items = new ArrayList<>();
@@ -118,7 +114,7 @@ public class AdapterNavMenu extends RecyclerView.Adapter<AdapterNavMenu.ViewHold
                         context.getString(menu.getTitle()), NF.format(count)));
 
             tvItem.setTextColor(count == null ? (color == null ? textColorSecondary : color) : colorUnread);
-            tvItem.setTypeface(count == null ? Typeface.DEFAULT : Typeface.DEFAULT_BOLD);
+            tvItem.setTypeface(Helper.getTypeface(tvItem.getContext(), count != null));
             tvItem.setVisibility(expanded ? View.VISIBLE : View.GONE);
 
             ivItem.setContentDescription(tvItem.getText());
@@ -130,7 +126,7 @@ public class AdapterNavMenu extends RecyclerView.Adapter<AdapterNavMenu.ViewHold
             ivExtra.setImageResource(menu.getExtraIcon());
             ivExtra.setVisibility(menu.getExtraIcon() != 0 && expanded ? View.VISIBLE : View.GONE);
             ivWarning.setVisibility(menu.hasWarning() && expanded ? View.VISIBLE : View.GONE);
-            view.setBackgroundColor(menu.hasWarning() && !expanded ? colorWarning : Color.TRANSPARENT);
+            Helper.setNavigationItem(view, expanded, false, menu.hasWarning());
         }
 
         @Override
@@ -168,7 +164,6 @@ public class AdapterNavMenu extends RecyclerView.Adapter<AdapterNavMenu.ViewHold
         this.colorUnread = (highlight_unread ? colorHighlight : Helper.resolveColor(context, R.attr.colorUnread));
         this.colorControlNormal = Helper.resolveColor(context, androidx.appcompat.R.attr.colorControlNormal);
         this.textColorSecondary = Helper.resolveColor(context, android.R.attr.textColorSecondary);
-        this.colorWarning = ColorUtils.setAlphaComponent(Helper.resolveColor(context, R.attr.colorWarning), 128);
 
         setHasStableIds(true);
     }

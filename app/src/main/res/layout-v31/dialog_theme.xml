@@ -13,6 +13,7 @@
 
         <eu.faircode.email.FixedTextView
             android:id="@+id/tvCaption"
+            style="@style/captionStyle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:drawableEnd="@drawable/twotone_palette_24"
@@ -32,6 +33,22 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvCaption">
+
+            <RadioButton
+                android:id="@+id/rbThemeYouMono"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="6dp"
+                android:text="@string/title_setup_theme_you_mono"
+                android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
+
+            <RadioButton
+                android:id="@+id/rbThemeYou"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="6dp"
+                android:text="@string/title_setup_theme_you"
+                android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
 
             <RadioButton
                 android:id="@+id/rbThemeBlueOrange"
@@ -95,22 +112,6 @@
                 android:layout_height="wrap_content"
                 android:padding="6dp"
                 android:text="@string/title_setup_theme_black_and_white"
-                android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
-
-            <RadioButton
-                android:id="@+id/rbThemeYou"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="6dp"
-                android:text="@string/title_setup_theme_you"
-                android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
-
-            <RadioButton
-                android:id="@+id/rbThemeYouMono"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="6dp"
-                android:text="@string/title_setup_theme_you_mono"
                 android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
         </RadioGroup>
 
@@ -408,7 +409,7 @@
 
         <Button
             android:id="@+id/btnMore"
-            style="?android:attr/buttonStyleSmall"
+            style="@style/buttonStyleSmall"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
