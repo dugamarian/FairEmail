@@ -118,7 +118,10 @@ public class FragmentPro extends FragmentBase implements SharedPreferences.OnSha
             @Override
             public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
                 if (isChecked) {
-                    long banner_hidden = new Date().getTime() + HIDE_BANNER * 7 * 24 * 3600 * 1000L;
+                    long now = new Date().getTime();
+                    if (prefs.getLong("banner_hidden", 0) > now)
+                        return; // Hidden already, possibly for longer
+                    long banner_hidden = now + HIDE_BANNER * 7 * 24 * 3600 * 1000L;
                     prefs.edit().putLong("banner_hidden", banner_hidden).apply();
                 } else
                     prefs.edit().remove("banner_hidden").apply();

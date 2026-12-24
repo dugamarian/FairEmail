@@ -174,7 +174,7 @@
                 android:minHeight="48dp"
                 android:paddingStart="16dp"
                 android:paddingTop="12dp"
-                android:paddingEnd="16dp"
+                android:paddingEnd="48dp"
                 android:paddingBottom="12dp"
                 android:textColor="?attr/colorOnSecondaryContainer"
                 android:text="@string/title_pro_support"
@@ -182,6 +182,20 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/vSeparatorVpnActive" />
+
+            <ImageButton
+                android:id="@+id/ibCloseSupport"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/title_legend_close_hint"
+                android:padding="12dp"
+                app:layout_constraintBottom_toBottomOf="@id/tvSupport"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/tvSupport"
+                app:srcCompat="@drawable/twotone_close_24"
+                app:tint="?attr/colorOnSecondaryContainer" />
 
             <View
                 android:id="@+id/vSeparatorSupport"
@@ -700,7 +714,7 @@
                 android:id="@+id/grpSupport"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
-                app:constraint_referenced_ids="tvSupport,vSeparatorSupport" />
+                app:constraint_referenced_ids="tvSupport,ibCloseSupport,vSeparatorSupport" />
 
             <androidx.constraintlayout.widget.Group
                 android:id="@+id/grpHintSupport"

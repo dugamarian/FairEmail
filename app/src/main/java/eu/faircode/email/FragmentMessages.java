@@ -299,6 +299,7 @@ public class FragmentMessages extends FragmentBase
     private TextView tvDataSaver;
     private TextView tvVpnActive;
     private TextView tvSupport;
+    private ImageButton ibCloseSupport;
     private ImageButton ibHintSupport;
     private ImageButton ibHintSwipe;
     private ImageButton ibHintOutbox;
@@ -678,6 +679,7 @@ public class FragmentMessages extends FragmentBase
         tvDataSaver = view.findViewById(R.id.tvDataSaver);
         tvVpnActive = view.findViewById(R.id.tvVpnActive);
         tvSupport = view.findViewById(R.id.tvSupport);
+        ibCloseSupport = view.findViewById(R.id.ibCloseSupport);
         ibHintSupport = view.findViewById(R.id.ibHintSupport);
         ibHintSwipe = view.findViewById(R.id.ibHintSwipe);
         ibHintOutbox = view.findViewById(R.id.ibHintOutbox);
@@ -806,6 +808,15 @@ public class FragmentMessages extends FragmentBase
             @Override
             public void onClick(View v) {
                 startActivity(new Intent(getContext(), ActivityBilling.class));
+            }
+        });
+
+        ibCloseSupport.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Until shown again via the pro features page
+                prefs.edit().putLong("banner_hidden", Long.MAX_VALUE).apply();
+                grpSupport.setVisibility(View.GONE);
             }
         });
 
