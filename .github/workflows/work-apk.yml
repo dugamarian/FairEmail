@@ -1,0 +1,54 @@
+name: FairEmail Work — Material 3 Expressive
+
+on:
+  push:
+    branches: [claude/ecstatic-wright-odfhac]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - name: Install Android SDK packages
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-37.0" "platforms;android-34" \
+            "build-tools;36.0.0" "build-tools;37.0.0" \
+            "cmake;3.22.1" "ndk;27.3.13750724"
+      - name: Build debug APK
+        run: bash gradlew --no-daemon --no-configuration-cache --max-workers=2 -PworkApk :app:assembleGithubDebug
+      - name: Verify installable Work APK
+        run: |
+          tools="$ANDROID_HOME/build-tools/37.0.0"
+          apk=app/build/outputs/apk/github/debug
+          mv "$apk"/*.apk "$apk/FairEmail-M3-Expressive-Work.apk"
+          file="$apk/FairEmail-M3-Expressive-Work.apk"
+          "$tools/apksigner" verify --verbose "$file"
+          "$tools/aapt2" dump badging "$file" > "$RUNNER_TEMP/package.txt"
+          grep -F "package: name='eu.faircode.email.m3work.debug'" "$RUNNER_TEMP/package.txt"
+          if grep -q 'testOnly' "$RUNNER_TEMP/package.txt"; then exit 1; fi
+          "$tools/zipalign" -c 4 "$file"
+          "$tools/aapt2" dump resources "$file" > "$RUNNER_TEMP/resources.txt"
+          grep -F 'style/Theme.Material3Expressive.Light.NoActionBar' "$RUNNER_TEMP/resources.txt"
+          grep -F 'style/Theme.Material3Expressive.Dark.NoActionBar' "$RUNNER_TEMP/resources.txt"
+          grep -F 'drawable/ic_notify_work' "$RUNNER_TEMP/resources.txt"
+          grep -F 'id/swNotifyWorkIcon' "$RUNNER_TEMP/resources.txt"
+          sha256sum "$file" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: FairEmail-M3-Expressive-Work
+          path: app/build/outputs/apk/github/debug/*.apk
+          if-no-files-found: error
+          compression-level: 0
