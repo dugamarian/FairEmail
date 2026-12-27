@@ -187,7 +187,7 @@ android {
             buildConfigField "String", "DEV_DOMAIN", "\"\""
         }
         debug {
-            applicationIdSuffix '.debug'
+            applicationIdSuffix (project.hasProperty('workApk') ? '.work.debug' : '.debug')
             debuggable = true
             minifyEnabled = false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
