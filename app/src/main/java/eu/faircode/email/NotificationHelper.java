@@ -701,6 +701,8 @@ class NotificationHelper {
         boolean pro = ActivityBilling.isPro(context);
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        boolean notify_work_icon = prefs.getBoolean("notify_work_icon", false);
+        int mailIcon = notify_work_icon ? R.drawable.ic_notify_work : R.drawable.baseline_mail_white_24;
         boolean notify_grouping = prefs.getBoolean("notify_grouping", true);
         boolean notify_private = prefs.getBoolean("notify_private", true);
         boolean notify_newest_first = prefs.getBoolean("notify_newest_first", false);
@@ -799,9 +801,9 @@ class NotificationHelper {
             // Build notification
             NotificationCompat.Builder builder =
                     new NotificationCompat.Builder(context, EntityAccount.getNotificationChannelId(cgroup))
-                            .setSmallIcon(messages.size() > 1
+                            .setSmallIcon(!notify_work_icon && messages.size() > 1
                                     ? R.drawable.baseline_mail_more_white_24
-                                    : R.drawable.baseline_mail_white_24)
+                                    : mailIcon)
                             .setContentTitle(title)
                             .setContentIntent(piContent)
                             .setNumber(total_messages)
@@ -955,7 +957,7 @@ class NotificationHelper {
             NotificationCompat.Builder mbuilder =
                     new NotificationCompat.Builder(context, channelName)
                             .addExtras(args)
-                            .setSmallIcon(R.drawable.baseline_mail_white_24)
+                            .setSmallIcon(mailIcon)
                             .setContentIntent(piContent)
                             .setSortKey(sortKey)
                             .setDeleteIntent(piIgnore)

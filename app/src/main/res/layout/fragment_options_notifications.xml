@@ -226,6 +226,20 @@
                     app:switchPadding="12dp" />
 
                 <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/swNotifyWorkIcon"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:drawableStart="@drawable/ic_notify_work"
+                    android:drawablePadding="8dp"
+                    android:drawableTint="?android:attr/textColorPrimary"
+                    android:text="@string/title_advanced_notify_work_icon"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/swNewestFirst"
+                    app:switchPadding="12dp" />
+
+                <androidx.appcompat.widget.SwitchCompat
                     android:id="@+id/swNotifySummary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -233,7 +247,7 @@
                     android:text="@string/title_advanced_notify_summary"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/swNewestFirst"
+                    app:layout_constraintTop_toBottomOf="@id/swNotifyWorkIcon"
                     app:switchPadding="12dp" />
 
                 <TextView

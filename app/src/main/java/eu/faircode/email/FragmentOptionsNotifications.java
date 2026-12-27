@@ -83,6 +83,7 @@ public class FragmentOptionsNotifications extends FragmentBase implements Shared
     private ImageButton ibWhy;
     private TextView tvNotifySeparate;
     private SwitchCompat swNewestFirst;
+    private SwitchCompat swNotifyWorkIcon;
     private SwitchCompat swNotifySummary;
 
     private CheckBox cbNotifyActionTrash;
@@ -143,7 +144,7 @@ public class FragmentOptionsNotifications extends FragmentBase implements Shared
     private Group grpTiles;
 
     final static List<String> RESET_OPTIONS = Collections.unmodifiableList(Arrays.asList(
-            "notify_newest_first", "notify_summary",
+            "notify_newest_first", "notify_work_icon", "notify_summary",
             "notify_trash", "notify_junk", "notify_block_sender", "notify_archive", "notify_move",
             "notify_reply", "notify_reply_direct",
             "notify_flag", "notify_seen", "notify_hide", "notify_snooze", "notify_tts",
@@ -177,6 +178,7 @@ public class FragmentOptionsNotifications extends FragmentBase implements Shared
         ibWhy = view.findViewById(R.id.ibWhy);
         tvNotifySeparate = view.findViewById(R.id.tvNotifySeparate);
         swNewestFirst = view.findViewById(R.id.swNewestFirst);
+        swNotifyWorkIcon = view.findViewById(R.id.swNotifyWorkIcon);
         swNotifySummary = view.findViewById(R.id.swNotifySummary);
 
         cbNotifyActionTrash = view.findViewById(R.id.cbNotifyActionTrash);
@@ -431,6 +433,13 @@ public class FragmentOptionsNotifications extends FragmentBase implements Shared
             @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean checked) {
                 prefs.edit().putBoolean("notify_newest_first", checked).apply();
+            }
+        });
+
+        swNotifyWorkIcon.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton compoundButton, boolean checked) {
+                prefs.edit().putBoolean("notify_work_icon", checked).apply();
             }
         });
 
@@ -900,6 +909,7 @@ public class FragmentOptionsNotifications extends FragmentBase implements Shared
             SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getContext());
 
             swNewestFirst.setChecked(prefs.getBoolean("notify_newest_first", false));
+            swNotifyWorkIcon.setChecked(prefs.getBoolean("notify_work_icon", false));
             swNotifySummary.setChecked(prefs.getBoolean("notify_summary", false));
 
             cbNotifyActionTrash.setChecked(prefs.getBoolean("notify_trash", true) || !pro);
