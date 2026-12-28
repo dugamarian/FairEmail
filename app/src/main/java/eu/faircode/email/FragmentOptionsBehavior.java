@@ -686,7 +686,7 @@ public class FragmentOptionsBehavior extends FragmentBase implements SharedPrefe
 
     @Override
     public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
-        if (!RESET_OPTIONS.contains(key))
+        if (!RESET_OPTIONS.contains(key) && !"launch_all_inboxes".equals(key))
             return;
 
         if ("default_snooze".equals(key))
@@ -727,6 +727,11 @@ public class FragmentOptionsBehavior extends FragmentBase implements SharedPrefe
 
             SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getContext());
 
+            boolean allInboxes = prefs.getBoolean("launch_all_inboxes", true);
+            swRestoreOnLaunch.setEnabled(!allInboxes);
+            view.<TextView>findViewById(R.id.tvRestoreOnLaunchHint).setText(allInboxes
+                    ? R.string.title_advanced_launch_all_inboxes_hint
+                    : R.string.title_advanced_restore_on_launch_hint);
             swRestoreOnLaunch.setChecked(prefs.getBoolean("restore_on_launch", true));
             swSyncOnlaunch.setChecked(prefs.getBoolean("sync_on_launch", false));
             swDoubleBack.setChecked(prefs.getBoolean("double_back", false));

@@ -235,7 +235,8 @@ public class ActivityView extends ActivityBilling implements FragmentManager.OnB
         colorDrawerScrim = Helper.resolveColor(this, R.attr.colorDrawerScrim);
 
         final SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
-        startup = prefs.getString("startup", "unified");
+        startup = getIntent().getBooleanExtra("launch_all_inboxes", false)
+                ? "all_inboxes" : prefs.getString("startup", "unified");
         nav_expanded = getDrawerExpanded();
         nav_pinned = getDrawerPinned();
         nav_options = prefs.getBoolean("nav_options", !Helper.isSimple(this));
@@ -897,6 +898,12 @@ public class ActivityView extends ActivityBilling implements FragmentManager.OnB
 
         FragmentBase fragment;
         switch (startup) {
+            case "all_inboxes":
+                // A type without an account or folder includes every synchronized inbox,
+                // independent of which folders the user chose for the unified view.
+                args.putString("type", EntityFolder.INBOX);
+                fragment = new FragmentMessages();
+                break;
             case "accounts":
                 fragment = new FragmentAccounts();
                 args.putBoolean("settings", false);

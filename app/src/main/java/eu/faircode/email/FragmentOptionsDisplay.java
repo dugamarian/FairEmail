@@ -68,6 +68,7 @@ public class FragmentOptionsDisplay extends FragmentBase implements SharedPrefer
     private View view;
     private ImageButton ibHelp;
     private Button btnTheme;
+    private SwitchCompat swLaunchAllInboxes;
     private Spinner spStartup;
     private SwitchCompat swSimple;
     private SwitchCompat swDate;
@@ -221,7 +222,7 @@ public class FragmentOptionsDisplay extends FragmentBase implements SharedPrefer
     final static int[] account_color_sizes = {3, 6, 12};
 
     final static List<String> RESET_OPTIONS = Collections.unmodifiableList(Arrays.asList(
-            "theme", "simple_view", "startup",
+            "theme", "simple_view", "launch_all_inboxes", "startup",
             "date", "date_week", "date_fixed", "date_bold", "date_time", "group_category",
             "cards", "beige", "tabular_card_bg", "shadow_unread", "shadow_border", "shadow_highlight", "dividers", "tabular_unread_bg",
             "portrait2", "portrait2c", "landscape", "close_pane", "column_width",
@@ -258,6 +259,7 @@ public class FragmentOptionsDisplay extends FragmentBase implements SharedPrefer
 
         ibHelp = view.findViewById(R.id.ibHelp);
         btnTheme = view.findViewById(R.id.btnTheme);
+        swLaunchAllInboxes = view.findViewById(R.id.swLaunchAllInboxes);
         spStartup = view.findViewById(R.id.spStartup);
         swSimple = view.findViewById(R.id.swSimple);
         swDate = view.findViewById(R.id.swDate);
@@ -443,6 +445,11 @@ public class FragmentOptionsDisplay extends FragmentBase implements SharedPrefer
                 dialog.setArguments(args);
                 dialog.show(getParentFragmentManager(), "setup:theme");
             }
+        });
+
+        swLaunchAllInboxes.setOnCheckedChangeListener((button, checked) -> {
+            prefs.edit().putBoolean("launch_all_inboxes", checked).apply();
+            spStartup.setEnabled(!checked);
         });
 
         spStartup.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -1654,6 +1661,8 @@ public class FragmentOptionsDisplay extends FragmentBase implements SharedPrefer
 
             SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getContext());
 
+            swLaunchAllInboxes.setChecked(prefs.getBoolean("launch_all_inboxes", true));
+            spStartup.setEnabled(!swLaunchAllInboxes.isChecked());
             String startup = prefs.getString("startup", "unified");
             String[] startupValues = getResources().getStringArray(R.array.startupValues);
             for (int pos = 0; pos < startupValues.length; pos++)

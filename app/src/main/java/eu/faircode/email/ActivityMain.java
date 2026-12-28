@@ -318,7 +318,12 @@ public class ActivityMain extends ActivityBase implements FragmentManager.OnBack
                         // VX-N3
                         // https://developer.android.com/docs/quality-guidelines/core-app-quality
                         boolean restore_on_launch = prefs.getBoolean("restore_on_launch", true);
-                        if (restore_on_launch) {
+                        // A launcher tap starts a fresh inbox view, even with a task in the background.
+                        if (intent != null && Intent.ACTION_MAIN.equals(intent.getAction()) &&
+                                prefs.getBoolean("launch_all_inboxes", true)) {
+                            view.putExtra("launch_all_inboxes", true);
+                            view.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        } else if (restore_on_launch) {
                             String last_activity = prefs.getString("last_activity", null);
                             long composing = prefs.getLong("last_composing", -1L);
                             if (ActivityCompose.class.getName().equals(last_activity) && composing >= 0)

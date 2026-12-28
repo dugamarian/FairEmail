@@ -543,6 +543,8 @@
     <string name="title_advanced_nav_unseen_drafts">Afișarea numărului de ciorne necitite în meniul de navigare</string>
     <string name="title_advanced_nav_pinned_count">Afișarea numărului de mesaje necitite în meniul de navigare fixat</string>
     <string name="title_advanced_show_unexposed">Arată o stea pentru conturi/dosare cu mesaje necitite primite recent</string>
+    <string name="title_advanced_launch_all_inboxes">La deschiderea aplicației, arată mereu mesajele primite din toate conturile</string>
+    <string name="title_advanced_launch_all_inboxes_hint">Pentru a restabili ultimul ecran, dezactivează deschiderea tuturor căsuțelor în setările de afișare.</string>
     <string name="title_advanced_startup">Arată pe ecranul de start</string>
     <string name="title_advanced_cards">Folosește stilul carduri în loc de cel tabular</string>
     <string name="title_advanced_category">Categoria contului poate fi configurată în opțiunile avansate ale contului prin intermediul ecranului principal de setări</string>

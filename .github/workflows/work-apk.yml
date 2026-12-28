@@ -45,6 +45,7 @@ jobs:
           grep -F 'style/Theme.Material3Expressive.Dark.NoActionBar' "$RUNNER_TEMP/resources.txt"
           grep -F 'drawable/ic_notify_work' "$RUNNER_TEMP/resources.txt"
           grep -F 'id/swNotifyWorkIcon' "$RUNNER_TEMP/resources.txt"
+          grep -F 'id/swLaunchAllInboxes' "$RUNNER_TEMP/resources.txt"
           sha256sum "$file" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v6
         with:
